@@ -6,6 +6,14 @@
 
 公开演示使用 **48 家沪深公司、20 个自定义行业、13 个指标**。财务来自 2025 年报，行情截止 **2026-12-18**。这是历史教学样本，行业构成偏向大公司，不能外推到全 A 股。默认不需要登录、密钥或在线推理。
 
+## 3.0 版的三项验收
+
+| 验收问题 | 操作和证据 |
+| --- | --- |
+| 模型是否真的跑过 | 点“本机模型”试用三项口语偏好，查看每段标签、生成耗时和 token。接受后仍须确认条件。见 [WebGPU 实测](docs/LOCALAI.md) 和 [12 道独立新题](docs/GPU_FINAL.md)。新题 8/12 完全命中，另 4 题拒绝，不用默认解析补分 |
+| 换个说法能否执行 | [第三套新题](docs/ACCEPTANCE.md)首测严格命中 31/36，20 份可执行草稿中 19 份完整正确。应阻断或澄清的 12 题均未执行。修正多轮行业丢失等问题后，[三套已见题回归](docs/REGRESSION.md)为 154/156。合成题覆盖有限，不能据此估计真实用户准确率 |
+| 是否真正核对过数值 | [公开数据复算](docs/DATA.md)与[四笔除息公告](docs/DIVIDENDS.md)给出逐步依据。默认策略在演示窗口落后于同口径基准，补入已核实股息后结论仍然成立 |
+
 ## 先试这三条路径
 
 | 你想检查什么 | 实际操作 | 可复现结果 |
@@ -47,14 +55,14 @@
 | 11-23 开盘至 12-18 收盘 | 等权一次建仓及退出，单边成本假设 10 bp，可改为 0、5、20、50 bp。两组同口径计费 |
 | 实测结果 | 模拟策略毛收益率 −2.6853%，净收益率 −2.8797%，基准净收益率 −0.5222%，差 −2.3575 个百分点。可导出 CSV |
 
-使用未复权价格，未计入现金红利，除息会影响结果。没有模拟涨跌停、整手、滑点和流动性。样本选择和手动阈值可能带有事后偏差。单窗口用于检验计算时序，不支持策略有效性或未来收益结论。测试会改写期末数据，验证信号日名单保持不变。
+原价格回放采用未复权价格，另列已核实股息情景。计入四笔税前派息后，策略与基准的净回报差由 −2.3575 变为 −2.3334 个百分点。未确认项目保留未知状态，不作完整总回报承诺。没有模拟涨跌停、整手、滑点和流动性。样本选择和手动阈值可能带有事后偏差。单窗口用于检验计算时序，不支持策略有效性或未来收益结论。测试会改写期末数据，验证信号日名单保持不变。
 
 ## AI、筛选器和数据工具的分工
 
 | 层 | 负责 | 边界 |
 | --- | --- | --- |
 | 本地语言理解 | 字符特征近邻分类器处理模糊词，组合语法处理指标、数值、单位、行业和追问。输出包含原句、字段、方向、值与阈值依据的条件草稿 | 不读股票池数值，不决定股票名单。低置信度、缺项或不支持请求进入澄清或阻断 |
-| 可选本机模型 | WebLLM 与 Qwen2.5 0.5B 将口语映射为受限短语，做 JSON、主题与语法复核，用户再次确认 | 仅主动点击才下载。需 WebGPU、shader-f16 和网络。仅使用模拟响应测试，未在本机下载权重。见 [LOCALAI.md](docs/LOCALAI.md) |
+| 可选本机模型 | WebLLM 与 Qwen2.5 0.5B 将口语映射为受限短语，做 JSON、主题与语法复核，用户再次确认 | 仅主动点击才下载。需 WebGPU、shader-f16 和网络。已完成真机推理，并另测模拟异常。见 [LOCALAI.md](docs/LOCALAI.md) |
 | 确定性计算 | 校验字段白名单及数值区间，计算指标、三态判断、差集、反事实、归因与历史回放 | 输入只有结构化条件和有来源数据。全部解释由实际判定对象生成 |
 | 数据与工具 | 公告与行情摘要分层验证。Python 标准库可独立核对。另有带预算保护的扶摇命令行适配器 | 本次没有扶摇权限，未实调扶摇或 iFinD。没有把未经核验的 API 输出接入网站 |
 
@@ -67,12 +75,22 @@ node --test
 node scripts/build.mjs
 node scripts/challenge.mjs --check
 node scripts/transfer.mjs --check
+node scripts/transfer.mjs --spoken --check
+node scripts/verify-first.mjs
+node scripts/verify-second.mjs
+node scripts/verify-acceptance.mjs
+node scripts/verify-second.mjs --current --check
+node scripts/gpu-check.mjs --check
+node scripts/gpu-check.mjs --dev --check
+node scripts/gpu-check.mjs --rerun --check
+node scripts/gpu-check.mjs --final --check
 python scripts/audit.py
 ```
 
+- 前三个 verify 命令在临时目录还原当时的源码和固定题本，按原锁校验并重放。第三个还会重建验收网页。带 `--current` 的命令才检验当前版本。GPU 的 `--check` 仅从真机留档复算，实际加载方法见 [模型说明](docs/LOCALAI.md)。
 - 构建器从 `public/` 读取原生模块和两份已验证快照，生成 `dist/index.html`。发布前把它复制到根目录。浏览器测试另需 Playwright 和 Chrome，见 [TESTS.md](docs/TESTS.md)。
 - [原始 24 家对照池](https://lin972332924.github.io/zhiheng-stock-lab/?pool=24) 在界面里也可切换。每次保存产生一个本地版本，仅当前浏览器可见。最近 12 次确认留在当前标签页。导出 JSON 包含问题原文，请勿输入个人身份或持仓信息。
 - `FUYAO_API_KEY` 只供授权用户的本机命令行使用。`node scripts/universe.mjs --as-of 2026-12-18 --index 000300.SH --limit 300` 默认仅估算请求预算。指数成分为当前名单，没有将其冒充历史成分。公开包不含密钥、完整逐日行情文件或用户数据。
 - 未实现实时全市场、任意日期多期回测、后台定时监控、跨设备同步或自动交易。只支持多条件同时满足，不能把不支持的 OR 自动改成 AND。所有历史数据均有固定时点和范围，不作证券推荐。
 
-更多验证可查阅[开发集逐题结果](docs/CHALLENGE.md)、[新题首测](docs/TRANSFER.md)、[反馈后复测](docs/TRANSFER_SPOKEN.md)和[数据核验范围](docs/DATA.md)。
+更多验证可查阅[开发集逐题结果](docs/CHALLENGE.md)、[第二版迁移集](docs/TRANSFER.md)、[反馈后复测](docs/TRANSFER_SPOKEN.md)和[数据核验范围](docs/DATA.md)。

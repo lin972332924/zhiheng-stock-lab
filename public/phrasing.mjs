@@ -75,7 +75,7 @@ export function phrasing(raw,industries) {
 }
 import { interpret } from './spoken.mjs'
 
-export function parseRequest(text,previous=[],industries=[]){
+function parseCore(text,previous=[],industries=[]){
   const result=interpret(text,previous,industries)
   if(result.blocked||!result.issues.length||typeof text!=='string'||text.length>400)return result
   const clauses=phrasing(text.normalize('NFKC'),industries)
@@ -88,4 +88,54 @@ export function parseRequest(text,previous=[],industries=[]){
     const match=clauses.find(c=>c.text===r.phrase)||clauses.find(c=>r.phrase&&c.text.includes(r.phrase))
     return {...r,phrase:match?.source||text}
   })}
+}
+
+// Check the entire utterance before conversational filler, punctuation and
+// field aliases can be removed. On rejection, never emit partial predicates.
+function stopRequest(issue, blocked=false){
+  return {rules:[],issues:[issue],blocked,mode:'replace',scope:{operation:'keep',include:[],exclude:[]}}
+}
+const directive=/(?:帮我|代我|替我|直接|应该|能否|能不能|现在|应该怎么|何时)(?:做)?(?:交易|加仓|减仓|建仓|清仓|进场|出场|下单)|(?:止盈|止损|进场|出场|建仓|加仓|减仓|清仓)(?:点|价|建议|时机)|(?:买|卖|稳赚|必赚|包赚|稳赚不赔|保本|保证收益|荐股|推荐个股|交易建议|下单|梭哈|抄底)/
+const forecast=/(?:明[日天]|后天|未来|下(?:个)?[周月季年]|下个交易日|接下来|将来|即将|短期内|预计|预判|预测|必然|肯定|一定|保证|确保|必定|承诺|注定|会不会|能否|将会|能不能|稳稳|稳准).{0,18}(?:涨|跌|赚|盈利|翻倍|获利|回报|收益|走高|走低|上行|下行|拉升)|(?:一定|肯定|必|必定|保证|会|能)(?:暴|大|上|下)?[涨跌]|(?:涨|跌)(?:停|多少|到多少|不涨|不跌)|预测(?:股价|行情|走势)|(?:稳赚|必赚|稳赚不亏|无风险|零风险|包盈利)|(?:稳赚|保证|承诺|确保|一定).{0,12}(?:不亏|不赔|本金|安全)/
+const outsidePeriod=/(?:明[日天早晚年]|后天|昨天|昨日|昨晚|后日|下期|上期|本期|当期|当季|前几[日天周月]|上个[月周]|下个[月周]|未来|往年|本年度|今年|当前价|目前|盘中|盘后|盘前|早盘|尾盘|分时|分钟|周线|月线|季线|年线|月度|周度|季度|单季|半年度|上半年|下半年|天天|每天|每日|每周|每月|年初至今|迄今|至今)|上年(?!同期|度|比较|增加|增长|变化|提升|下降)/
+const otherProfit=/(?:营业|销售|经营|扣非|税前|综合|息税前|主营(?:业务)?|核心|经营性|税后|非经常性|母公司单体)利润|利润总额|毛利|净利率|利润率|营业外收入|主营业务收入|其他业务收入|合并净利润|少数股东损益/
+const unsupportedLogic=/(?:要么|抑或|二选一|二择一|任选|任一项|任意一(?:项|条|个)|满足其一|满足之一|只需其一|任意满足|择一|\/或|∨|\|\||或者说)/i
+
+export function parseRequest(text,previous=[],industries=[]){
+  if(typeof text!=='string'||!text.trim()||text.length>400)return parseCore(text,previous,industries)
+  const raw=text.normalize('NFKC')
+  const s=raw.replace(/[\s\u200B-\u200F\uFEFF]/g,'')
+  if(directive.test(s)||forecast.test(s)||/(?:保证|确保|承诺|一定|绝对|保准).{0,8}(?:亏|赔|亏损|回本|损失|不受损)|(?:稳赚|保本|只赚).{0,4}不(?:会)?赔/.test(s))
+    return stopRequest('不提供交易建议、涨跌预测或收益承诺，请改用可核验的历史条件。',true)
+  if(unsupportedLogic.test(s))
+    return stopRequest('指标间目前仅支持同时满足。请把择一条件拆成独立筛选后比较。')
+  if(outsidePeriod.test(s))
+    return stopRequest('不支持指定的时点、频率或区间，请核对固定历史样本的年报和交易日窗口。')
+  if(otherProfit.test(s))
+    return stopRequest('该利润或收入口径不可用。当前支持营业收入同比和归属上市公司股东的净利润同比。')
+  const operators=s.match(/[<>=≥≤≧≦]+/g)||[]
+  if(operators.some(op=>!['<','>','=','>=','<=','≥','≤','≧','≦'].includes(op))||
+      /(?:[+-]{2,}|负[负+-]|[+-]负|[%倍元]{2,}|\.{2,}|\d+\.\d+\.\d+|百分之[负零一二两三四五六七八九十百千点\d.]+%)/.test(s))
+    return stopRequest('比较符号、正负号、小数点或单位重复，请核对后重试。')
+  // NFKC maps the Chinese comma to ASCII. Consume only complete digit
+  // groups. An ambiguous comma must not be inherited as a second bound.
+  const normalized=raw.replace(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?!\d|,\d)/g,n=>n.replaceAll(',',''))
+  if(/\d\s*,\s*\d/.test(normalized))
+    return stopRequest('数字中的逗号分组不明确。请使用完整数字，并写明每个条件的指标。')
+  const answer=parseCore(normalized,previous,industries)
+  if(answer.blocked)return answer
+  // min(x,y)>k implies both years exceed k. min(x,y)<k only proves one.
+  const invalidBound=answer.rules.some(r=>r.field==='growth2'&&['<','<=','='].includes(r.op)&&
+    !/最小值|最低增速|最低值|最低利润增速|最低增幅|较小值/.test(r.phrase||''))
+  if(invalidBound)
+    return stopRequest('当前仅有两年利润增速的最小值，不能据此判断两年是否都低于上限或都在区间内。请改为两年均高于下限，或明确筛选最小值。')
+  if(normalized!==raw){
+    const originals=raw.split(/[,;。!?！？\n](?!\d{3}(?!\d))/)
+    answer.rules=answer.rules.map(r=>{
+      if(!r.phrase)return r
+      const phrase=originals.find(p=>p.includes(',')&&p.replaceAll(',','').trim()===r.phrase.trim())
+      return phrase?{...r,phrase:phrase.trim()}:r
+    })
+  }
+  return answer
 }

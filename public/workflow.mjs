@@ -12,7 +12,9 @@ export function changeScope(current,patch,edit){
   if(patch.operation==='clear')return unrestricted()
   if(patch.operation==='keep')return edit?cleanScope(current):unrestricted()
   if(patch.operation==='replace')return cleanScope(patch)
-  const include=uniq([...current.include,...patch.include])
+  // Empty inclusion means the entire pool. Re-admitting a previously
+  // excluded industry must not discard all the other allowed industries.
+  const include=current.include.length?uniq([...current.include,...patch.include]):[]
   const exclude=uniq([...current.exclude.filter(x=>!patch.include.includes(x)),...patch.exclude])
   return cleanScope({include,exclude})
 }

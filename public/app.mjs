@@ -1,8 +1,8 @@
 import {metrics,checkRules,loadSnapshot,enrich,evaluate,diff,validateSnapshot} from './engine.mjs'
-import {parseRequest} from './phrasing.mjs'
+import {compileIntent} from './language.mjs'
 import {mergeSnapshot} from './merge.mjs'
 import {enrichUniverse} from './research.mjs'
-import {propose} from './localai.mjs'
+import {inferLocal} from './localai.mjs'
 import {playbackBody} from './playback.mjs'
 import {unrestricted,changeScope,cleanScope,inScope,describeScope,recalibrate,scopeBody,historyBody,moreEvidence} from './workflow.mjs'
 import {quantile,calibrate,stress} from './analysis.mjs'
@@ -22,7 +22,8 @@ const same=(a,b)=>a.length===b.length&&a.every((r,i)=>r.field===b[i].field&&r.va
 const getSaved=()=>{try{const list=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(list)?list.filter(s=>s&&typeof s.name==='string'&&Array.isArray(s.rules)&&s.rules.length<=12&&!checkRules(s.rules).length&&s.rules.every(r=>['basis','phrase'].every(k=>r[k]==null||typeof r[k]==='string'))):[]}catch{return []}}
 let full,all=[],size=new URLSearchParams(location.search).get('pool')==='24'?24:48
 let scope=unrestricted(),baseScope=unrestricted(),baseSize=size,log=[],serial=0
-let cost=10,eligible=false,proposal='',modelRequest=0,modelBusy=false
+let cost=10,eligible=false,proposal=null,modelRequest=0,modelBusy=false
+let receipt=null,baseReceipt=null
 const scoped=(all,s)=>all.filter(row=>inScope(row,s))
 const switched=()=>size!==baseSize||JSON.stringify(scope)!==JSON.stringify(baseScope)
 const pool=n=>({...full,rows:full.rows.slice(0,n)})
@@ -47,7 +48,7 @@ function openVersion(s){
   if(!source||mode!=='normal')return toast('请先恢复真实快照')
   try{
     syncScope(s.scope||unrestricted(),s.size||24)
-    text=input.value=String(s.text||s.name);parsed=[];dismiss();$('#ask').classList.remove('pending')
+    text=input.value=String(s.text||s.name);receipt=copy(s.receipt??null);parsed=[];dismiss();$('#ask').classList.remove('pending')
     update(recalibrate(copy(s.rules),rows),0)
   }catch{toast('版本内容不完整，无法载入')}
 }
@@ -65,10 +66,12 @@ function modal(title,body,cls=''){
 }
 function dismiss(){if(dialog.open)dialog.close()}
 function clearView(){tab='in';query='';sortBy='';desc=false;change=null}
-function parse(value){
+function parse(value,proof=null){
+  if(!source||fault)return toast('请先恢复真实快照')
+  receipt=proof
   input.value=value
   $('#ask').classList.remove('pending')
-  const out=parseRequest(value,copy(rules.length&&!parsed.length?rules:base),all.map(r=>r.industry))
+  const out=compileIntent(value,copy(rules.length&&!parsed.length?rules:base),all.map(r=>r.industry))
   if(!out.blocked&&!out.issues.length)syncScope(changeScope(scope,out.scope,out.mode==='edit'))
   text=value;parsed=out.blocked?['超出研究范围。'+out.issues.join(' ')]:out.issues
   rules=recalibrate(calibrate(out.rules,rows),rows)
@@ -84,6 +87,7 @@ function parse(value){
 function restore(){
   $('#ask').classList.remove('pending')
   if(!base.length){syncScope(unrestricted());return parse(samples[0])}
+  receipt=copy(baseReceipt)
   syncScope(baseScope,baseSize)
   parsed=[];rules=copy(base);text=input.value=baseText;dirty=false
   active=Math.max(0,rules.findIndex(r=>r.field==='pe'))
@@ -93,13 +97,13 @@ function apply(){
   if(issues.length||fault)return
   if(input.value.trim()!==text.trim()){parse(input.value.trim());return toast('描述已改变，请核对新的条件并确认')}
   if(base.length&&(switched()||!same(rules,base))){
-    undo={rules:copy(base),text:baseText,scope:copy(baseScope),size:baseSize}
+    undo={rules:copy(base),text:baseText,receipt:copy(baseReceipt),scope:copy(baseScope),size:baseSize}
     change=diff(baseline(),results)
   }
-  base=copy(rules);baseText=text;dirty=false
+  base=copy(rules);baseText=text;baseReceipt=copy(receipt);dirty=false
   baseScope=copy(scope);baseSize=size
   if(mode==='normal'){
-    log.unshift({id:++serial,text,rules:copy(rules),scope:copy(scope),size,codes:hits(results).map(r=>r.code)})
+    log.unshift({id:++serial,text,receipt:copy(receipt),rules:copy(rules),scope:copy(scope),size,codes:hits(results).map(r=>r.code)})
     log.length=Math.min(log.length,12)
   }
   render();toast('已确认条件，入选 '+hits(results).length+' 只')
@@ -127,6 +131,7 @@ function delta(chg){
 function notices(){
   const faults=fault?[fault]:issues
   $('#notices').innerHTML=(mode!=='normal'?`<div class="banner warnbg">${icon('triangle-alert')}<div>异常演练 · ${mode==='missing'?'已隐藏美的集团的基本每股收益。':mode==='offline'?'模拟接口不可用。':'模拟行情统计量冲突。'}禁止保存和导出。</div><button data-act="normal">恢复真实快照</button></div>`:'')+
+    (!fault&&receipt&&!faults.length?`<div class="banner scopeNotice">${icon('sparkles',18)}<div>已采用本机模型草稿　${esc(receipt.original)}</div><button data-act="trace">查看推理记录</button></div>`:'')+
     (!fault&&(scope.include.length||scope.exclude.length||size===24)?`<div class="banner scopeNotice">${icon('layers',18)}<div>${size} 只样本 · ${esc(describeScope(scope))} · 当前 ${rows.length} 只 ${[...scope.include,...scope.exclude].filter(n=>!all.some(r=>r.industry===n)).map(n=>'　'+esc(n)+'在样本中为 0 只').join('')}</div><button data-act="scope">调整范围</button></div>`:'')+
     (faults.length?`<div class="banner bad">${icon('circle-alert',20)}<div><b>${fault?'无法使用数据':parsed.length?'需要补充说明':'暂不能执行'}</b>　${faults.map(esc).join('　')} ${!fault&&parsed.length&&!parsed[0].startsWith('超出研究范围')?'<button class="action" data-act="clarify">逐句澄清</button>':''}</div><button data-act="${fault?'reload':'cancel'}">${fault?'重新加载':'恢复上次条件'}</button></div>`:'')
 }
@@ -271,7 +276,7 @@ function clarify(){
   if(!pieces.length)return help()
   const templates=['经营改善','营收增长','最近两年净利润连续增长','现金流充裕','估值合理','低估值','估值低于行业中位数','走势相对稳定','低回撤','高 ROE','近20日没有放量下跌','市盈率低于20倍','只看白酒和家电','排除银行']
   const fragments=pieces.map((p,i)=>{
-    const out=parseRequest(p,base,all)
+    const out=compileIntent(p,base,all)
     const reason=out.issues.length?out.issues.join(' '):'单独可解析，仍需检查合并后的语义和范围。'
     return `<div class="box"><h3>第 ${i+1} 段 · ${esc(p)}</h3><p class="${out.issues.length?'warning':'muted'}">${esc(reason)}</p>
       <label class="block">修改表述<input maxlength="240" id="piece${i}" data-fragment value="${esc(p)}"></label>
@@ -279,13 +284,25 @@ function clarify(){
   }).join('')
   modal('逐句澄清',`<p>当前描述未执行。可改写对应句子，或主动选择替代表述。合并后将重新解析所有条件。涉及“或”的条件请分别保存为两个策略。</p><div class="stack">${fragments}</div><p id="fragmentError" role="status"></p><div class="end"><button class="secondary" data-act="close">返回</button><button class="primary" data-act="rewrite">合并并重新解析</button></div>`)
 }
+const seconds=ms=>(ms/1000).toFixed(2)+' 秒'
+function traceBody(record){
+  if(!Array.isArray(record?.trace)||record.trace.length>3)return '<p>当前无可用记录。</p>'
+  const t=record.trace
+  const sum=k=>t.reduce((a,x)=>a+Number(x[k]),0)
+  return `<div class="callout"><b>模型草稿　${esc(record.draft)}</b><p>${esc(record.runtime)} · ${esc(record.model)}</p></div>
+  <div class="scroll"><table class="mini"><thead><tr><th>原始片段</th><th>模型标签</th><th>生成耗时</th><th>输出 token</th></tr></thead><tbody>${t.map(x=>`<tr><td>${esc(x.input)}</td><td>${esc(x.label)}${x.attempts?.length===2?'<br><small>首次“'+esc(x.attempts[0].label)+'”未通过，已复核</small>':''}</td><td>${seconds(x.inferenceMs)}</td><td>${Number.isInteger(x.outputTokens)?x.outputTokens:'—'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="muted">初始化 ${seconds(sum('loadMs'))} · 生成与校验 ${seconds(sum('inferenceMs'))} · 全程 ${seconds(record.elapsedMs)}<br>${esc(record.generatedAt)} · ${t[0]?.warm?'复用页面内模型':'本页首次加载或重新加载，可能命中浏览器缓存'}</p>
+  <p>每段均通过标签、主题及整句语法检查。模型只生成初始短语，手动修改以最终条件为准。</p>`
+}
 function localDraft(){
-  proposal='';modelRequest++
+  if(!source||fault||mode!=='normal')return toast('请先恢复真实快照')
+  proposal=null;modelRequest++
   const sample='生意越做越好，估值别太贵，走势别像坐过山车'
-  modal('本机模型 · 口语转译',`<div class="callout"><b>把口语改写成可核对的短语</b><p>只处理最多三段不含数字、行业和交易请求的偏好。输出限于预设短语，仍需逐条核对。</p></div>
+  modal('本机模型 · 口语转译',`<div class="callout"><b>Qwen2.5 0.5B · 浏览器本地推理</b><p>用逗号分隔最多三项经营、估值或走势偏好。数字、行业和追问请使用普通解析。</p></div>
   <label class="block">原话<input maxlength="150" autocomplete="off" id="spoken" value="${esc(input.value===samples[0]?sample:input.value)}"></label>
-  <p>默认解析器已可离线使用。此实验功能另用 Qwen2.5 0.5B，经 WebLLM 在浏览器内运行。首次点击会向外站请求程序及数百 MB 模型文件，需支持 WebGPU 和 shader-f16。请勿填写个人信息。</p>
-  <p class="muted">仅在本机推理。关闭窗口会放弃本次草稿，已启动的资源下载可能继续。</p>
+  <div class="chips"><button class="choice" data-act="utter">试用三项口语偏好</button></div>
+  <details><summary>运行环境与隐私</summary><p>WebLLM 0.2.89 · Qwen2.5-0.5B-Instruct-q4f16_1-MLC。仅在点击后联网加载第三方程序、WASM 和模型权重。需支持 WebGPU 和 shader-f16，显存占用视设备而异。输入不发送给云端模型。保存策略或导出 JSON 时会保留本次原话及推理记录，请勿输入个人信息。</p></details>
+  <p class="muted">首次联网下载数百 MB，初始化与首次推理可能超过 1 分钟。关闭将放弃草稿，已启动的下载或单段推理可能继续。</p>
   <div id="draftStatus" role="status"></div><div class="end"><button class="secondary" data-act="close">返回</button><button data-act="generate" class="primary">加载并转译</button></div>`)
 }
 async function generateDraft(){
@@ -293,18 +310,28 @@ async function generateDraft(){
   const status=$('#draftStatus'),btn=$('[data-act="generate"]'),field=$('#spoken')
   const original=field.value,id=++modelRequest
   const requestValid=()=>id===modelRequest&&dialog.open&&status.isConnected
-  const progress=msg=>{if(requestValid())status.textContent=msg}
+  let phase='检查输入',current=0,total=0
+  const start=performance.now()
+  const draw=()=>{if(requestValid())status.textContent=(total?'第 '+current+' / '+total+' 段 · ':'')+phase+'　已用 '+seconds(performance.now()-start)}
+  const progress=(msg,i,n)=>{phase=msg;current=i;total=n;draw()}
+  const timer=setInterval(draw,500)
   modelBusy=true;btn.disabled=true;field.disabled=true
   try{
-    const out=await propose(original,progress)
+    const out=await inferLocal(original,progress,undefined,requestValid)
     if(!requestValid())return
     proposal=out
-    status.innerHTML=`<div class="box">模型草稿　<b>${esc(out)}</b><p>仅替换输入并生成待确认条件。若含义有变化，请返回重写。</p><button class="secondary" data-act="proposal">使用草稿预览</button></div>`
-  }catch(e){progress(e.message+'　当前筛选未变。')}
-  finally{modelBusy=false;btn.disabled=false;field.disabled=false}
+    status.innerHTML=traceBody(out)+`<button class="primary" data-act="proposal">使用草稿预览</button>`
+    status.scrollIntoView({block:'nearest'})
+  }catch(e){
+    if(requestValid()){
+      proposal=null
+      status.innerHTML='<p class="warning">'+esc(e.message)+'　当前筛选未变。</p><button class="secondary" data-act="normalDraft">用普通解析检查原话</button>'
+    }
+  }
+  finally{clearInterval(timer);modelBusy=false;btn.disabled=false;field.disabled=false}
 }
 function info(){
-  modal('数据与口径',`<div class="callout"><b>固定历史样本 · 2026-12-18 收盘</b><p>沪深两市人工选取的 ${size} 家公司，覆盖家电、银行、医药等行业。行业是展示用简分类。样本偏向大型公司，不代表全 A 股或任何指数。</p></div>
+  modal('数据与口径',`<div class="callout"><b>知衡 3.0 · 固定历史样本 · 2026-12-18 收盘</b><p>沪深两市人工选取的 ${size} 家公司，覆盖家电、银行、医药等行业。行业是展示用简分类。样本偏向大型公司，不代表全 A 股或任何指数。</p></div>
   <h3>证据从哪里来</h3><p>2025 年报或摘要，按披露的上年可比数计算同比。行情采用 Stock Analysis 历史页的 Close，英为财情或 Yahoo Finance 历史页交叉核对。2026-11-20 至 12-18 共 21 个收盘价，均不复权。除息或股本变化会影响比较。</p>
   <p>数据固定在上述时点，未接入实时行情。点击每只股票的「看依据」可访问年报、行情原页和中间计算量。系统不使用未来数据填补空缺。</p>
   <details open><summary>字段、单位与公式</summary>${fields.map(f=>`<p><strong>${metrics[f].label}（${metrics[f].unit}）</strong>　${metrics[f].formula}</p>`).join('')}</details>
@@ -352,14 +379,14 @@ function library(){
 function download(){
   if(dirty||mode!=='normal'||issues.length)return
   if(input.value.trim()!==text.trim())return toast('输入尚未解析，请先核对筛选条件')
-  const payload={schema:'zhiheng-2',scope,size,priorDates:source.priorDates,excludedByScope:all.filter(r=>!inScope(r,scope)).map(({code,name,industry})=>({code,name,industry})),intent:text,logic:'AND',rules,period:source.period,asOf:source.asOf,dates:source.dates,metrics,conclusion:'固定样本的历史条件匹配，非投资建议。组合通过数不是概率。',sensitivity,results}
+  const payload={schema:'zhiheng-3',modelReceipt:receipt,scope,size,priorDates:source.priorDates,excludedByScope:all.filter(r=>!inScope(r,scope)).map(({code,name,industry})=>({code,name,industry})),intent:text,logic:'AND',rules,period:source.period,asOf:source.asOf,dates:source.dates,metrics,conclusion:'固定样本的历史条件匹配，非投资建议。组合通过数不是概率。',sensitivity,results}
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
   const a=document.createElement('a');a.href=url;a.download='知衡-筛选证据-'+source.asOf+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 async function start(which='normal'){
   const request=++requestNumber
   if(mode==='normal'&&which!=='normal'&&source){
-    beforeDemo=copy({size,scope,baseSize,baseScope,rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change})
+    beforeDemo=copy({receipt,baseReceipt,size,scope,baseSize,baseScope,rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change})
     base=[];baseText='';undo=null
   }
   mode=which;fault='';dismiss();selected=[]
@@ -378,7 +405,7 @@ async function start(which='normal'){
     full=mergeSnapshot(snap,extension)
     syncScope(unrestricted())
     if(which==='normal'&&beforeDemo){
-      ;({size,scope,baseSize,baseScope,rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change}=beforeDemo)
+      ;({receipt,baseReceipt,size,scope,baseSize,baseScope,rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change}=beforeDemo)
       beforeDemo=null;input.value=text;syncScope();render()
     }else if(which!=='normal'||!rules.length||parsed.length)parse(samples[0])
     else {clearView();render()}
@@ -388,6 +415,7 @@ async function start(which='normal'){
     fault=e.message;source=null;rows=[];$('#asof').textContent='快照不可用';render()
   }
 }
+dialog.addEventListener('close',()=>{modelRequest++})
 document.querySelectorAll('[data-i]:not(button)').forEach(el=>el.outerHTML=icon(el.dataset.i,el.parentElement.id==='ask'?25:17))
 document.addEventListener('submit',e=>{
   e.preventDefault()
@@ -395,7 +423,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='saveForm'){
     const name=$('#title').value.trim()
     if(!name)return $('#title').focus()
-    if(persist([{name,scope:copy(scope),size,asOf:source.asOf,text,rules:copy(rules),count:hits(results).length},...saved])){dismiss();toast('策略已保存到「我的策略」')}
+    if(persist([{name,receipt:copy(receipt),scope:copy(scope),size,asOf:source.asOf,text,rules:copy(rules),count:hits(results).length},...saved])){dismiss();toast('策略已保存到「我的策略」')}
   }
 })
 document.addEventListener('input',e=>{
@@ -406,7 +434,7 @@ document.addEventListener('input',e=>{
     if($('[data-act=export]'))$('[data-act=export]').disabled=pending||dirty||mode!=='normal'
     $('#ask button').title=el.value.trim()===text.trim()?'解析意图':'新描述尚未解析，按回车键应用'
   }
-  if(el.id==='spoken'){$('#draftStatus').textContent='';proposal=''}
+  if(el.id==='spoken'){$('#draftStatus').textContent='';proposal=null}
   if(el.id==='find'){query=el.value;table()}
   if(el.dataset.prop==='value')modify(+el.dataset.i,'value',el.value===''?null:el.valueAsNumber,true)
   if(el.id==='threshold'){
@@ -462,14 +490,21 @@ document.addEventListener('click',e=>{
       dismiss();parse(fragments.join('，'));break
     }
     case 'local':localDraft();break
+    case 'normalDraft':{
+      const request=$('#spoken')?.value
+      if(!modelBusy&&request){dismiss();parse(request)}
+      break
+    }
     case 'generate':generateDraft();break
-    case 'proposal':dismiss();parse(proposal);break
+    case 'utter':if(!modelBusy){$('#spoken').value='生意越做越好，估值别太贵，走势别像坐过山车';$('#draftStatus').textContent='';proposal=null}break
+    case 'trace':modal('本机推理记录',traceBody(receipt),'wide');break
+    case 'proposal':if(proposal&&$('#spoken').value===proposal.original){dismiss();parse(proposal.draft,proposal)}break
     case 'offline':case 'missing':case 'conflict':start(act);go();break
     case 'normal':case 'reload':start();go();break
     case 'example':case 'sample':dismiss();if(!fault){if(act==='sample'&&k!=='2')syncScope(unrestricted());parse([...samples,'营收同比至少10%，市盈率低于20倍','去掉波动率'][k])}break
     case 'cancel':restore();break
     case 'reset':parse(samples[0]);break
-    case 'undo':if(undo){base=undo.rules;baseText=undo.text;baseScope=undo.scope;baseSize=undo.size;undo=null;restore()}break
+    case 'undo':if(undo){base=undo.rules;baseText=undo.text;baseReceipt=undo.receipt;baseScope=undo.scope;baseSize=undo.size;undo=null;restore()}break
     case 'add':{
       const field=fields.find(f=>!rules.some(r=>r.field===f))||'profit'
       const next=calibrate([...rules,{field,implicit:true,phrase:'新增条件',ambiguous:true}],rows)

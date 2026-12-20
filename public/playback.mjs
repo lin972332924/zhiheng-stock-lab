@@ -91,6 +91,73 @@ function portfolioTable(run) {
     line('同范围基准', run.universe.length, run.benchmarkGross, run.benchmarkNet))
 }
 
+// Verified ordinary A-share distributions. No inference from ticker or ex-date alone.
+// record date, ex-date (also payment date for these four announcements), pre-tax CNY, evidence
+const cashFacts = new Map([
+  ['000333', ['2026-11-27', '2026-11-30', 0.50, 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301326_c.pdf#page=2']],
+  ['600801', ['2026-12-02', '2026-12-03', 0.50, 'https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723700&stockid=600801']],
+  ['600887', ['2026-12-15', '2026-12-16', 0.42, 'https://static.cninfo.com.cn/finalpage/2026-12-10/1225716614.PDF#page=1']],
+  ['600519', ['2026-12-17', '2026-12-18', 25.60, 'https://static.cninfo.com.cn/finalpage/2026-12-12/1225720858.PDF#page=1']]
+])
+
+export function dividendScenario(run) {
+  const selected = new Set(run.trades.map(t => t.code))
+  const events = []
+  const unavailable = reason => ({ events: [], reason, net: null, benchmarkNet: null, excess: null })
+  if (!run.universe.length || !selected.size || selected.size !== run.trades.length ||
+      !finite(run.costBps) || run.costBps < 0 || run.costBps >= 10000 ||
+      !finite(run.net) || !finite(run.benchmarkNet) || !(run.entryDate < run.exitDate))
+    return unavailable('回放参数不完整。')
+  const seen = new Set()
+  for (const t of run.universe) {
+    if (seen.has(t.code)) return unavailable('基准中有重复证券。')
+    seen.add(t.code)
+    const fact = cashFacts.get(t.code)
+    if (!fact && !t.dividend) continue
+    if (!fact) return unavailable(t.name + ' 有未核验的分红记录。')
+    const [record, exDate, cash, url] = fact
+    const paid = exDate
+    if (run.entryDate > record || run.exitDate <= record || paid > run.exitDate) continue
+    const d = t.dividend
+    if (!d || d.date !== exDate || d.cash !== cash || d.url !== url || !positive(t.entry))
+      return unavailable(t.name + ' 的分红记录与核验清单不符或缺少开盘价。')
+    const points = 100 * cash / (t.entry * (1 + run.costBps / 10000))
+    events.push({ code: t.code, name: t.name, record, exDate, paid, cash, url, entry: t.entry,
+      points, strategy: selected.has(t.code) })
+  }
+  if ([...selected].some(code => !seen.has(code))) return unavailable('组合与基准范围不一致。')
+  if (!events.length) return unavailable('当前范围缺少满足登记和派发日期的已核验股息。')
+  events.sort((a, b) => a.record.localeCompare(b.record))
+  const delta = (list, n) => list.length ? list.reduce((s, e) => s + e.points, 0) / n : null
+  const strategyDelta = delta(events.filter(e => e.strategy), selected.size)
+  const benchmarkDelta = delta(events, run.universe.length)
+  const net = strategyDelta == null ? null : run.net + strategyDelta
+  const benchmarkNet = run.benchmarkNet + benchmarkDelta
+  return { events, strategyDelta, benchmarkDelta, net, benchmarkNet,
+    excess: net == null ? null : net - benchmarkNet }
+}
+
+function cashView(run, scenario) {
+  const { events, reason, strategyDelta, benchmarkDelta, net, benchmarkNet, excess } = scenario
+  const title = '<h3>只加回已核验的税前股息，会差多少？</h3>'
+  if (reason) return title + '<p class="warning">' + esc(reason) + ' 暂不试算，缺失不等于零。</p>'
+  const line = (name, price, add, after) =>
+    `<tr><td>${name}</td><td>${fmt(price, 4)}%</td><td>${add == null ? '无核实记录' : '+' + fmt(add, 4)}</td>
+    <td><b>${after == null ? '待核实' : fmt(after, 4) + '%'}</b></td></tr>`
+  return title + table(['原组合', '价格净回报', '股息影响（百分点）', '加回后'],
+    line('策略', run.net, strategyDelta, net) + line('基准', run.benchmarkNet, benchmarkDelta, benchmarkNet)) +
+    `<p>${excess == null ? '策略缺少已核验股息，暂不计算两组差值。' :
+      '策略减基准由 ' + fmt(run.excess, 4) + ' 变为 ' + fmt(excess, 4) + ' 个百分点。'}</p>
+    <p class="muted">沿用原持仓和交易成本。仅计下列已核验税前现金，不计再投资。未核实的分红不作零值认定，本项不能代替完整总回报。</p>
+    <details><summary>核对 ${events.length} 笔股息、登记与派发日</summary>
+      ${table(['证券 / 公告', '计入范围', '登记日', '除息及派发日', '元 / 股', '个股增量（百分点）'],
+        events.map(e => `<tr><td>${link(e.url, e.name)}<br><small>${esc(e.code)}</small></td>
+        <td>${e.strategy ? '策略及基准' : '仅基准'}</td><td>${e.record}</td><td>${e.paid}</td>
+        <td>${fmt(e.cash)}</td><td>+${fmt(e.points, 6)}</td></tr>`).join(''))}
+      <p class="math">个股增量（百分点）= 100 × 税前每股现金 ÷ [建仓开盘价 × (1 + 单边成本率)]。组合增量按原组合总只数等权分摊。只计登记日收盘时持有、截至退出日已派发的现金。</p>
+    </details>`
+}
+
 function tradeTable(list) {
   return table(['证券 / 行情', '信号收盘', '次日开盘', '期末收盘', '毛收益率', '净收益率'],
     list.map(t => `<tr><td>${link(t.priceUrl, t.name)}<br><small>${esc(t.code)}${t.dividend ? ' · 除息' : ''}</small></td>
@@ -106,7 +173,7 @@ function auditTable(run) {
 }
 
 // All rows are local and use the exact same simulation instance as the view.
-function download(run, excluded) {
+function download(run, excluded, scenario) {
   const picked = new Set(run.trades.map(t => t.code))
   const data = [
     ['历史回放', '未复权价格，不含现金红利，单窗口结果仅供核验'],
@@ -120,7 +187,13 @@ function download(run, excluded) {
       return [t.code, t.name, picked.has(t.code) ? '策略及基准' : '仅基准', t.signalPrice, t.entry, t.exit,
         t.gross, t.cost, t.net, r.reportDate, r.url, t.priceUrl, r.checks.map(c => c.reason).join(' ')]
     }),
-    ...excluded.map(({ row, reason }) => [row.code, row.name, '不纳入两组', reason])
+    ...excluded.map(({ row, reason }) => [row.code, row.name, '不纳入两组', reason]),
+    [], ['已核验税前现金敏感性', scenario.reason || '沿用原组合，未核实分红不作零值认定，不代表完整总回报'],
+    ['策略情景（%）','基准情景（%）','情景差额（百分点）'],
+    [scenario.net, scenario.benchmarkNet, scenario.excess],
+    ['代码','证券','范围','股权登记日','除息日','派发日','税前元/股','个股增量（百分点）','实施公告'],
+    ...scenario.events.map(e => [e.code,e.name,e.strategy ? '策略及基准' : '仅基准',
+      e.record,e.exDate,e.paid,e.cash,e.points,e.url])
   ]
   function cell(val) {
     const safe = typeof val === 'string' && /^\s*[=+@-]/.test(val) ? "'" + val : String(val ?? '')
@@ -135,7 +208,7 @@ function summary(ctx, run, excluded) {
   const n = run.trades.length
   const relative = run.excess === 0 ? '与基准持平'
     : `比基准${run.excess > 0 ? '高' : '低'} ${fmt(Math.abs(run.excess))} 个百分点`
-  const dividends = run.universe.filter(t => t.dividend)
+  const scenario = dividendScenario(run)
   const dates = run.results.map(r => r.reportDate).sort()
   return `<div class="callout" style="margin-top:14px">
     <b>策略净收益率 ${percent(run.net)}，${relative}</b>
@@ -143,7 +216,8 @@ function summary(ctx, run, excluded) {
     </div>
     ${portfolioTable(run)}
     <div class="row"><span class="muted">两组均扣除双边成本 · 单次历史模拟，不能外推</span>
-    <span class="spacer"></span>${download(run, excluded)}</div>
+    <span class="spacer"></span>${download(run, excluded, scenario)}</div>
+    ${cashView(run, scenario)}
     ${excluded.length ? `<details open><summary>已按确认范围缩小两组样本，排除 ${excluded.length} 只</summary>${exclusions(excluded)}</details>` : ''}
     <h3>信号日实际使用了哪些条件？</h3>
     <p class="muted">按 11 月 20 日的可比样本重算分位数。同行中位数取当时样本池的同行，手动设置的数值沿用原值。</p>
@@ -152,7 +226,6 @@ function summary(ctx, run, excluded) {
     <h3>策略模拟成交 · ${n} 只</h3>
     <p class="muted">每只分配初始资金的 ${fmt(100 / n)}%。股价单位为元，证券名称链接到历史行情。</p>
     ${tradeTable(run.trades)}
-    ${dividends.length ? `<p class="warning">窗口内记录的除息股票包括 ${dividends.map(t => link(t.dividend.url, t.name)).join('、')}。未复权价格未加回现金红利，可能低估持有期总回报。</p>` : ''}
     <div class="stack">
       <details><summary>核对同范围等权基准 · ${run.universe.length} 只</summary>${tradeTable(run.universe)}</details>
       <details><summary>查看年报与逐股判定 · ${dates[0]} 至 ${dates.at(-1)} 披露</summary>${auditTable(run)}</details>

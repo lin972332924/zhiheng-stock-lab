@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+node_modules/
+.netlify/
+.openai/
+dist/
+*.zip
+*.tar
+*.bundle
+.DS_Store
+private/
+coverage/
+

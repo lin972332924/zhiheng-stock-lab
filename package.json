@@ -1,0 +1,9 @@
+{
+  "name": "zhiheng-screen",
+  "version": "1.0.0",
+  "description": "知衡 · 可核验的中文选股工作台",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node scripts/serve.mjs", "test":"node --test", "build":"node scripts/build.mjs"}
+}

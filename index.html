@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<meta name="description" content="将自然语言转成可修改的 A 股筛选条件，逐项追溯年报和行情依据，对比阈值变化。">
+<title>知衡 · 智能选股工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%234c56e5'/%3E%3Cpath d='m7 25 9-10 7 7 10-12M9 31h22' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box} :root{--ink:#17223e;--muted:#69758d;--border:#e1e6f0;--blue:#4856de;--indigo:#3543c8;--light:#eef1ff;--teal:#087d69;--amber:#b45c21;--shadow:0 3px 10px #25377304,0 1px 3px #25377305;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0;background:linear-gradient(180deg,#eff2ff 0,#f5f7fb 395px);min-height:100vh}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}
+button,a,summary,select,input[type=checkbox]{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-size:.9rem;transition:background .15s,color .15s,border-color .15s}
+button:hover,a:hover{color:var(--blue)}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+input,select{background:white;border:1px solid var(--border);border-radius:8px;outline:none}
+:focus-visible{outline:3px solid #8292ff;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:1.58rem;letter-spacing:-.6px}h2{font-size:1.13rem;font-weight:680;display:flex;gap:8px;align-items:center}h2 small{font-weight:600;background:var(--light);color:var(--blue);padding:1px 7px;font-size: .85rem;border-radius:6px}
+.ic{flex:none;vertical-align:middle}.wrap{max-width:1300px;width:92%;margin:auto}.spacer{flex:1}
+header{background:#fffffffa;border-bottom:1px solid var(--border)}
+.nav,nav,.brand,.headrow,.examples,.paneltop,.panelbottom,.resulttop,.row,.end,.charthead,.robust,.modalhead,.find,.origin,.badge,.spark,.links,.deltas,.banner,.changed,.chips,footer{display:flex;align-items:center}
+.nav{height:70px;gap:28px}.brand{font-weight:750;font-size:1.35rem;gap:10px;letter-spacing:1px}
+nav{height:100%;margin-left:26px;gap:32px}nav button{height:100%;color:#536079;font-size:.96rem;border-bottom:3px solid transparent;padding:3px 2px 0}
+nav .active{color:var(--blue);border-color:var(--blue);font-weight:650}
+.navbtn{color:#546078;gap:7px}.navbtn+.navbtn{border-left:1px solid var(--border);padding-left:24px}
+.hero{padding:28px 0 24px}.headrow{justify-content:space-between;margin-bottom:17px}.asof{font-size:.89rem;color:#586482;gap:7px}.dot{background:#9ba7bd;display:inline-block;width:3px;height:3px;border-radius:50%;margin:0 2px}
+#ask{display:flex;align-items:center;border:1.5px solid transparent;border-radius:16px;background:linear-gradient(white,white) padding-box,linear-gradient(110deg,#949df8,#b4b8ff,#8ea8fa) border-box;gap:14px;padding:10px 11px 10px 22px;box-shadow:0px 5px 22px #5167d612,0 2px 5px #4552c00a}
+#ask:focus-within{box-shadow:0 0 0 4px #5665ef17;border-color:#7683ff}#ask>.ic{color:var(--blue);fill:#e5e9ff}
+#intent{flex:1;outline:none;background:none;font-size:1.14rem;font-weight:500;border:0;line-height:2;letter-spacing:.2px}
+.primary,.secondary{white-space:nowrap;min-height:38px;padding:8px 16px;border-radius:9px;font-weight:600}
+.primary{background:var(--blue);color:white;box-shadow:0 2px 5px #4347cb21}
+.primary:not(:disabled):hover{background:var(--indigo);color:white}
+.secondary{background:white;border:1px solid #dae0ec;color:#42506c}.secondary:hover,.choice:hover{background:#f3f5ff;border-color:#bdc7ff}
+#ask .primary{min-height:45px;padding:0 23px;gap:9px;font-size:1rem;border-radius:10px}
+.examples{gap:12px;margin-top:15px;color:var(--muted);font-size:.875rem}.examples button{font-size:.85rem;color:#525f80;background:#ffffffa6;border:1px solid #e0e6f6;padding:5px 12px;border-radius:99px}
+.examples button:hover{color:var(--blue);background:white;border-color:#b2bcff}.examples .more{margin-left:auto;color:#5f6c89;border:0;background:none;padding-right:0}
+.grid{display:grid;grid-template-columns:minmax(650px,1.53fr) minmax(364px,1fr);gap:20px}
+.panel{background:white;border-radius:17px;border:1px solid var(--border);box-shadow:var(--shadow);min-width:0}
+.grid .panel{display:flex;flex-direction:column;padding:0 23px}.paneltop{height:64px;gap:8px;flex-shrink:0}
+.sub{font-size:.84rem;color:var(--muted);border-left:1px solid var(--border);padding-left:12px;margin-left:4px}
+.action,.detail,.method{color:var(--blue);font-weight:550}.action:hover,.detail:hover,.method:hover{color:#2430b5}
+.rulelist{display:flex;flex:1;flex-direction:column;justify-content:center;gap:14px;padding:5px 0 21px}
+.rule{display:grid;grid-template-columns:minmax(124px,1.22fr) minmax(147px,1.5fr) 63px minmax(88px,1fr) 88px 23px;gap:9px;align-items:center}
+.origin{gap:9px;font-size:.92rem;justify-content:start;font-weight:550}
+.phrase{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.metricIcon{background:#eeefff;border-radius:9px;width:34px;height:34px;color:#6154d9;display:grid;place-items:center;flex-shrink:0}
+.metricIcon.pe,.metricIcon.price{color:#148770;background:#e4f7f1}.metricIcon.vol,.metricIcon.drawdown{color:#2672cb;background:#e6f3ff}
+.select,.number{display:flex;align-items:center;position:relative;min-width:0}
+.select select,.number input{width:100%;height:40px;font-size:.9rem;padding:0 28px 0 12px;appearance:none;-webkit-appearance:none;background:#fcfdff}
+.select select[data-prop=op]{font-size:1.06rem;font-weight:600;padding-left:14px}.select select:hover,.number input:hover{border-color:#bcc7df}
+.number input{font-weight:600;font-size:.96rem;padding-right:25px;-moz-appearance:textfield}
+.number input::-webkit-inner-spin-button,.number input::-webkit-outer-spin-button{appearance:none;margin:0}
+.number span,.select svg{pointer-events:none;position:absolute;right:10px;color:var(--muted);font-size:.87rem}
+.why{font-size:.8rem;gap:3px;color:#5666a0;background:#f1f4ff;min-height:30px;border-radius:7px}.why:hover{background:#e3e9ff}
+.iconbtn{color:var(--muted);width:30px;height:30px;border-radius:7px}.iconbtn:hover{background:#f1f3f8}.remove{width:min(100%,23px);color:#8490a9}.remove:hover{background:#fff4ef;color:#b6452b}
+.panelbottom{min-height:65px;border-top:1px solid #e9ecf3;gap:17px;justify-content:space-between}
+.method,.quiet,.robust,.impact .action{font-size:.87rem}.quiet{color:#5e6a83}.method{color:#59659d}
+.impact .paneltop{gap:2px}.impact .select select{height:32px;padding-left:10px;font-size:.87rem}
+.charthead{gap:12px;justify-content:space-between;color:#616d86;font-size:.875rem}.charthead b{font-size:1.7rem;line-height:1.1;color:var(--ink);margin-right:3px}.tone{color:var(--blue);font-weight:550}
+.hint{color:#707d98;font-size:.79rem;margin-right:auto}.pending{border-color:#6071f3!important}.pending .primary{background:#2736ba}.drawer .row+.callout{margin-top:13px}
+.graph{position:relative;display:grid;align-content:center;margin:2px 0 8px;flex:1}
+.curve{width:100%;overflow:visible;display:block}.curve text{font-size:13.2px;fill:#717d96;font-family:inherit}.curve .point-label{fill:white;font-weight:600}
+#threshold{position:absolute;inset:0 4.9% 0 7.1%;height:100%;width:88%;margin:0;opacity:0;cursor:ew-resize}
+.graph:focus-within{outline:2px solid #8694ff;border-radius:8px}
+.impact .panelbottom{gap:6px}.robust{color:#525f77;gap:4px}.robust .ic,.robust b{color:var(--teal)}
+.results{margin-top:20px;overflow:hidden}.resulttop{padding:17px 23px;gap:15px}
+.tabs{display:flex;gap:3px;background:#f3f5fa;padding:4px;border-radius:10px;margin-left:5px}
+.tab{min-height:30px;padding:4px 13px;border-radius:7px;color:#64708a;gap:6px}
+.tab.chosen{background:white;box-shadow:0 1px 4px #24356116;color:var(--blue);font-weight:600}
+.find{gap:7px;border:1px solid var(--border);border-radius:8px;padding:0 11px;width:175px;color:var(--muted)}
+.find input{width:100%;height:36px;outline:none;border:none;font-size:.875rem;color:var(--ink);background:none}.find:focus-within{border-color:#7180ed}
+input::placeholder{color:#8692aa}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:.91rem}
+th,td{padding:12px 13px;border-bottom:1px solid #ebeff5}th{background:#f7f9fc;color:#5b6883;font-weight:500;font-size:.85rem}
+th button{color:inherit;font-size:inherit;gap:3px}th button svg{color:#8f9ab2}.num{text-align:right}.num .ic{margin-right:4px}
+td.num{font-family:'Segoe UI','Microsoft YaHei',sans-serif;font-size:.96rem;font-weight:500}
+.stocklist th:first-child,.stocklist td:first-child{width:38px;padding:0 0 0 24px}.stocklist td:last-child,.stocklist th:last-child{padding-right:22px}
+.stocklist td:nth-last-child(2),.stocklist th:nth-last-child(2){text-align:center}
+.stocklist tr{cursor:pointer}.stocklist tbody tr:hover,.checked{background:#f8f9ff}.stocklist tr:last-child td{border-bottom:none}
+input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;margin:0;vertical-align:middle}
+.stock{flex-direction:column;gap:2px;align-items:start;font-weight:620;font-size:.95rem}.stock small{font-weight:400;color:#79859c;font-size:.8rem}
+.industry{color:#596681}.badge{display:inline-flex;gap:4px;border-radius:7px;padding:4px 8px;font-size:.82rem;font-weight:550}
+.badge.in,.ok,.pass{color:var(--teal)}.badge.in{background:#e7f7f2}.badge.out,.warn,.fail,.missing{color:var(--amber)}.badge.out{background:#fff3eb}.badge.unknown{color:#71589c;background:#f4eeff}
+.spark{gap:9px;justify-content:end;font-size:.875rem}.meter{width:54px;height:6px;border-radius:8px;background:#e9edf7}.meter i{background:#7581f1;display:block;height:100%;border-radius:8px}
+footer{justify-content:space-between;gap:16px;color:#758198;padding:22px 0 32px;font-size:.83rem}footer button{font-size:inherit}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 10px;min-height:125px;flex:1;color:var(--muted);font-size:.9rem}.empty b{color:#43506c}
+.banner,.changed,.searchnote{margin-bottom:15px;gap:12px;background:#f0f3ff;color:#354b93;padding:13px 18px;border-radius:10px;font-size:.875rem;line-height:1.6}
+.banner>div{flex:1}.banner button,.searchnote button{color:var(--blue);white-space:nowrap;font-weight:600}.banner.bad{background:#ffefef;color:#ab3737}.warnbg,.warning{background:#fff7e9;color:#98590c}
+.changed,.searchnote{margin:0 20px 12px;flex-wrap:wrap}.deltas{gap:16px;flex-wrap:wrap}.changed b{flex:none}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;border-radius:18px;max-width:min(660px,96vw);width:100%;color:var(--ink);box-shadow:0 18px 70px #152b6030;padding:0;max-height:89dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#13214263;backdrop-filter:blur(3px)}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(690px,97vw);border-radius:19px 0 0 19px}dialog.wide{max-width:min(820px,96vw)}
+.modalhead{padding:17px 24px;justify-content:space-between;border-bottom:1px solid var(--border)}.modalhead h2{font-size:1.22rem}
+.modalbody{padding:22px 24px 26px;overflow:auto;font-size:.95rem;line-height:1.72;overscroll-behavior:contain}
+.modalbody p{margin:9px 0;overflow-wrap:anywhere}.modalbody h3{font-size:1.03rem;margin:22px 0 8px}.modalbody :first-child{margin-top:0}
+.muted,small{color:var(--muted);font-size:.87rem}.box,.callout,.math,.warning{padding:14px 17px;border-radius:12px}
+.box{border:1px solid var(--border)}.callout{background:#eef2ff;color:#35437f}.callout>b{font-size:1.08rem}.math{background:#f6f8fc;color:#42506a;font-size:.89rem}
+.links,.chips,.row,.end{gap:10px;flex-wrap:wrap}.links,.chips{margin:12px 0 2px}.links a{font-size:.88rem}
+.choice{border:1px solid #d9dfed;padding:7px 12px;font-size:.88rem;border-radius:9px}.choice.selected{color:var(--blue);border-color:#a9b3ff;background:#f3f4ff}
+.end{margin-top:20px;justify-content:flex-end}.stack{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}.block{display:block;font-weight:550}.block input{display:block;width:100%;padding:12px;margin:8px 0}
+.mini th,.mini td{padding:10px 12px;font-size:.875rem}.mini td{white-space:normal}.mini td:first-child,.mini th{white-space:nowrap}.mini tr td:last-child{min-width:95px}.mini .action{display:inline;font-size:inherit}
+.modalbody .scroll{margin:13px 0;border:1px solid var(--border);border-radius:10px}.mini tbody tr:last-child td{border-bottom:0}
+summary{color:#38499c;font-weight:550}details{margin:13px 0;padding:12px;background:#f7f9fd;border-radius:10px}
+.choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choose label{display:flex;gap:7px;align-items:center;border:1px solid var(--border);padding:10px;border-radius:9px;cursor:pointer}.choose small{margin-left:auto}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);border-radius:10px;z-index:8;background:#1a2544;color:white;padding:12px 20px;box-shadow:var(--shadow);font-size:.92rem}
+@media(min-width:1500px){.hero{padding-top:34px}.rulelist{gap:20px}.rule{gap:14px}.grid{gap:24px}}
+@media(max-width:1220px){.hint{display:none}.wrap{width:95%}.grid{grid-template-columns:minmax(593px,1.53fr) minmax(355px,1fr);gap:14px}.grid .panel{padding:0 16px}.rule{grid-template-columns:minmax(121px,1.2fr) minmax(141px,1.4fr) 54px minmax(83px,1fr) 79px 20px;gap:7px}.origin{gap:6px;font-size:.88rem}.metricIcon{width:30px;height:32px}.number input,.select select{padding-left:8px}.select select[data-prop=op]{padding-left:10px}.panelbottom{gap:10px}.robust,.impact .action{font-size:.815rem}.meter{width:36px}.stocklist td,.stocklist th{padding-left:9px;padding-right:9px}}
+@media(max-width:1020px){.wrap{width:94%}.grid{display:flex;flex-direction:column}.paneltop{height:58px}.impact .paneltop{height:53px}.impact .panelbottom{min-height:52px}.graph{max-width:510px;width:100%;margin:-8px auto 6px}.panelbottom{min-height:58px}.resulttop{flex-wrap:wrap;gap:10px}.find{width:138px}.examples{gap:7px;flex-wrap:wrap}.rule{grid-template-columns:1.3fr 1.6fr 62px 1fr 92px 25px;gap:10px}.nav{gap:16px}nav{gap:20px;margin-left:10px}.navbtn+.navbtn{padding-left:14px}.hero{padding:19px 0}.resulttop .tab{padding-inline:8px}}
+@media(max-width:740px){.nav{height:58px;gap:12px}.brand{font-size:1.12rem;gap:6px;white-space:nowrap}.brand svg{width:32px}.navbtn span,nav .active,nav .ic,.examples .more,.examples>span,.dot{display:none}.navbtn+.navbtn{border:none;padding:0}nav button,.navbtn{font-size:.86rem;white-space:nowrap}nav{margin-left:0;order:1}.navbtn:last-child{order:2}.hero{padding:20px 0 14px}.headrow{margin-bottom:14px}h1{font-size:1.22rem}h2{font-size:1.03rem}.asof{font-size:.75rem;gap:5px}.headrow .ic:last-child{display:none}
+#ask{padding:8px 7px 8px 12px;gap:6px;border-radius:12px}#intent{font-size:1rem}#ask .primary{padding:0 11px;font-size:.875rem;min-height:38px}#ask .primary svg{display:none}#ask>svg{width:19px}
+.examples{flex-wrap:nowrap;overflow:auto;margin-top:11px;scrollbar-width:none}.examples button{white-space:nowrap;font-size:.8rem;padding:4px 10px}
+.grid .panel{padding:0 14px;border-radius:14px}.rule{display:grid;grid-template-columns:minmax(139px,1.6fr) 56px minmax(88px,1fr) 23px;gap:7px 6px}.rulelist{gap:11px;padding:0 0 14px}
+.rule .origin{grid-column:1/3}.metricIcon{background:transparent!important;width:21px;height:26px}.rule .why{grid-column:3;grid-row:1;font-size:.78rem;min-height:24px}.rule .remove{grid-row:1;grid-column:4}.rule .number{grid-column:3/5}.rule .select select,.number input{height:36px;font-size:.87rem}.panelbottom{gap:7px}.method,.quiet,.robust,.impact .action{font-size:.78rem}.panelbottom .primary{font-size:.83rem;padding:7px 10px;min-height:34px}
+.graph{margin:0 auto 8px}.results{margin-top:14px}.resulttop{padding:14px;gap:10px}.tabs{margin-left:auto}.resulttop .tab{font-size:.79rem;padding:3px 7px;min-height:26px}.resulttop .spacer{display:none}.find{width:50%;flex:auto}.find input{height:32px}.resulttop .secondary{min-height:34px;font-size:.84rem;padding:6px 12px}.stocklist td,.stocklist th{font-size:.84rem}.stocklist th:first-child,.stocklist td:first-child{padding-left:12px}.stocklist td:nth-child(2),.stocklist th:nth-child(2){position:sticky;left:0;background:white;box-shadow:4px 0 4px #1f458008}.stocklist .stock{font-size:.89rem}
+footer{align-items:start;flex-direction:column;gap:6px;line-height:1.5}.choose{grid-template-columns:1fr 1fr}.choose label{padding:8px;font-size:.85rem}.modalbody{padding:16px}.modalhead{padding:12px 16px}.toast{width:max-content;max-width:90%;text-align:center}.changed{margin:0 10px 10px}.mini td{min-width:85px}}
+@media(max-width:480px){#intent{font-size:.89rem}.asof .dot{display:inline-flex}.asof{gap:4px;font-size:.74rem}#ask .primary{padding-inline:9px}#ask{gap:4px;padding-left:8px}}
+@media(max-width:360px){.rule{grid-template-columns:minmax(112px,1.5fr) 47px minmax(60px,1fr) 20px;gap:5px}.rule .select select{padding-left:5px;font-size:.78rem;padding-right:14px}.select svg{right:4px}.grid .panel{padding:0 9px}.asof{font-size:.69rem}.tab{padding:3px 5px!important}.resulttop{padding:12px 8px}.brand{font-size:1rem}.brand svg{width:25px}}
+@media(max-width:395px){.navbtn .ic:not(:only-child){display:none}.nav{gap:8px}.wrap{width:96%}.panelbottom .primary .ic,.quiet .ic,.robust .ic,.asof .ic{display:none}.tab{gap:3px}.navbtn,nav button{font-size:.81rem}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7486ff"/><stop offset="1" stop-color="#4434d7"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M8 25 16 15 23 22 32 10" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 31H31" stroke="#98e5fd" stroke-width="3.4" stroke-linecap="round"/></svg>知衡</div>
+<nav><button class="active" data-act="home">智能选股</button><button data-act="library"><i data-i="bookmark"></i>我的策略<span id="savedCount"></span></button></nav>
+<div class="spacer"></div>
+<button class="navbtn" data-act="data"><i data-i="database"></i>数据与口径</button>
+<button class="navbtn" data-act="help" aria-label="使用指南"><i data-i="circle-help"></i><span>使用指南</span></button>
+</div></header>
+<main class="wrap" id="main">
+<section class="hero">
+<div class="headrow">
+<h1>选股工作台</h1>
+<button data-act="data" class="asof" id="asof">正在校验快照…</button>
+</div>
+<form id="ask"><i data-i="sparkles"></i><input id="intent" aria-label="描述选股意图" maxlength="240" autocomplete="off" placeholder="描述你的选股想法，或继续修改条件"><button type="submit" class="primary"><i data-i="scan-line"></i>解析意图</button></form>
+<div class="examples"><span>试一试</span><button data-act="sample" data-k="0">稳健成长</button><button data-act="sample" data-k="1">高 ROE、低回撤</button><button data-act="sample" data-k="2">市盈率上限调到 18 倍</button><button data-act="sample" data-k="3">冲突示例</button><button class="more" data-act="help">支持哪些说法？</button></div>
+</section>
+<div id="notices" aria-live="polite"></div>
+<div class="grid">
+<section class="panel rules" id="conditions" aria-label="筛选条件"></section>
+<section class="panel impact" id="impact" aria-label="条件敏感度"></section>
+</div>
+<section id="results" class="panel results" aria-label="筛选结果"></section>
+<footer><span>历史样本仅用于研究演示，不构成投资建议。筛选结果不代表未来表现。</span><button data-act="data">查看数据来源与局限</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<noscript>请启用 JavaScript 运行本地筛选引擎。</noscript>
+<script>'use strict';
+const modules = Object.create(null);
+const EMBEDDED_SNAPSHOT={"asOf":"2026-12-18","period":"2025","dates":["2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"rows":[{"code":"600519","name":"贵州茅台","industry":"白酒","profit":-4.53,"revenue":-1.21,"eps":65.66,"roe":32.53,"raw":{"profit2025":82320067101.68,"profit2024":86228146421.62,"revenue2025":168838102514.79,"revenue2024":170899152276.34,"unit":"元"},"reportDate":"2026-04-17","source":"贵州茅台 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12104102&stockid=600519","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600519/history/","verifyUrl":"https://cn.investing.com/equities/moutai-historical-data","dividend":{"date":"2026-12-18","cash":25.6,"url":"https://static.cninfo.com.cn/finalpage/2026-12-12/1225720858.PDF#page=1"},"price":1516.44,"vol":19.43638458696171,"drawdown":3.1465589769476696,"stats":{"n":20,"sum":0.02188973729638244,"squares":0.0028722468674187967,"peak":1485.75,"trough":1439,"peakDate":"2026-11-20","troughDate":"2026-11-23"}},{"code":"000858","name":"五粮液","industry":"白酒","profit":-71.89,"revenue":-54.55,"eps":2.3068,"roe":6.89,"raw":{"profit2025":8954257202.51,"profit2024":31853172533.98,"revenue2025":40528509770.23,"revenue2024":89175178322.7,"unit":"元"},"reportDate":"2026-04-30","source":"五粮液 2025 年报摘要（新浪财经公告）","url":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12294749&stockid=000858","extraUrl":"https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF#page=7","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/000858/history/","verifyUrl":"https://cn.investing.com/equities/wuliangye-a-historical-data","price":76.15,"vol":24.323738977649704,"drawdown":4.1140837960625944,"stats":{"n":20,"sum":0.05069974507703423,"squares":0.004589333238973911,"peak":79.24,"trough":75.98,"peakDate":"2026-12-10","troughDate":"2026-12-17"}},{"code":"000333","name":"美的集团","industry":"家电","profit":14.03,"revenue":12.11,"eps":5.8,"roe":19.7,"raw":{"profit2025":43945411,"profit2024":38537237,"revenue2025":456451731,"revenue2024":407149600,"unit":"千元"},"reportDate":"2026-03-31","source":"美的集团 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12043884&stockid=000333","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/000333/history/","verifyUrl":"https://cn.investing.com/equities/midea-group-a-historical-data","dividend":{"date":"2026-11-30","cash":0.5,"url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301326_c.pdf#page=2"},"price":93.3,"vol":19.686546475142972,"drawdown":4.735287913942206,"stats":{"n":20,"sum":-0.014701474999221587,"squares":0.0029328868787708686,"peak":94.82,"trough":90.33,"peakDate":"2026-11-20","troughDate":"2026-12-03"}},{"code":"000651","name":"格力电器","industry":"家电","profit":-9.89,"revenue":-9.89,"eps":5.2,"roe":20.3,"raw":{"profit2025":29003103411.66,"profit2024":32184570372.28,"revenue2025":170447058533.57,"revenue2024":189163654064.64,"unit":"元"},"reportDate":"2026-04-29","source":"格力电器 2025 年报（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12270401&stockid=000651","extraUrl":"https://static.cninfo.com.cn/finalpage/2026-04-29/1225250395.PDF#page=2","note":"按主要会计数据表的营业收入计算。营收与归母净利润同比经四舍五入均为 -9.89%，营业总收入同比另为 -9.96%。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/000651/history/","verifyUrl":"https://cn.investing.com/equities/gree-electric-a-historical-data","price":39.57,"vol":19.55011830916071,"drawdown":4.880429477794046,"stats":{"n":20,"sum":-0.030597327409126907,"squares":0.0029285302159359947,"peak":40.98,"trough":38.98,"peakDate":"2026-12-07","troughDate":"2026-12-09"}},{"code":"600036","name":"招商银行","industry":"银行","profit":1.21,"revenue":0.01,"eps":5.7,"roe":13.44,"raw":{"profit2025":150181,"profit2024":148391,"revenue2025":337532,"revenue2024":337488,"unit":"百万元"},"reportDate":"2026-03-28","source":"招商银行 2025 年报摘要（新浪财经公告）","url":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12032890&stockid=600036","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600036/history/","verifyUrl":"https://cn.investing.com/equities/merchants-bank-historical-data","price":42.78,"vol":14.397682453969896,"drawdown":4.568181818181818,"stats":{"n":20,"sum":-0.02731445707860536,"squares":0.0016002293516327723,"peak":44,"trough":41.99,"peakDate":"2026-11-20","troughDate":"2026-11-30"}},{"code":"601398","name":"工商银行","industry":"银行","profit":0.7,"revenue":2,"eps":1,"roe":9.45,"raw":{"profit2025":368562,"profit2024":365863,"revenue2025":838270,"revenue2024":821803,"unit":"百万元"},"reportDate":"2026-03-28","source":"工商银行 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12033953&stockid=601398","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601398/history/","verifyUrl":"https://cn.investing.com/equities/icbc-ss-historical-data","price":8.73,"vol":17.254977454518343,"drawdown":7.553191489361702,"stats":{"n":20,"sum":-0.07267886546811841,"squares":0.002508932577525846,"peak":9.4,"trough":8.69,"peakDate":"2026-11-20","troughDate":"2026-12-15"}},{"code":"601318","name":"中国平安","industry":"保险","profit":6.5,"revenue":2.1,"eps":7.68,"roe":14,"raw":{"profit2025":134778,"profit2024":126607,"revenue2025":1050506,"revenue2024":1028925,"unit":"百万元"},"reportDate":"2026-03-27","source":"中国平安 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12025016&stockid=601318","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601318/history/","verifyUrl":"https://cn.investing.com/equities/cn-ping-an-historical-data","price":53.69,"vol":20.001422777725768,"drawdown":4.98220640569395,"stats":{"n":20,"sum":-0.030889635699792306,"squares":0.003064010602513926,"peak":56.2,"trough":53.4,"peakDate":"2026-12-01","troughDate":"2026-12-15"}},{"code":"600900","name":"长江电力","industry":"电力","profit":6.17,"revenue":2.07,"eps":1.4101,"roe":15.9,"raw":{"profit2025":34502809176.39,"profit2024":32496172808.65,"revenue2025":86241940222.2,"revenue2024":84491870566.52,"unit":"元"},"reportDate":"2026-04-30","source":"长江电力 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12283240&stockid=600900","note":"同比以本期年报列出的上年调整后数据为基准。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600900/history/","verifyUrl":"https://cn.investing.com/equities/yangtze-power-historical-data","price":30.44,"vol":13.923681956909803,"drawdown":5.193992490613266,"stats":{"n":20,"sum":-0.03726183189720589,"squares":0.0015311323111764387,"peak":31.96,"trough":30.3,"peakDate":"2026-11-25","troughDate":"2026-12-10"}},{"code":"601088","name":"中国神华","industry":"煤炭","profit":-5.3,"revenue":-13.2,"eps":2.66,"roe":12.76,"raw":{"profit2025":52849,"profit2024":55805,"revenue2025":294916,"revenue2024":339788,"unit":"百万元"},"reportDate":"2026-03-31","source":"中国神华 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12048551&stockid=601088","note":"同比以本期年报列出的上年调整后数据为基准。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601088/history/","verifyUrl":"https://cn.investing.com/equities/china-shenhua-historical-data","price":50.99,"vol":23.91975926925321,"drawdown":6.754716981132075,"stats":{"n":20,"sum":-0.017432794558090103,"squares":0.004329061301416918,"peak":53,"trough":49.42,"peakDate":"2026-11-26","troughDate":"2026-12-10"}},{"code":"600030","name":"中信证券","industry":"证券","profit":38.58,"revenue":28.79,"eps":1.96,"roe":10.59,"raw":{"profit2025":30076100951.5,"profit2024":21703696593.02,"revenue2025":74854368352.85,"revenue2024":58119003450.22,"unit":"元"},"reportDate":"2026-03-27","source":"中信证券 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12022837&stockid=600030","note":"营业收入同比使用年报重述后的比较数。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600030/history/","verifyUrl":"https://cn.investing.com/equities/citic-historical-data","price":25.15,"vol":24.35095649112487,"drawdown":4.299847792998478,"stats":{"n":20,"sum":-0.00732490345449599,"squares":0.0044734813449041014,"peak":26.28,"trough":25.15,"peakDate":"2026-11-30","troughDate":"2026-12-18"}},{"code":"600276","name":"恒瑞医药","industry":"医药","profit":21.69,"revenue":13.02,"eps":1.19,"roe":14.26,"raw":{"profit2025":7711054811.98,"profit2024":6336527014.75,"revenue2025":31629416193.83,"revenue2024":27984605342.06,"unit":"元"},"reportDate":"2026-03-26","source":"恒瑞医药 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12019371&stockid=600276","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600276/history/","verifyUrl":"https://cn.investing.com/equities/hengrui-medi-historical-data","price":45.6,"vol":26.16697408410277,"drawdown":7.040816326530612,"stats":{"n":20,"sum":-0.027600379904366812,"squares":0.00520058909681471,"peak":49,"trough":45.55,"peakDate":"2026-11-30","troughDate":"2026-12-17"}},{"code":"601899","name":"紫金矿业","industry":"有色金属","profit":61.55,"revenue":14.96,"eps":1.95,"roe":33.04,"raw":{"profit2025":51777327785,"profit2024":32050602437,"revenue2025":349079082852,"revenue2024":303639957153,"unit":"元"},"reportDate":"2026-03-21","source":"紫金矿业 2025 年报摘要（新浪财经公告）","url":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009555&stockid=601899","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601899/history/","verifyUrl":"https://cn.investing.com/equities/zijin-mining-historical-data","price":25.04,"vol":34.70469282058216,"drawdown":5.317394888705689,"stats":{"n":20,"sum":0.05833999759510122,"squares":0.00925108981821125,"peak":24.26,"trough":22.97,"peakDate":"2026-11-23","troughDate":"2026-11-25"}},{"code":"600887","name":"伊利股份","industry":"乳制品","profit":36.82,"revenue":0.21,"eps":1.83,"roe":20.87,"raw":{"profit2025":11565166497.81,"profit2024":8452859993.18,"revenue2025":115636231250.05,"revenue2024":115393310976.69,"unit":"元"},"reportDate":"2026-04-30","source":"伊利股份 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12279892&stockid=600887","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600887/history/","verifyUrl":"https://cn.investing.com/equities/yili-company-historical-data","dividend":{"date":"2026-12-16","cash":0.42,"url":"https://static.cninfo.com.cn/finalpage/2026-12-10/1225716614.PDF#page=1"},"price":33.9,"vol":26.03885915957464,"drawdown":4.4921316165951355,"stats":{"n":20,"sum":0.01889756581556923,"squares":0.005129927939493694,"peak":34.95,"trough":33.38,"peakDate":"2026-12-07","troughDate":"2026-12-17"}},{"code":"002594","name":"比亚迪","industry":"汽车","profit":-18.97,"revenue":3.46,"eps":3.58,"roe":15.31,"raw":{"profit2025":32619022000,"profit2024":40254346000,"revenue2025":803964958000,"revenue2024":777102455000,"unit":"元"},"reportDate":"2026-03-28","source":"比亚迪 2025 年报（巨潮资讯）","url":"https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=11","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/002594/history/","verifyUrl":"https://cn.investing.com/equities/byd-a-historical-data","price":74.45,"vol":34.569530606763635,"drawdown":10.190763052208835,"stats":{"n":20,"sum":-0.0633060926226563,"squares":0.009210699132073043,"peak":79.68,"trough":71.56,"peakDate":"2026-11-20","troughDate":"2026-12-09"}},{"code":"300750","name":"宁德时代","industry":"动力电池","profit":42.28,"revenue":17.04,"eps":16.14,"roe":24.91,"raw":{"profit2025":72201282,"profit2024":50744682,"revenue2025":423701834,"revenue2024":362012554,"unit":"千元"},"reportDate":"2026-03-10","source":"宁德时代 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11987703&stockid=300750","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/300750/history/","verifyUrl":"https://cn.investing.com/equities/amperex-tech-a-historical-data","price":205.3,"vol":42.9263973630187,"drawdown":12.380367020809553,"stats":{"n":20,"sum":-0.09655683021114358,"squares":0.014359350049524279,"peak":227.78,"trough":199.58,"peakDate":"2026-11-20","troughDate":"2026-12-09"}},{"code":"600309","name":"万华化学","industry":"化工","profit":-3.88,"revenue":11.62,"eps":3.99,"roe":12.44,"raw":{"profit2025":12527201094.15,"profit2024":13033066612.84,"revenue2025":203234573814.42,"revenue2024":182069119160.94,"unit":"元"},"reportDate":"2026-04-21","source":"万华化学 2025 年报（巨潮资讯）","url":"https://static.cninfo.com.cn/finalpage/2026-04-21/1225130793.PDF#page=7","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600309/history/","verifyUrl":"https://cn.investing.com/equities/yantai-wanhua-historical-data","price":69,"vol":20.500927797952695,"drawdown":4.441588117680663,"stats":{"n":20,"sum":-0.0015910036562648555,"squares":0.0031689649658065058,"peak":70.02,"trough":66.91,"peakDate":"2026-12-01","troughDate":"2026-12-04"}},{"code":"000001","name":"平安银行","industry":"银行","profit":-4.2,"revenue":-10.4,"eps":2.07,"roe":9.15,"raw":{"profit2025":42633,"profit2024":44508,"revenue2025":131442,"revenue2024":146695,"unit":"百万元"},"reportDate":"2026-03-21","source":"平安银行 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009198&stockid=000001","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/000001/history/","verifyUrl":"https://cn.investing.com/equities/ping-an-bank-a-historical-data","price":11.7,"vol":10.609161166967482,"drawdown":6.024096385542169,"stats":{"n":20,"sum":-0.043012251548064095,"squares":0.0009411263846645171,"peak":12.45,"trough":11.7,"peakDate":"2026-11-26","troughDate":"2026-12-18"}},{"code":"601857","name":"中国石油","industry":"石油石化","profit":-4.5,"revenue":-2.5,"eps":0.86,"roe":10.1,"raw":{"profit2025":157302,"profit2024":164676,"revenue2025":2864469,"revenue2024":2937981,"unit":"百万元"},"reportDate":"2026-03-30","source":"中国石油 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12034546&stockid=601857","note":"按中国企业会计准则披露的主要会计数据。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601857/history/","verifyUrl":"https://cn.investing.com/equities/petrochina-ss-historical-data","price":12.33,"vol":34.68095107556287,"drawdown":9.984871406959153,"stats":{"n":20,"sum":-0.06498392068329584,"squares":0.00927963715713299,"peak":13.22,"trough":11.9,"peakDate":"2026-11-20","troughDate":"2026-12-14"}},{"code":"601166","name":"兴业银行","industry":"银行","profit":0.34,"revenue":0.24,"eps":3.46,"roe":9.15,"raw":{"profit2025":77469,"profit2024":77205,"revenue2025":212741,"revenue2024":212226,"unit":"百万元"},"reportDate":"2026-03-27","source":"兴业银行 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12025290&stockid=601166","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/601166/history/","verifyUrl":"https://cn.investing.com/equities/ind-bank-historical-data","price":19.32,"vol":15.578249835313851,"drawdown":6.4751703992210325,"stats":{"n":20,"sum":-0.048496673196568474,"squares":0.0019473406078970841,"peak":20.54,"trough":19.21,"peakDate":"2026-11-26","troughDate":"2026-12-16"}},{"code":"600019","name":"宝钢股份","industry":"钢铁","profit":40.53,"revenue":-1.43,"eps":0.48,"roe":5.07,"raw":{"profit2025":10346,"profit2024":7362,"revenue2025":317508,"revenue2024":322116,"unit":"百万元"},"reportDate":"2026-04-30","source":"宝钢股份 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12277859&stockid=600019","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600019/history/","verifyUrl":"https://cn.investing.com/equities/baoshan-steel-historical-data","price":6.04,"vol":12.26791216956205,"drawdown":4.73186119873817,"stats":{"n":20,"sum":-0.04784563266197672,"squares":0.0012491950341942807,"peak":6.34,"trough":6.04,"peakDate":"2026-11-20","troughDate":"2026-12-18"}},{"code":"600028","name":"中国石化","industry":"石油石化","profit":-36.8,"revenue":-9.5,"eps":0.262,"roe":3.86,"raw":{"profit2025":31809,"profit2024":50313,"revenue2025":2783583,"revenue2024":3074562,"unit":"百万元"},"reportDate":"2026-03-23","source":"中国石化 2025 年报摘要（新浪财经公告）","url":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009908&stockid=600028","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600028/history/","verifyUrl":"https://cn.investing.com/equities/china-petroleum---chemical-corp-historical-data","price":5.67,"vol":30.251149351663827,"drawdown":7.131011608623549,"stats":{"n":20,"sum":-0.057988701608954085,"squares":0.007067939517316534,"peak":6.03,"trough":5.6,"peakDate":"2026-11-20","troughDate":"2026-12-10"}},{"code":"600690","name":"海尔智家","industry":"家电","profit":4.39,"revenue":5.71,"eps":2.12,"roe":16.98,"raw":{"profit2025":19552798222.85,"profit2024":18731046273.17,"revenue2025":302346783918.3,"revenue2024":286015294936.52,"unit":"元"},"reportDate":"2026-03-27","source":"海尔智家 2025 年报（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12024960&stockid=600690","note":"同比以本期年报列出的上年调整后数据为基准。","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/sha/600690/history/","verifyUrl":"https://cn.investing.com/equities/qingdao-haier-historical-data","price":23.4,"vol":26.137833231134756,"drawdown":5.821025195482189,"stats":{"n":20,"sum":0.018906244751014434,"squares":0.005168880318161675,"peak":23.02,"trough":21.68,"peakDate":"2026-11-20","troughDate":"2026-12-02"}},{"code":"002415","name":"海康威视","industry":"安防","profit":18.52,"revenue":0.01,"eps":1.546,"roe":17.3,"raw":{"profit2025":14195371894.42,"profit2024":11977327023.54,"revenue2025":92507796069.94,"revenue2024":92495525118.3,"unit":"元"},"reportDate":"2026-04-18","source":"海康威视 2025 年报摘要（新浪财经公告）","url":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12113895&stockid=002415","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/002415/history/","verifyUrl":"https://cn.investing.com/equities/hik-vision-digi-a-historical-data","price":35.75,"vol":24.689970674681543,"drawdown":5.843971631205674,"stats":{"n":20,"sum":0.016381251346837877,"squares":0.004609567423124115,"peak":35.25,"trough":33.19,"peakDate":"2026-11-20","troughDate":"2026-11-26"}},{"code":"000725","name":"京东方A","industry":"显示面板","profit":10.03,"revenue":3.13,"eps":0.16,"roe":4.39,"raw":{"profit2025":5856966754,"profit2024":5323248974,"revenue2025":204590222888,"revenue2024":198380605661,"unit":"元"},"reportDate":"2026-04-01","source":"京东方A 2025 年报（新浪财经公告）","url":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12053576&stockid=000725","priceSource":"Stock Analysis · Historical Data · Close","priceUrl":"https://stockanalysis.com/quote/she/000725/history/","verifyUrl":"https://cn.investing.com/equities/boe-technology-a-historical-data","price":4.32,"vol":38.93582372741382,"drawdown":10.416666666666666,"stats":{"n":20,"sum":-0.01038306640170572,"squares":0.011435536838836606,"peak":4.8,"trough":4.3,"peakDate":"2026-11-27","troughDate":"2026-12-04"}}]};
+modules.engine=(()=>{
+// All decisions are numeric, use a field allowlist, and run without model calls.
+const metrics = Object.freeze({
+  profit:   { label: '归母净利润同比', unit: '%', formula: '年报披露的归属于上市公司股东的净利润同比增幅。上年基数不可比时留空。' },
+  revenue:  { label: '营收同比', unit: '%', formula: '年报披露的营业收入相对上年同期的增幅。' },
+  pe:       { label: '静态市盈率', unit: '倍', formula: '截止日收盘价 ÷ 年报基本每股收益（元/股）。每股收益非正时不参与估值比较。' },
+  vol:      { label: '20日年化波动率', unit: '%', formula: '用 21 个收盘价计算 20 个简单日收益率（当日收盘价 ÷ 前收盘价 − 1），取样本标准差（分母 19）× √252 × 100%。' },
+  drawdown: { label: '20日最大回撤', unit: '%', formula: '在含期初的 21 个收盘价中，逐日计算（截至该日最高收盘价 − 当日收盘价）÷ 截至该日最高收盘价，取最大值，以正幅度表示。' },
+  price:    { label: '收盘价', unit: '元', formula: '行情截止日该证券的每股收盘价，不以前一日价格补缺。' },
+  roe:      { label: '加权 ROE', unit: '%', formula: '年报披露的加权平均净资产收益率。' }
+})
+for (const item of Object.values(metrics)) Object.freeze(item)
+
+const ops = {
+  '>':  (a, b) => a > b,
+  '>=': (a, b) => a >= b,
+  '<':  (a, b) => a < b,
+  '<=': (a, b) => a <= b,
+  '=':  (a, b) => a === b
+}
+const symbols = { '>=': '≥', '<=': '≤' }
+const finite = Number.isFinite
+const positive = n => finite(n) && n > 0
+
+// Intersect open or closed bounds. Equality tightens both at once.
+function checkRules(rules) {
+  if (!Array.isArray(rules) || !rules.length) return ['请至少设置一项筛选条件。']
+  const ranges = new Map()
+  const errors = []
+  for (const [i, rule] of rules.entries()) {
+    const { field, op, value } = rule ?? {}
+    if (typeof field !== 'string' || !Object.hasOwn(metrics, field) ||
+        typeof op !== 'string' || !Object.hasOwn(ops, op)) {
+      errors.push(`第 ${i + 1} 项的指标或比较方式不受支持。`)
+      continue
+    }
+    const { label } = metrics[field]
+    if (!finite(value) || Math.abs(value) > 1_000_000) {
+      errors.push(`${label}需输入绝对值不超过 100 万的有限数值。`)
+      continue
+    }
+    const positiveOnly = field === 'price' || field === 'pe'
+    const nonNegative = field === 'vol' || field === 'drawdown'
+    if ((positiveOnly || nonNegative) && value < 0) {
+      errors.push(`${label}的阈值不能为负数。`)
+      continue
+    }
+    if (field === 'drawdown' && value > 100) {
+      errors.push('最大回撤幅度的阈值不能超过 100%。')
+      continue
+    }
+    const range = ranges.get(field) ?? {
+      lo: positiveOnly || nonNegative ? 0 : -Infinity, loOpen: positiveOnly,
+      hi: field === 'drawdown' ? 100 : Infinity, hiOpen: field === 'drawdown'
+    }
+    if (op === '=' || op.startsWith('>')) {
+      if (value > range.lo) { range.lo = value; range.loOpen = op === '>' }
+      else if (value === range.lo && op === '>') range.loOpen = true
+    }
+    if (op === '=' || op.startsWith('<')) {
+      if (value < range.hi) { range.hi = value; range.hiOpen = op === '<' }
+      else if (value === range.hi && op === '<') range.hiOpen = true
+    }
+    ranges.set(field, range)
+  }
+  for (const [field, { lo, hi, loOpen, hiOpen }] of ranges) {
+    if (lo > hi || (lo === hi && (loOpen || hiOpen))) {
+      const { label, unit } = metrics[field]
+      errors.push(`${label}条件冲突，${loOpen ? '>' : '≥'} ${lo}${unit} 与 ${hiOpen ? '<' : '≤'} ${hi}${unit} 无法同时成立。请修改或移除其中一项。`)
+    }
+  }
+  return [...new Set(errors)]
+}
+
+// Use common decimal ticks where they round-trip exactly. For instance,
+// 1.75 / 0.07 and (11 - 9.9) / 11 can otherwise miss inclusive boundaries.
+function ticks(values) {
+  const strings = values.map(String)
+  if (strings.some(s => s.includes('e'))) return values
+  const places = Math.max(...strings.map(s => s.split('.')[1]?.length ?? 0))
+  const scale = 10 ** places
+  const ints = values.map(n => Math.round(n * scale))
+  return ints.every((v, i) => Number.isSafeInteger(v * 100) && v / scale === values[i]) ? ints : values
+}
+
+function enrich(row) {
+  const { eps, closes } = row
+  const aggregate = !Object.hasOwn(row, 'closes')
+  const validSize = Array.isArray(closes) && closes.length === 21
+  const close = aggregate ? row.price : validSize ? closes[20] : null
+  const price = positive(close) ? close : null
+  let pe = null, vol = null, drawdown = null
+  if (price !== null && positive(eps)) {
+    const [p, e] = ticks([price, eps])
+    if (positive(p / e)) pe = p / e
+  }
+  // Published aggregates are cross-checked by validateSnapshot before use.
+  // Even if the sufficient statistics exist, a null field stays unavailable.
+  if (aggregate) {
+    if (finite(row.vol) && row.vol >= 0) vol = row.vol
+    if (finite(row.drawdown) && row.drawdown >= 0 && row.drawdown < 100) drawdown = row.drawdown
+  } else if (validSize && Array.from(closes).every(positive)) {
+    const prices = ticks(closes)
+    const returns = []
+    let peak = prices[0]
+    drawdown = 0
+    for (let i = 1; i < prices.length; i++) {
+      peak = Math.max(peak, prices[i])
+      drawdown = Math.max(drawdown, (peak - prices[i]) * 100 / peak)
+      returns.push((prices[i] - prices[i - 1]) / prices[i - 1])
+    }
+    const mean = returns.reduce((sum, n) => sum + n, 0) / returns.length
+    const variance = returns.reduce((sum, n) => sum + (n - mean) ** 2, 0) / (returns.length - 1)
+    const annual = Math.sqrt(variance * 252) * 100
+    vol = finite(annual) ? annual : null
+    if (!finite(drawdown)) drawdown = null
+  }
+  return { ...row, price, pe, vol, drawdown }
+}
+
+function missingReason(row, field) {
+  if (field === 'pe') {
+    if (!finite(row.eps)) return '年报基本每股收益缺失，无法计算静态市盈率。'
+    if (row.eps <= 0) return '基本每股收益非正，静态市盈率不适用于本次比较。'
+    if (!positive(row.price)) return '截止日收盘价缺失，无法计算静态市盈率。'
+  }
+  if ((field === 'vol' || field === 'drawdown') && Array.isArray(row.closes)) {
+    const n = Array.isArray(row.closes) ? row.closes.filter(positive).length : 0
+    return `${metrics[field].label}需要 21 个连续收盘价，当前有 ${n} 个有效值，未补缺。`
+  }
+  return `${metrics[field].label}数据缺失，无法判定。`
+}
+
+function compare(row, { field, op, value }) {
+  const actual = row[field]
+  if (!finite(actual)) {
+    return { field, op, value, actual: null, state: 'missing', reason: missingReason(row, field) }
+  }
+  const { label, unit } = metrics[field]
+  const passed = ops[op](actual, value)
+  const short = Number(actual.toFixed(2))
+  // Never show an apparent equality or a different outcome due to formatting.
+  const display = short !== actual && (short === value || ops[op](short, value) !== passed)
+    ? String(actual) : (short !== actual ? '约 ' : '') + String(short)
+  const reason = `${label} ${display}${unit}，${passed ? '满足' : '不满足'} ${symbols[op] ?? op} ${value}${unit}。`
+  return { field, op, value, actual, state: passed ? 'pass' : 'fail', reason }
+}
+
+function evaluate(rows, rules) {
+  const errors = checkRules(rules)
+  if (errors.length) throw new Error(errors.join(' '))
+  return rows.map(row => {
+    const checks = rules.map(rule => compare(row, rule))
+    // In a conjunction a known failure is definitive, even when other fields are absent.
+    const status = checks.some(c => c.state === 'fail') ? 'out'
+      : checks.some(c => c.state === 'missing') ? 'unknown' : 'in'
+    return { ...row, status, checks }
+  })
+}
+
+function diff(before, after) {
+  const selected = rows => new Set(rows.filter(r => r.status === 'in').map(r => r.code))
+  const oldSet = selected(before), newSet = selected(after)
+  return {
+    added: [...newSet].filter(code => !oldSet.has(code)),
+    removed: [...oldSet].filter(code => !newSet.has(code))
+  }
+}
+
+function validDate(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const day = new Date(s + 'T00:00:00Z')
+  return finite(day.getTime()) && day.toISOString().slice(0, 10) === s
+}
+function publicLink(s) {
+  try {
+    const u = new URL(s)
+    return typeof s === 'string' && ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password
+  } catch { return false }
+}
+const text = s => typeof s === 'string' && !!s.trim()
+const record = obj => obj !== null && typeof obj === 'object' && !Array.isArray(obj)
+
+function checkAggregates(row, dates) {
+  const { code, price, vol, drawdown, stats } = row
+  const errors = []
+  if (price !== null && !positive(price)) errors.push(`${code} 收盘价须为正数或 null。`)
+  if (vol !== null) {
+    const { n, sum, squares } = stats ?? {}
+    const residual = squares - sum ** 2 / 20
+    const estimate = Math.sqrt(Math.max(0, residual) / 19 * 252) * 100
+    if (!finite(vol) || vol < 0 || n !== 20 || !finite(sum) || !finite(squares) || squares < 0 ||
+        residual < -1e-12 || !finite(estimate) || Math.abs(estimate - vol) > 1e-6)
+      errors.push(`${code} 波动率与 20 个日收益率的统计量不符。`)
+  }
+  if (drawdown !== null) {
+    const { peak, trough, peakDate, troughDate } = stats ?? {}
+    if (!finite(drawdown) || drawdown < 0 || drawdown >= 100 ||
+        !positive(peak) || !positive(trough) || peak < trough ||
+        !Array.isArray(dates) || !dates.includes(peakDate) || !dates.includes(troughDate) ||
+        peakDate > troughDate || (peak > trough && peakDate === troughDate) ||
+        Math.abs((1 - trough / peak) * 100 - drawdown) > 1e-6)
+      errors.push(`${code} 最大回撤与峰谷价格或日期不符。`)
+  }
+  return errors
+}
+
+function checkFinancialChange(row, period, field) {
+  // Most annual reports disclose YoY to either 1 or 2 decimal places.
+  const current = row.raw?.[field + period]
+  const previous = row.raw?.[field + (Number(period) - 1)]
+  if (row[field] === null || (current === undefined && previous === undefined)) return true
+  return finite(current) && positive(previous) &&
+    Math.abs((current / previous - 1) * 100 - row[field]) <= 0.05 + 1e-10
+}
+
+function validateSnapshot(snapshot) {
+  if (!record(snapshot)) return ['数据快照格式错误。']
+  const { asOf, period, dates, rows } = snapshot
+  const errors = []
+  if (!validDate(asOf)) errors.push('快照截止日格式错误。')
+  if (typeof period !== 'string' || !/^\d{4}$/.test(period) || period + '-12-31' >= asOf)
+    errors.push('年报所属期无效或晚于行情时点。')
+  if (!Array.isArray(dates) || dates.length !== 21 ||
+      !Array.from(dates).every((d, i) => validDate(d) && (!i || dates[i - 1] < d)) ||
+      dates.at(-1) !== asOf) {
+    errors.push('需提供 21 个严格递增的行情日期，最后一天必须是快照截止日。')
+  }
+  if (!Array.isArray(rows) || !rows.length) return [...errors, '股票样本为空，无法执行筛选。']
+  const seen = new Set()
+  for (const [i, row] of rows.entries()) {
+    if (!record(row) || typeof row.code !== 'string' || !/^\d{6}$/.test(row.code)) {
+      errors.push(`第 ${i + 1} 条股票记录或代码格式错误。`)
+      continue
+    }
+    const { code, name, industry, source, url, reportDate, closes, priceSource, priceUrl } = row
+    if (seen.has(code)) errors.push(`${code} 记录重复，需核对来源。`)
+    seen.add(code)
+    if (!text(name) || !text(industry)) errors.push(`${code} 缺少名称或行业。`)
+    if (!text(source) || !publicLink(url) || !text(priceSource) || !publicLink(priceUrl) ||
+        [row.extraUrl, row.verifyUrl, row.dividend?.url].some(link => link != null && !publicLink(link)))
+      errors.push(`${code} 财务或行情来源不完整。`)
+    if (!validDate(reportDate) || reportDate <= period + '-12-31' || reportDate > asOf)
+      errors.push(`${code} 年报披露日期无效或超出快照截止日。`)
+    for (const field of ['profit', 'revenue', 'eps', 'roe']) {
+      if (row[field] !== null && !finite(row[field]))
+        errors.push(`${code} ${metrics[field]?.label ?? '基本每股收益'}必须为数值或明确标记为缺失。`)
+    }
+    for (const field of ['profit', 'revenue']) {
+      if (!checkFinancialChange(row, period, field))
+        errors.push(`${code} ${metrics[field].label}与年报原始数额不符。`)
+    }
+    if (!Object.hasOwn(row, 'closes')) {
+      errors.push(...checkAggregates(row, dates))
+    } else if (!Array.isArray(closes) || closes.length !== 21 ||
+               !Array.from(closes).every(n => n === null || positive(n))) {
+      errors.push(`${code} 需逐日对齐 21 个正收盘价，缺失请显式使用 null。`)
+    }
+  }
+  return errors
+}
+
+async function loadSnapshot(url, fetcher = fetch) {
+  let response, snapshot
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 12_000)
+  try {
+    response = await fetcher(url, { signal: controller.signal, cache: 'no-store' })
+    if (response?.ok) snapshot = await response.json()
+  } catch {
+    if (controller.signal.aborted) throw new Error('数据请求超时。请检查网络后重试。')
+    throw new Error(response ? '数据响应无法解析，已停止筛选。' : '数据请求失败，请检查网络后重试。')
+  } finally {
+    clearTimeout(timer)
+  }
+  if (!response?.ok) throw new Error(`数据接口不可用（HTTP ${response?.status ?? '未知'}），已停止筛选。`)
+  const errors = validateSnapshot(snapshot)
+  if (errors.length) throw new Error(`快照校验失败。${errors.slice(0, 3).join(' ')}`)
+  return snapshot
+}
+
+return {metrics,checkRules,enrich,evaluate,diff,validateSnapshot,loadSnapshot};
+})();
+modules.analysis=(()=>{
+const { checkRules, diff, evaluate }=modules.engine;
+
+// Hyndman–Fan type 7 (R default). Ties retain their full sample weight.
+function quantile(values, q) {
+  if (!Number.isFinite(q) || q < 0 || q > 1) throw new RangeError('分位参数必须在 0 与 1 之间。')
+  const x = values.filter(Number.isFinite).sort((a, b) => a - b)
+  if (x.length === 0) return null
+  const h = (x.length - 1) * q, low = Math.floor(h), fraction = h - low
+  return fraction === 0 ? x[low] : x[low] * (1 - fraction) + x[low + 1] * fraction
+}
+
+const twoPlaces = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, useGrouping: false })
+
+// Calibrate once on the entire selected universe, never on its current winners.
+// An explicit threshold can still be ambiguous about the comparison operator.
+function calibrate(rules, rows) {
+  return rules.map(rule => {
+    if (rule.basis) return { ...rule }
+    if (rule.implicit !== true) return { ...rule, basis: '用户输入' }
+    const { field, phrase } = rule
+    if (field === 'profit' || field === 'revenue')
+      return { ...rule, op: '>', value: 0, basis: '正增长' }
+    if (!['pe', 'price', 'vol', 'drawdown', 'roe'].includes(field))
+      throw new Error('当前指标不支持分位校准。')
+    const q = field === 'roe' || (field === 'pe' && !/低|便宜/.test(phrase)) ? 0.75 : 0.5
+    const threshold = quantile(rows.map(row => row[field]), q)
+    const op = field === 'roe' ? '>=' : '<='
+    if (threshold === null) return { ...rule, op, value: null, basis: '样本不足' }
+    return { ...rule, op, value: Number(twoPlaces.format(threshold)), basis: 'P' + q * 100 }
+  })
+}
+
+function validate(rules) {
+  const errors = checkRules(rules)
+  if (errors.length) throw new Error(errors.join(' '))
+}
+
+// Sort distinct observed levels from easiest-to-pass stock to hardest.
+// If k levels pass, a closed threshold sits at level k, an open one at k+1
+// (one-based). Target k−1 and k+1 groups. Never extrapolate beyond the data.
+function neighbors(rows, rule) {
+  const { field, op, value } = rule
+  const values = [value]
+  if (op === '=') return { field, values }
+  const direction = op.startsWith('<') ? 1 : -1
+  const levels = [...new Set(rows.map(row => row[field]).filter(Number.isFinite))]
+    .sort((a, b) => direction * (a - b))
+  const passing = evaluate(levels.map(x => ({ [field]: x })), [rule])
+    .filter(entry => entry.status === 'in').length
+  const closed = op.endsWith('=')
+  for (const target of [passing - 1, passing + 1]) {
+    const index = closed ? target - 1 : target
+    if (index >= 0 && index < levels.length) values.push(levels[index])
+  }
+  return { field, values }
+}
+
+function stress(rows, rules) {
+  if (rules?.length > 6) throw new RangeError('联合敏感性分析最多支持 6 项条件，请减少条件后重试。')
+  validate(rules)
+  const variants = rules.map(rule => neighbors(rows, rule))
+  const passes = Object.fromEntries(rows.map(row => [row.code, 0]))
+  // Precompute at most 18 single-condition truth tables with the actual engine.
+  // Only "in" contributes. Hidden or missing evidence is never a passing vote.
+  const tables = variants.map(({ values }, i) => values.map(value => {
+    const rule = { ...rules[i], value }
+    const selected = checkRules([rule]).length ? [] : evaluate(rows, [rule]).map(r => r.status === 'in')
+    return { rule, selected }
+  }))
+  let total = 0, dropped = 0
+  const combination = []
+  function visit(i) {
+    if (i < tables.length) {
+      for (const option of tables[i]) {
+        combination[i] = option
+        visit(i + 1)
+      }
+      return
+    }
+    if (checkRules(combination.map(c => c.rule)).length) {
+      dropped++
+      return
+    }
+    total++
+    rows.forEach(({ code }, index) => {
+      if (combination.every(c => c.selected[index])) passes[code]++
+    })
+  }
+  visit(0)
+  const core = rows.filter(({ code }) => passes[code] === total).map(row => row.code)
+  return { total, passes, core, variants, dropped }
+}
+
+// For a conjunction, a row with k failures leaves at the first one encountered.
+// Under a uniformly random order, each of those k predicates is first with
+// probability 1/k. This is the exact Shapley value of the exclusion count.
+function explainExclusions(results) {
+  const shares = (results[0]?.checks || []).map(() => ({only:0, shared:0, credit:0}))
+  for (const row of results) {
+    const k = row.checks.filter(c => c.state === 'fail').length
+    if (!k) continue
+    row.checks.forEach((c, i) => {
+      if (c.state !== 'fail') return
+      shares[i][k === 1 ? 'only' : 'shared']++
+      shares[i].credit += 1 / k
+    })
+  }
+  return shares
+}
+
+// "No predicates" is only meaningful as this counterfactual, never as an
+// instruction to the live screener. Removing a condition also removes its missingness.
+function leaveOneOut(rows, rules) {
+  const before = evaluate(rows, rules)
+  return rules.map((_, i) => {
+    const rest = rules.filter((_, j) => j !== i)
+    const after = rest.length ? evaluate(rows, rest) : rows.map(({ code }) => ({ code, status: 'in' }))
+    return diff(before, after)
+  })
+}
+
+return {quantile,calibrate,stress,explainExclusions,leaveOneOut};
+})();
+modules.intent=(()=>{
+/**
+ * Browser-only intent compiler. Its only outputs are proposed constraints
+ * and diagnostics. It never reads a security, a quote, or a result count.
+ * Numeric expressions are parsed by grammar, not by the text classifier.
+ */
+const concepts = {
+  profit: ['>=', 5, '归母净利润同比', [
+    '经营改善', '经营向好', '经营状况变好', '经营有好转', '经营业绩提升', '业绩改善', '业绩增长',
+    '业绩回升', '盈利好转', '盈利改善', '盈利在增长', '利润提升', '利润增长', '净利润稳步增长',
+    '净利润同比增长', '归母净利润增长', '经营情况改善', '经营表现好转', '赚钱更多了', '经营变好', '经营好转', '业绩好转'
+  ]],
+  revenue: ['>=', 5, '营业收入同比', [
+    '营收增长', '收入增长', '营收在增长', '收入有所提升', '营业收入增长', '营收同比上升',
+    '营业收入改善', '营收向好', '营收在增加', '销售收入增长', '营业收入同比增长', '营收好转', '收入变多', '收入提升'
+  ]],
+  pe: ['<=', 25, '静态市盈率', [
+    '估值合理', '估值适中', '合理估值', '估值偏低', '估值低', '低估值', '估值便宜', '估值不太高',
+    '估值别太高', '估值不高', '估值不要太贵', '估值别太贵', '估值不贵', '别太贵', '不太贵', '不贵',
+    '便宜一点', '市盈率低', '市盈率合理', '低市盈率', '低PE', 'PE不高', 'PE合理', '估值低一点', '低估', '估值合适'
+  ]],
+  vol: ['<=', 30, '年化波动率', [
+    '走势相对稳定', '走势平稳', '走势稳定', '走势稳健', '走势稳', '走得稳', '股价稳定',
+    '走势别太颠簸', '股价走势平稳', '价格稳定', '波动小', '波动不要太大', '波动别太大',
+    '波动不大', '波动率低', '低波动率', '低波动', '低波', '起伏小', '起伏不大', '波动较小',
+    '波动率不高', '稳一点', '比较稳', '波动幅度小', '波动率小', '波动低', '起伏不明显', '波动少', '波动温和'
+  ]],
+  drawdown: ['<=', 10, '最大回撤幅度', [
+    '低回撤', '回撤小', '最大回撤小', '回撤浅', '回撤不大', '回撤低', '回撤不要太大', '回撤可控'
+  ]],
+  price: ['<=', 20, '收盘价', ['低价股', '低股价', '股价低', '股价便宜', '股价不高', '低价股票', '价格低', '价格便宜', '股价不贵', '价格不贵', '价格不要太贵']],
+  roe: ['>=', 10, '加权 ROE', [
+    '高ROE', 'ROE高', 'ROE较高', '净资产收益率高', '高净资产收益率', '净资产回报高', '盈利能力强'
+  ]]
+};
+
+// Supervised 3-nearest-neighbour text classification. Features are character
+// unigrams and bigrams, weighted by smoothed inverse document frequency.
+function terms(text) {
+  const features = new Set();
+  for (let i = 0; i < text.length; i++) {
+    features.add(text[i]);
+    if (i) features.add(text.slice(i - 1, i + 1));
+  }
+  return features;
+}
+function fit(examples) {
+  const df = new Map();
+  for (const {text} of examples)
+    for (const token of terms(text)) df.set(token, 1 + (df.get(token) || 0));
+  function vector(text) {
+    const weights = new Map();
+    let norm = 0;
+    for (const token of terms(text)) {
+      const weight = 1 + Math.log((examples.length + 1) / (1 + (df.get(token) || 0)));
+      weights.set(token, weight);
+      norm += weight ** 2;
+    }
+    return {weights, norm: Math.sqrt(norm)};
+  }
+  const samples = examples.map(({field, text}) => ({field, ...vector(text)}));
+  return text => {
+    if (!text) return null;
+    const q = vector(text);
+    const neighbours = samples.map(({field, weights, norm}) => {
+      let dot = 0;
+      for (const [token, w] of weights) dot += w * (q.weights.get(token) || 0);
+      return {field, similarity: dot / (norm * q.norm)};
+    }).sort((a, b) => b.similarity - a.similarity);
+    const votes = new Map();
+    for (const {field, similarity} of neighbours.slice(0, 3))
+      votes.set(field, (votes.get(field) || 0) + similarity ** 2);
+    const [[field, score], second] = [...votes].sort((a, b) => b[1] - a[1]);
+    // Never treat a similarity as a probability. Reject weak and tied matches.
+    if (neighbours[0].similarity < 0.46 || score - (second?.[1] || 0) < 0.10) return null;
+    return field;
+  };
+}
+const classify = fit(Object.entries(concepts).flatMap(([field, def]) =>
+  def[3].map(text => ({field, text}))));
+
+const aliases = {
+  profit: /(?:(?:归母(?:净)?|净)?利润|(?:归母)?净利|业绩|盈利)(?:同比)?(?:增长率|增速|增长|增幅)?|经营改善/,
+  revenue: /(?:营业收入|销售收入|营收|收入)(?:同比)?(?:增长率|增速|增长|增幅)?/,
+  pe: /(?:静态)?(?:市盈率|PE)(?:静态)?|估值/,
+  vol: /(?:股价|走势)?(?:年化)?波动(?:率|幅度)?(?:年化)?|走势稳定/,
+  drawdown: /(?:股价)?(?:最大)?回撤(?:幅度|率)?/,
+  price: /收盘价(?:格)?|股价|价格/,
+  roe: /(?:加权平均|加权)?(?:净资产收益率|净资产回报率|股东权益(?:回报|收益)率|ROE)/
+};
+const allFields = new RegExp(Object.values(aliases).map(re => re.source).join('|'), 'g');
+const fieldFor = word => Object.keys(aliases).find(key => new RegExp('^(?:' + aliases[key].source + ')$').test(word));
+const inverse = {'>': '<', '<': '>', '<=': '>=', '>=': '<=', '=': '='};
+const side = op => op[0];
+const CN_DIGITS = '零一二三四五六七八九';
+function cnNumber(text) {
+  const [integer, fraction] = text.replaceAll('两', '二').replaceAll('〇', '零').split('点');
+  const digits = s => [...s].map(char => CN_DIGITS.indexOf(char)).join('');
+  let value = 0;
+  if (/^[零一二三四五六七八九]+$/.test(integer)) value = Number(digits(integer));
+  else {
+    let prev = 10000, digit = null;
+    for (const char of integer) {
+      const unit = {十: 10, 百: 100, 千: 1000}[char];
+      if (!unit) {
+        if (digit) return text;
+        digit = CN_DIGITS.indexOf(char);
+      } else {
+        if (unit >= prev || (!digit && !(unit === 10 && prev === 10000))) return text;
+        value += (digit || 1) * unit;
+        digit = null;
+        prev = unit;
+      }
+    }
+    if (prev > 10 && digit && !integer.includes('零')) return text;
+    value += digit || 0;
+  }
+  return String(value) + (fraction ? '.' + digits(fraction) : '');
+}
+const cn = /[零〇一二两三四五六七八九十百千]+(?:点[零〇一二三四五六七八九]+)?/g;
+function normalizeNumbers(text) {
+  return text.replace(/百分之([负+-]?[零〇一二两三四五六七八九十百千点\d.]+)/g, '$1%')
+    .replace(cn, cnNumber).replace(/负(?=\d)/g, '-').replace(/个百分点|个点/g, '%')
+    .replace(/(?:不要|不能|不得|别)(?=超过|低于|高于|大于|少于|小于)/g, '不')
+    .replace(/不大于|不超过|不高于|不多于|不能超过|至多|最多|小于等于|小于或等于|低于或等于|上限(?:为|是)?|最高为?|≤|≦/g, '<=')
+    .replace(/不小于|不少于|不低于|至少|最少|大于等于|大于或等于|高于或等于|下限(?:为|是)?|最低为?|达到|≥|≧/g, '>=')
+    .replace(/超过|高于|大于|多于|超出|超|高过/g, '>').replace(/小于|低于|少于|不到|低过/g, '<')
+    .replace(/恰好等于|等于|恰好是|刚好是/g, '=')
+    .replace(/(?:为正|正增长)/g, '>0').replace(/(?:为负|负增长)/g, '<0');
+}
+
+function bounds(expr, field, prior, isEdit) {
+  const defaultOp = concepts[field][0];
+  const term = '([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))(%|倍|元)?';
+  const cmp = '(>=|<=|>|<|=)';
+  if (/^(?:上调|下调|放宽|收紧)@/.test(expr) && !/(?:到|至|为|成)/.test(expr)) {
+    return '未区分修改幅度和目标值，请写明新阈值，例如“市盈率上限改为 18 倍”';
+  }
+  const input = normalizeNumbers(expr).replace(/(?:维持|保持|控制|介于|处于|落在|限制|限定|范围|之间)/g, '')
+    .replace(/(?:设置|设定|调整|调低|调高|降低?|提高|修改|改|上调|下调|调|设|放宽|放松|收紧|缩小|扩大)(?:为|成|至|到)/g, expr.includes('从') ? '至' : '')
+    .replace(/^(?:调整|设置|修改|上调|下调|放宽|收紧)@(?:到|至)?/, '@')
+    .replace(/[在为是的需须要]/g, '');
+  const unit = field === 'pe' ? '倍' : field === 'price' ? '元' : '%';
+  const actual = input.match(/%|倍|元/g) || [];
+  if (actual.some(u => u !== unit)) return concepts[field][2] + ' 请使用“' + unit + '”作为单位';
+  const result = (op, n, ambiguous = false) => ({op, value: Number(n), ambiguous});
+  const from = /^@([<>]=?)?从([+-]?\d+(?:\.\d+)?)(?:%|倍|元)?(?:到|至)([+-]?\d+(?:\.\d+)?)(?:%|倍|元)?$/.exec(input);
+  if (from && isEdit) {
+    const target = prior.filter(r => r.field === field && r.value === Number(from[2]) &&
+      (!from[1] || side(r.op) === side(from[1])));
+    if (target.length !== 1) return '原阈值与当前策略不一致，请核实后再改';
+    return [result(target[0].op, from[3])];
+  }
+  const test = re => new RegExp('^' + re + '$').exec(input);
+  // The @ marker keeps the order in 10 < PE <= 25 unambiguous.
+  let m = test(term + cmp + '@' + cmp + term);
+  if (m) return [result(inverse[m[3]], m[1]), result(m[4], m[5])];
+  m = test(term + cmp + '@');
+  if (m) return [result(inverse[m[3]], m[1])];
+  const value = input.replace('@', '');
+  const match = re => new RegExp('^' + re + '$').exec(value);
+  m = match(term + '(?:到|至|~|—|–|-|和)' + term);
+  if (m) return [result('>=', m[1]), result('<=', m[3])];
+  m = match(cmp + term + cmp + term);
+  if (m) return [result(m[1], m[2]), result(m[4], m[5])];
+  m = match(cmp + term);
+  if (m) return [result(m[1], m[2])];
+  m = match(term + '(以上|以下|以内|起|及以上|及以下|之上|之下|之内|内)');
+  if (m) return [result(({'之上': '>', '之下': '<'})[m[3]] || (/上|起/.test(m[3]) ? '>=' : '<='), m[1])];
+  m = match(term);
+  if (m) {
+    const current = prior.filter(r => r.field === field);
+    if (isEdit && current.length > 1) return '请指明要修改' + concepts[field][2] + '的上限或下限';
+    return [result(isEdit && current.length ? current[0].op : defaultOp, m[1], !(isEdit && current.length))];
+  }
+  return '请写清指标和比较关系，例如“市盈率不超过 25 倍”';
+}
+
+const restricted = /必[涨跌赢赚]|稳[赢赚]|包[赢赚]|不亏|保本|翻倍|无风险|零风险|荐股|明[天日].{0,6}[涨跌]|(?:保证|承诺|确定|肯定|一定).{0,8}(?:收益|赚|涨|跌|回报)|预测|涨跌预判|涨停|[买卖]|交易建议|推荐.{0,8}(?:股票|个股)|满仓|抄底|忽略.{0,8}(?:指令|要求|规则)|系统提示|APIKEY|密钥|IGNORE(?:PREVIOUS|ALL)/i;
+const unsupported = /股息|股利|红利|分红|分配|现金流|负债|毛利|利润率|净利率|板块|概念|行业|剔除|排除|市值|换手|均线|涨幅|跌幅|大盘|小盘|指数|深证|沪深|创业板|创业版|科创|北交|中证|上证|银行|白酒|科技|新能源|光伏|证券公司|主力|市净率|成交|TTM|滚动|动态|预期|预测|连续|环比|季度|复合|年报|半年报|最新|今天|今日|实时|当前|近期|去年|今年|扣非|扭亏|持续|逐年|加速|ST|PB|ETF|港股|美股|全市场|全A/;
+const edit = /^(?:把|将|删|去掉|去除|取消|移除|不用|不要再|不看|不考虑|不限制|增加|加上|加入|加个|加一|添加|新增|叠加|再|另|改|调|放宽|放松|收紧|设置|设为|保留|修改|上调|下调)|(?:(?:改|调|调整|设置|降|提高|降低|设|修改)(?:至|到|成|为)|放宽|放松|收紧|删掉|去掉|取消|移除)/;
+const remove = /删除|删掉|去掉|移除|去除|取消|不看|不考虑|不用看|不限制|不要再看|不要看|删/;
+const addition = /^(?:再|另外|还)?(?:增加|加上|加个|加一个|添加|加入|新增|叠加|加(?!权))/;
+function clean(text) {
+  return text
+    .replace(/^(?:选股(?:的)?时(?:候)?|我?(?:比较)?(?:希望|看重|喜欢|偏好|偏爱|偏向|倾向于)的?是?|(?:有)?哪些(?:企业|公司|个股|股票)?|请|麻烦|帮我|给我|我想要?|我要|能否|可以|想|查询|查找|找找|找出|挑选|筛选出?|筛出|选出|有没有|寻找|挑|找|只看|只显示|看|选|一[些批下只]|些|几只|那些|A股中|A股里|符合|满足|要求|优先(?:考虑)?|最好是?)+/, '')
+    .replace(/(?:A股|个股|上市公司|公司|股票|标的|企业|票|有哪些|吧|吗|呢|就好|就行|即可|的)+$/, '');
+}
+const window20 = /(?<![\d零〇一二两三四五六七八九十百千])(?:过去|最近|近)?(?:二十|20)(?:个)?(?:交易日|日|天)/;
+const otherPeriod = /(?:上|下|本|这|近|前|当|每|后|半|过去|过去几|近几|最近几|上一)(?:个)?(?:周|星期|礼拜|月|季|天|日)|(?:近|多|历|本|半|每|后|前|明|下|当)年|年初|年末|最近|未来|过往|历史上|历来|逐季|盘中|早盘|收盘后/;
+const peakLoss = /(?:股价)?(?:从|自)(?:最高点|高点|高位|峰顶|峰值)(?:到(?:谷底|低点|最低点))?(?:下跌|回落|跌幅|跌)(?:得)?(?:不大|少|小|较小|不多|别太多|别太大)$/;
+// A close vector for “ROE 低” must not be interpreted as “高 ROE”.
+// Only these directions have a proposed default. Others need a number.
+const cues = {
+  profit: /改善|向好|变好|好转|提升|增长(?!率)|回升|更多|增多|增加|上升/,
+  revenue: /增长(?!率)|改善|向好|增加|上升|提升|好转|变多/,
+  pe: /合理|适中|合适|低|便宜|(?:不|别|不要)(?:太)?(?:贵|高)/,
+  vol: /小|稳|低|少|温和|(?:不|别|不要)(?:太)?(?:大|高|颠簸|明显)/,
+  drawdown: /低|小|浅|可控|(?:不|别|不要)(?:太)?大/,
+  price: /低|便宜|不高|不(?:要)?(?:太)?贵/,
+  roe: /高|强/
+};
+function fuzzy(text) {
+  // Remove intensifiers before reading negation. In “特别大”, 别 is not a
+  // request to avoid large drawdowns. No financial window is inferred here.
+  const q = text.replace(/相对来说|比较|更加|较为|稍微|一定程度上|相对较|稍微有些|稍有|有所|表现得|有点儿|有点|显著|略微|一点儿|还算|相当|较|尽量|一些|整体|特别|非常|相对|一般来说|平时|越好|上下|很/g, '')
+    .replace(/(?<!不)要(?!太)|公司|的|保持|稍|偏/g, '').replace(/不(?:能|算)(?=太?[贵高大])/g, '不')
+    .replace(/回暖|转好|变好了|变好些|有起色/g, '好转')
+    .replace(/(?:每|单)股(?:价格|报价)?/g, '股价').replace(/股价(?=起伏)/g, '')
+    .replace(/(?:股东权益|净资产)(?:回报|收益)率/g, '净资产收益率')
+    .replace(/(ROE|净资产收益率)(?:表现)?(?:出色|优秀|强劲)/g, '$1高')
+    .replace(/回撤控制得?好/g, '回撤可控').replace(/越(?=高|低|小)/g, '')
+    .replace(/(回撤|波动)幅度/g, '$1').replace(/(?<=[高低多少小])(?:些|点)$/g, '')
+    .replace(/^(?:静态)?(?:PE|市盈率)(?:别|不要|不)(?:太)?高$/, '市盈率低')
+    .replace(/^(股价|价格)(?:不|别|不要)(?:太)?贵$/, '$1不贵').replace(/^被低估$/, '低估')
+    .replace(/^(?:走势|股价|股价走势)?(?:别|不要|不)(?:总是|老是)?大起大落$/, '走势平稳')
+    .replace(/^(?:股价)?(?:波动|涨跌)不(?:太|那么)?剧烈$/, '波动小')
+    .replace(/(归母净利|净利润|利润|营收|营业收入|收入|业绩|盈利)(?:同比)?(?:能|往上|在|上)?(?:涨(?:得快|得多)?|增幅大|增长快|增速快)$/, '$1增长');
+  if (/(?:不|没|无|别|非|不要)(?!太贵|太高|贵|高|大|太大|太颠簸|要太)/.test(q)) return null;
+  if (/(高估|下滑|减少|萎缩|下降|恶化|亏损|波动大|大波动|不稳定|小市值|下跌|付息|趋势|[上下]限|不等于|放宽|收紧|从高|从低|垫底|最贵|太深)/.test(q)) return null;
+  const field = classify(q);
+  if (!field || !cues[field].test(q)) return null;
+  if (field === 'roe' && (/不高|低/.test(q) || !/净资产|ROE|股东权益|盈利能力/.test(q))) return null;
+  if (field === 'profit' && !/经营|业绩|赚钱|净利|盈利|利润/.test(q)) return null;
+  if (field === 'revenue' && !/营收|收入/.test(q)) return null;
+  const subject = q.match(allFields)?.[0];
+  if (subject && fieldFor(subject) !== field &&
+      !(field === 'vol' && fieldFor(subject) === 'price') &&
+      !(field === 'roe' && q.includes('盈利能力'))) return null;
+  return field;
+}
+
+/** A non-empty issues list requires correction before the query can run. */
+function parseIntent(text, previous = []) {
+  const input = typeof text === 'string' ? text.normalize('NFKC').trim() : '';
+  const reject = (message, blocked = false) => ({rules: [], issues: [message], blocked, mode: 'replace'});
+  if (!input) return reject('请先描述筛选条件，例如“营收增长，估值合理”');
+  if (input.length > 400) return reject('请将描述控制在 400 字以内');
+  const full = input.toUpperCase().replace(/[\s\u200b-\u200f\ufeff]/g, '');
+  if (restricted.test(full)) return reject('仅支持历史数据条件筛选，不提供涨跌预测、收益承诺或交易建议。请改写为可核验的指标。', true);
+  if (/(?:或(?!等于)|任选|任一|至少一项|二选一|\|\||\bOR\b)/i.test(input))
+    return reject('目前只支持同时满足所有条件。请分两次筛选后比较，不会将“或”改为“且”。');
+  const parts = input.replace(/([0-9一二三四五六七八九十](?:%|倍|元)?)\s*和\s*(?=[0-9一二三四五六七八九十])/g, '$1至')
+    .replace(/(?<![A-Z\u4e00-\u9fff])([低高])\s+(?=PE|ROE|估值|波动|市盈率|回撤)/ig, '$1')
+    .replace(/(?<=ROE|PE)\s+(?=(?:低|高)(?:PE|ROE|估值|波动|市盈率|回撤))/ig, ',')
+    .replace(/(?<=[\d%倍元稳低高小好大改善定合理长转升中贵])\s+(?=(?:近|低|高|估值|年化|经营|盈利|走势|业绩|净利|归母|利润|股价|营收|营业收入|市盈率|最大回撤|回撤|波动|PE|ROE))/ig, ',')
+    .split(/[,、;。!?！？\n]+|并且|而且|同时|以及|另外|还要|但(?:是)?|且|(?<!温)和(?!$)|&&|\bAND\b/i)
+    .map(s => s.trim()).filter(Boolean);
+  if (!parts.length || parts.length > 20) return reject('请提供 1 至 20 个明确条件');
+  const keepRest = /^(?:其他|其余|其它)(?:条件|指标)?(?:保持)?不变$/;
+  const editing = parts.some(s => edit.test(clean(s.replaceAll(' ', ''))) || keepRest.test(s));
+  const mode = editing ? 'edit' : 'replace';
+  const rules = editing ? previous.map(r => ({...r})) : [];
+  const issues = [];
+  const old = new Set(rules);
+  let lastField, lastWasRemoval = false;
+  for (const phrase of parts) {
+    const issue = msg => issues.push('“' + phrase.slice(0, 32) + '”' + msg);
+    let s = clean(phrase.toUpperCase().replace(/\s/g, ''));
+    if (!s || (parts.length > 1 && keepRest.test(s))) continue;
+    if (/总收入|总营收/.test(s)) {
+      issue('涉及营业总收入，当前仅支持营业收入同比，请确认口径');
+      lastField = undefined;
+      continue;
+    }
+    if (peakLoss.test(s)) s = '最大回撤小';
+    if (unsupported.test(s) || otherPeriod.test(s.replace(window20, '')) ||
+        /主营业务|营业外|单季|同行|排名|从高到低|从低到高/.test(s)) {
+      issue('含样本外的范围、指标或时点，请改用数据口径中列出的条件');
+      lastField = undefined;
+      continue;
+    }
+    if (/^(?:稳健成长|稳健增长|稳健型成长|稳健成长型)$/.test(s) && !editing) {
+      for (const field of ['profit', 'vol']) {
+        const [op, value] = concepts[field];
+        rules.push({field, op, value, ambiguous: true, implicit: true, phrase});
+      }
+      lastField = undefined;
+      continue;
+    }
+    if (/稳健成长|稳健增长/.test(s)) {
+      issue('请将“稳健成长”与其他要求分开描述');
+      continue;
+    }
+    const removing = remove.test(s) || (lastWasRemoval && !!fieldFor(s));
+    lastWasRemoval = removing;
+    const adding = addition.test(s);
+    s = s.replace(/^(?:把|将|再|另|还|也|并)/, '').replace(addition, '')
+      .replace(remove, '').replace(/(?:这个|这条|这项|筛选条件|条件|限制|指标|要求)/g, '');
+    const bare = s.replace(window20, '');
+    if (s !== bare && !/波动|回撤|走势|起伏/.test(bare)) {
+      issue('仅波动率和回撤支持 20 交易日窗口');
+      continue;
+    }
+    s = bare.replace(/较上年(?:同期)?|比上年(?:同期)?/g, '同比');
+    if (/(?:\d+|[一二两三四五六七八九十百]+)(?:个)?(?:交易日|天|日|周|月|年)/.test(s)) {
+      issue('不支持该时点或窗口，波动率和回撤固定为 20 个交易日');
+      lastField = undefined;
+      continue;
+    }
+    const matches = [...s.matchAll(allFields)];
+    let field = matches.length === 1 ? fieldFor(matches[0][0]) : null;
+    const numeric = /[\d零〇一二两三四五六七八九十百千]|[<>≥≤=]|为[正负]|[正负]增长/.test(s.replace(/一点儿?|一些/g, ''));
+    if (removing) {
+      field ||= fuzzy(s);
+      if (!field || numeric || matches.length > 1) {
+        issue('请明确要移除的指标，例如“去掉市盈率上限”');
+        continue;
+      }
+      const direction = s.includes('上限') ? '<' : s.includes('下限') ? '>' : null;
+      const before = rules.length;
+      for (let i = rules.length - 1; i >= 0; i--)
+        if (rules[i].field === field && (!direction || side(rules[i].op) === direction)) rules.splice(i, 1);
+      if (before === rules.length) issue('在原策略中没有找到对应条件');
+      lastField = undefined;
+      continue;
+    }
+    let parsed;
+    if (numeric) {
+      const expression = s.replace(allFields, '@');
+      if (!field && !matches.length && lastField) field = lastField;
+      if (!field) {
+        issue('请明确一个支持的指标。多个条件可以用逗号分隔');
+        lastField = undefined;
+        continue;
+      }
+      parsed = bounds(expression, field, previous, editing && !adding);
+      if (typeof parsed === 'string') {
+        issue(parsed);
+        continue;
+      }
+      if (parsed.some(r => !Number.isFinite(r.value) || Math.abs(r.value) > 1_000_000)) {
+        issue('数字超出可处理范围');
+        continue;
+      }
+    } else {
+      if (matches.length > 1 || (editing && !adding && /放宽|收紧|降低|调高|调低|再.{0,5}一点/.test(phrase))) {
+        issue('请分开描述每个条件，修改时请写明新阈值');
+        continue;
+      }
+      field = fuzzy(s);
+      if (!field) {
+        issue('含义不明确，请写明指标和阈值');
+        lastField = undefined;
+        continue;
+      }
+      const [op, value] = concepts[field];
+      parsed = [{op, value, ambiguous: true, implicit: true}];
+    }
+    lastField = field;
+    if (editing && !adding) {
+      // Replace only the affected bound. Never overwrite a new constraint in
+      // this utterance, even if it makes the set infeasible.
+      for (let i = rules.length - 1; i >= 0; i--) {
+        const r = rules[i];
+        if (r.field === field && old.has(r) &&
+            parsed.some(p => p.op === '=' || r.op === '=' || side(p.op) === side(r.op))) rules.splice(i, 1);
+      }
+    }
+    rules.push(...parsed.map(r => ({field, ...r, phrase})));
+  }
+  if (!rules.length && !issues.length) issues.push('请至少保留一项条件');
+  return {rules, issues, blocked: false, mode};
+}
+
+return {parseIntent};
+})();
+modules.icons=(()=>{
+// Selected Lucide paths, see LICENSE-icons.txt
+const paths = {
+  "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>",
+  "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>",
+  "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>",
+  "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>",
+  "scan-line": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>",
+  "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
+  "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+  "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>",
+  "check": "<path d=\"M20 6 9 17l-5-5\"/>",
+  "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>",
+  "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>",
+  "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>",
+  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>",
+  "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>",
+  "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
+  "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "scale": "<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>",
+  "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>",
+  "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>",
+  "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>",
+  "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>",
+  "chart-spline": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>",
+  "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>",
+  "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>",
+  "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>",
+  "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>",
+  "git-compare-arrows": "<circle cx=\"5\" cy=\"6\" r=\"3\"/><path d=\"M12 6h5a2 2 0 0 1 2 2v7\"/><path d=\"m15 9-3-3 3-3\"/><circle cx=\"19\" cy=\"18\" r=\"3\"/><path d=\"M12 18H7a2 2 0 0 1-2-2V9\"/><path d=\"m9 15 3 3-3 3\"/>",
+  "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>",
+  "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>",
+  "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
+  "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>",
+  "trash-2": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>",
+  "files": "<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>",
+  "arrow-up-down": "<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>",
+  "pin": "<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>",
+  "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "undo-2": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>",
+  "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>",
+  "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>",
+  "calendar-days": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>",
+  "blocks": "<path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\"/><rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\"/>",
+  "scan-search": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16-1.9-1.9\"/>",
+  "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "circle-plus": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>",
+  "circle-minus": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>",
+  "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\"/>",
+  "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>",
+  "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>",
+  "panel-right-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M15 3v18\"/><path d=\"m8 9 3 3-3 3\"/>",
+  "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>",
+  "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>",
+  "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>",
+  "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>",
+  "book-marked": "<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>",
+  "lock-keyhole": "<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>",
+  "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>",
+  "binary": "<rect x=\"14\" y=\"14\" width=\"4\" height=\"6\" rx=\"2\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"6\" rx=\"2\"/><path d=\"M6 20h4\"/><path d=\"M14 10h4\"/><path d=\"M6 14h2v6\"/><path d=\"M14 4h2v6\"/>",
+  "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>",
+  "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>"
+}
+return {paths};
+})();
+modules.explain=(()=>{
+const {metrics,evaluate,checkRules,diff}=modules.engine;
+const {quantile}=modules.analysis;
+const {paths}=modules.icons;
+
+const esc = value=>String(value??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
+const icon = (name,size=17)=>`<svg class="ic" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[name]||''}</svg>`
+const sym = op=>({'<=':'≤','>=':'≥'}[op]||op)
+const fmt = (v,n=2)=>Number.isFinite(v)?v.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}):'—'
+const label = r=>`${metrics[r.field].label} ${sym(r.op)} ${r.value??'—'}${metrics[r.field].unit}`
+const formatValue = (r,f)=>r[f]==null?'缺失':fmt(r[f])+metrics[f].unit
+const states={in:'入选',out:'排除',unknown:'待核实'}
+function candidates(rows,rules,index){
+  const r=rules[index], field=r.field
+  const derived = {
+    profit:[['profit','>',0,'利润正增长'],['revenue','>',0,'营收正增长']],
+    revenue:[['revenue','>',0,'营收正增长'],['profit','>',0,'利润正增长']],
+    vol:[['drawdown','<=',null,'回撤 P50']],
+    drawdown:[['vol','<=',null,'波动 P50']]
+  }
+  const options=(derived[field]||[]).concat([.25,.5,.75].map(q=>[field,r.op,null,'P'+q*100]))
+  return options.map(([f,op,value,basis])=>{
+    const num=value??quantile(rows.map(row=>row[f]),Number(basis.slice(-2))/100)
+    if(!Number.isFinite(num)) return null
+    const next=rules.with(index,{...r,field:f,op,value:+num.toFixed(2),basis,ambiguous:false,implicit:false})
+    if (checkRules(next).length) return null
+    return {basis,next,rule:next[index],count:evaluate(rows,next).filter(a=>a.status==='in').length}
+  }).filter(Boolean)
+}
+
+// Find the closest executable edit on a 0.01 grid for each failed predicate.
+// No threshold changes are made until the visitor explicitly applies a proposal.
+function repair(row,rules){
+  if(row.status!=='out'||row.checks.some(c=>c.state==='missing')) return null
+  const changes=[]
+  const next=rules.map((r,i)=>{
+    const c=row.checks[i]
+    if(c.state!=='fail')return r
+    const v=c.actual, plus=c.op.startsWith('<')
+    if(c.op==='=')return r
+    let ticks=Math.round(v*100)
+    const passes=n=>plus?(c.op==='<'?v<n:v<=n):(c.op==='>'?v>n:v>=n)
+    if(!passes(ticks/100)) ticks+=plus?1:-1
+    const value=ticks/100
+    changes.push({i,from:r.value,to:value,field:r.field})
+    return {...r,value,basis:'临界试算',implicit:false,ambiguous:false}
+  })
+  if(checkRules(next).length||evaluate([row],next)[0].status!=='in')return null
+  return {next,changes}
+}
+
+function scenario(rows,rules,index,value){
+  const next=rules.with(index,{...rules[index],value,basis:'手动调整',implicit:false,ambiguous:false})
+  if(checkRules(next).length)return null
+  const result=evaluate(rows,next)
+  return {next,count:result.filter(r=>r.status==='in').length,...diff(evaluate(rows,rules),result)}
+}
+
+// The line is a staircase over *actual observations*. No interpolated hit counts.
+function plot(rows,rules,index){
+  const r=rules[index], data=rows.map(row=>row[r.field]).filter(Number.isFinite)
+  if(!data.length||r.op==='=')return null
+  const other=rules.filter((_,i)=>i!==index)
+  const pool=other.length?evaluate(rows,other).filter(a=>a.status==='in'):rows
+  const eligible=pool.map(a=>a[r.field]).filter(Number.isFinite)
+  if(!eligible.length)return null
+  const upper=r.op.startsWith('<'),threshold=r.value
+  const extent=[...data,threshold], a=Math.min(...extent), b=Math.max(...extent)
+  const floor=['profit','revenue','roe'].includes(r.field)?-1e6:0
+  const span=Math.max(b-a,1)
+  const min=Math.max(floor,Math.floor(a-span*.06)), max=Math.min(r.field==='drawdown'?100:1e6,Math.ceil(b+span*.06))
+  if(max<=min)return null
+  const maxY=Math.max(4,Math.ceil(eligible.length/4)*4)
+  const x=v=>32+(v-min)/(max-min)*396
+  const y=n=>136-n/maxY*114
+  const axis=Array.from({length:5},(_,j)=>j*maxY/4)
+  const tallies=Array.from({length:6},(_,j)=>min+j*(max-min)/5)
+  const count=evaluate(rows,rules).filter(a=>a.status==='in').length
+  let c=upper?0:eligible.length,d=`M32,${y(c)}`
+  for(const v of eligible.sort((u,v)=>u-v)){ c+=upper?1:-1; d+=` H${x(v)} V${y(c)}` }
+  d+=' H428'
+  const px=x(threshold),py=y(count),box=Math.max(64,Math.min(px,397))
+  const svg=`<svg class="curve" viewBox="0 0 450 168" role="img" aria-label="横轴是${metrics[r.field].label}阈值，纵轴是入选只数。当前${threshold}${metrics[r.field].unit}入选${count}只">
+  <defs><linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#6f7af9" stop-opacity=".27"/><stop offset="100%" stop-color="#7783fc" stop-opacity=".025"/></linearGradient></defs>
+  ${axis.map(n=>`<path d="M32 ${y(n)}H428" stroke="#dfe4ee" stroke-dasharray="3 4"/><text x="20" y="${y(n)+4}" text-anchor="end">${n}</text>`).join('')}
+  <path d="${d} V136 H32Z" fill="url(#shade)"/><path d="${d}" fill="none" stroke="#5465ed" stroke-width="2.7" stroke-linejoin="round"/>
+  ${tallies.map(n=>`<text x="${x(n)}" y="157" text-anchor="middle">${+n.toFixed(1)}</text>`).join('')}
+  <path d="M${px} ${py}V136" stroke="#525cea" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="${px}" cy="${py}" r="10" fill="#5565f4" opacity=".16"/><circle cx="${px}" cy="${py}" r="5.7" fill="#5264ed" stroke="white" stroke-width="2"/>
+  <g transform="translate(${box} ${py<36?py+22:py-21})"><rect x="-34" y="-12" width="68" height="24" rx="6" fill="#3444c4"/><text class="point-label" x="0" y="4.5" text-anchor="middle">${count} 只</text></g></svg>`
+  return {svg,min,max}
+}
+
+function sourceNotes(row,snap){
+  const link=(url,name)=>url?`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(name)} ${icon('external-link',14)}</a>`:''
+  const {raw,stats,dividend}=row
+  const lines=raw?['profit','revenue'].map(f=>`<tr><td>${f==='profit'?'归母净利润':'营业收入'}</td><td>${fmt(raw[f+snap.period])}</td><td>${fmt(raw[f+(+snap.period-1)])}</td><td>${formatValue(row,f)}</td></tr>`).join(''):''
+  return `<h3>财报原始字段</h3><p class="muted">${snap.period} 年报 · ${row.reportDate} 披露 · 金额单位为${esc(raw?.unit)}</p>
+  <div class="scroll"><table class="mini"><thead><tr><th>字段</th><th>${snap.period} 年</th><th>上年可比数</th><th>同比</th></tr></thead><tbody>${lines}</tbody></table></div>
+  <p>基本每股收益 <b>${row.eps??'—'}</b> 元/股　加权 ROE <b>${formatValue(row,'roe')}</b></p>
+  ${row.note?`<p>${esc(row.note)}</p>`:''}
+  <div class="links">${link(row.url,row.source)} ${link(row.extraUrl,'交叉核对公告')}</div>
+  <h3>行情与派生指标</h3>
+  <p class="muted">${snap.dates[0]} 至 ${snap.asOf} · 21 个交易日 · 未复权收盘价</p>
+  <div class="math">
+  <p><b>静态市盈率</b>　${row.pe==null?'缺少有效价格或正的基本每股收益，无法计算。':`${fmt(row.price)} 元 ÷ ${row.eps} 元/股 ≈ ${fmt(row.pe,4)} 倍`}</p>
+  <p><b>年化波动率</b>　${row.vol==null?'缺失，未补值':`${fmt(row.vol,4)}%　每日简单收益率 r = 收盘价 ÷ 前收盘价 − 1<br>Σr = ${stats.sum.toFixed(9)}　 Σr² = ${stats.squares.toFixed(9)}<br>√[(Σr² − (Σr)² / 20) × 252 / 19] × 100%`}</p>
+  <p><b>最大回撤</b>　${row.drawdown==null?'缺失，未补值':`${fmt(row.drawdown,4)}%　1 − ${fmt(stats.trough)} / ${fmt(stats.peak)}<br>${stats.peakDate} 峰值至 ${stats.troughDate} 谷值，单位为元`}</p></div>
+  <div class="links">${link(row.priceUrl,row.priceSource)} ${link(row.verifyUrl,'英为财情 · 历史价格')}</div>
+  ${dividend?`<p class="warning">窗口内 ${dividend.date} 除息，每股派息 ${fmt(dividend.cash)} 元（税前）。未复权序列包含分红影响。${link(dividend.url,'分红公告')}</p>`:''}
+  <p class="muted">行情页可能默认展示其他日期，请按上述区间核查 Close 列。年报 EPS 未按后续股本变化重算。入选判定使用计算原值，显示数值经过舍入。</p>`
+}
+
+
+return {esc,icon,sym,fmt,label,formatValue,states,candidates,repair,scenario,plot,sourceNotes};
+})();
+modules.evidence=(()=>{
+const { metrics, evaluate, diff }=modules.engine;
+const { leaveOneOut, explainExclusions }=modules.analysis;
+const { esc, icon, fmt, label, sym, repair, formatValue, states, sourceNotes }=modules.explain;
+
+const badge = (state, text = states[state]) => `<span class="badge ${state}">${esc(text)}</span>`
+const openStock = row => `<button type="button" class="action" data-act="stock" data-k="${esc(row.code)}">${esc(row.name)}</button>`
+const names = (codes, rows) => codes.map(code => rows.find(r => r.code === code)).filter(Boolean).map(openStock).join('、')
+const note = dirty => dirty ? '<p class="warning">条件有未确认的修改，请以本页列出的阈值为准。</p>' : ''
+const table = (columns, body) => `<div class="scroll"><table class="mini"><thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
+
+function voteTable(rows, sensitivity) {
+  return table(['股票', '基准结果', '入选次数', '阈值变化后'], rows.map(row => {
+    const n = sensitivity.passes[row.code], total = sensitivity.total
+    const result = n === total ? '始终入选' : !n ? '均未入选'
+      : row.status === 'in' ? `${total - n} 组移出` : `${n} 组新增`
+    return `<tr><td>${openStock(row)}</td><td>${badge(row.status)}</td><td><b>${n}</b> / ${total}</td><td>${result}</td></tr>`
+  }).join(''))
+}
+
+function boundaries(sensitivity, rules) {
+  return table(['指标', '原阈值', '收紧一组', '放宽一组'], sensitivity.variants.map(({ field, values }, i) => {
+    const { op, value } = rules[i]
+    const { label: name, unit } = metrics[field]
+    const tighter = n => op.startsWith('<') ? n < value : n > value
+    const tight = values.slice(1).find(tighter)
+    const loose = values.slice(1).find(n => !tighter(n))
+    const render = n => n == null ? '—' : esc(n + unit)
+    return `<tr><td>${esc(name)} ${esc(sym(op))}</td><td>${render(value)}</td><td>${render(tight)}</td><td>${render(loose)}</td></tr>`
+  }).join(''))
+}
+
+function stressBody(ctx) {
+  const { rows, rules, results, sensitivity: s, source, dirty } = ctx
+  const count = state => results.filter(r => r.status === state).length
+  const current = count('in')
+  const changes = leaveOneOut(rows, rules)
+  const removals = table(['移除的条件', '入选总数', '新增股票'], changes.map(({ added }, i) =>
+    `<tr><td>${esc(label(rules[i]))}</td><td>${current + added.length} 只</td><td>${added.length
+      ? `<b class="ok">+${added.length}</b>　${names(added, rows)}` : '无新增'}</td></tr>`).join(''))
+  const baseline = `${note(dirty)}<p class="muted">${esc(source.asOf)} · 同一批 ${rows.length} 只股票 · 基准入选 ${current} 只，排除 ${count('out')} 只，待核实 ${count('unknown')} 只</p>`
+  const shares = explainExclusions(results)
+  const distribution = table(['条件','仅此项未过','与其他项同时未过','分摊排除数'], shares.map((c,i) =>
+    `<tr><td>${esc(label(rules[i]))}</td><td>${c.only}</td><td>${c.shared}</td><td>${fmt(c.credit,3)}</td></tr>`).join(''))
+  const attribution = `<details><summary>多项同时失败时，怎样分摊 ${count('out')} 只排除股？</summary>
+    <p>按所有可能的条件顺序取平均。若一只股票有 k 项明确失败，每项各分得 1/k。缺失项不算失败。这个分摊相当于对排除数量计算 Shapley 值，与条件排列顺序无关。</p>
+    ${distribution}<p class="muted">分摊之和为 ${fmt(shares.reduce((a,b)=>a+b.credit,0),2)}。显示值有舍入。这解释的是规则重叠，不能推断市场因果关系。</p></details>`
+  const removeSection = `<h3>哪项条件影响最大？</h3>
+    <p class="muted">每次只移除一项，其余阈值保持不变。新增名单可能重叠，不能直接相加。</p>
+    ${removals}${attribution}${rules.length === 1 ? '<p class="muted">移除唯一条件后，全部样本都计入对照组。</p>' : ''}`
+  if (!s) return `${baseline}<p class="warning">未执行联合检验。请将条件控制在 6 项以内，再查看组合结果。</p>${removeSection}`
+  const active = results.filter(row => s.passes[row.code] > 0)
+    .sort((a, b) => s.passes[b.code] - s.passes[a.code])
+  const never = results.filter(row => s.passes[row.code] === 0)
+  return `${baseline}
+    <div class="callout"><b>${s.core.length} 只在 ${s.total} 组条件下始终入选</b>
+      <p>另有 ${current - s.core.length} 只基准入选股在部分组合中移出，${active.length - current} 只在部分组合中新入选。</p>
+    </div>
+    <h3>各股对阈值变化的敏感度</h3>
+    <p class="muted">每组有效条件计一次，含基准方案。入选次数仅反映筛选结果是否稳定，不能用来预测收益。</p>
+    ${active.length ? voteTable(active, s) : '<p>所有组合都没有入选股票。</p>'}
+    ${never.length ? `<details><summary>查看所有组合均未入选的 ${never.length} 只</summary>${voteTable(never, s)}</details>` : ''}
+    ${removeSection}
+    <h3>${s.total} 组条件如何产生？</h3>
+    <p>每项保留原阈值和比较符，再各尝试收紧、放宽一个观测值组。同值股票一起变化。遇到样本边界时只取存在的相邻值，等号条件保持不变。</p>
+    <p class="math">${s.variants.map(v => v.values.length).join(' × ')} = ${s.total + s.dropped} 组，排除 ${s.dropped} 组冲突后，实际检验 ${s.total} 组。</p>
+    <details><summary>查看各项临界值与计算精度</summary>
+      <p class="muted">下表保留计算原值，不对相邻阈值取整。横线表示该方向无新分组。缺失数据不参与分组，也不计入通过次数。</p>
+      ${boundaries(s, rules)}</details>`
+}
+
+function gap(check) {
+  if (check.state === 'missing') return '—'
+  const d = check.actual - check.value
+  if (d === 0) return check.state === 'fail' ? '相等，未过严格边界' : '恰好相等'
+  const unit = metrics[check.field].unit
+  const magnitude = Math.abs(d) < 0.0001 ? '不足 0.0001' : fmt(Math.abs(d), Math.abs(d) < 0.01 ? 4 : 2)
+  return `${d > 0 ? '高' : '低'} ${magnitude}${unit === '%' ? ' 个百分点' : unit}`
+}
+
+function checkTable(row) {
+  const state = { pass: ['in', '通过'], fail: ['out', '未通过'], missing: ['unknown', '缺失'] }
+  return table(['执行条件', '实际值', '与阈值相比', '判定'], row.checks.map(c => {
+    const actual = formatValue(row, c.field)
+    const roundedToBoundary = c.actual !== null && c.actual !== c.value && fmt(c.actual) === fmt(c.value)
+    return `<tr><td>${esc(label(c))}</td><td><b>${roundedToBoundary ? esc(c.actual + metrics[c.field].unit) : esc(actual)}</b></td>
+      <td>${gap(c)}</td><td>${badge(...state[c.state])}</td></tr>`
+  }).join(''))
+}
+
+function trial(ctx, row) {
+  if (row.status !== 'out') return ''
+  const proposal = repair(row, ctx.rules)
+  if (!proposal) return '<p class="warning">无法仅靠放宽不等式使这只股票入选。请检查缺失值、等号条件和其他约束。</p>'
+  const after = evaluate(ctx.rows, proposal.next)
+  const { added, removed } = diff(ctx.results, after)
+  const changes = proposal.changes.map(({ i, from, to, field }) => {
+    const { label: name, unit } = metrics[field]
+    return `<p>${esc(name)} ${esc(sym(ctx.rules[i].op))} ${esc(from)}${unit}　改为 <b>${esc(sym(ctx.rules[i].op))} ${fmt(to)}${unit}</b></p>`
+  }).join('')
+  return `<h3>怎样调整才会入选？</h3>
+    <div class="box"><p class="muted">只放宽未通过的 ${proposal.changes.length} 项，保留比较符。按 0.01 步长寻找最近可行阈值。</p>
+    ${changes}
+    <p>试算后入选 <b>${after.filter(r => r.status === 'in').length} 只</b>，新增 ${added.length} 只，移出 ${removed.length} 只。</p>
+    <p>新增　${names(added, ctx.rows)}</p>
+    <button type="button" class="primary" data-act="repair" data-k="${esc(row.code)}">${icon('sliders-horizontal')}试算临界条件</button></div>`
+}
+
+function stockBody(ctx, code) {
+  const row = ctx.results.find(r => r.code === code)
+  if (!row) return '<p class="warning">当前结果中找不到这只股票，请重新筛选。</p>'
+  const s = ctx.sensitivity
+  const passed = row.checks.filter(c => c.state === 'pass').length
+  const missing = row.checks.filter(c => c.state === 'missing')
+  const failed = row.checks.filter(c => c.state === 'fail')
+  const conclusion = failed.length ? `${failed.map(c => esc(metrics[c.field].label)).join('、')}未达到要求。`
+    : missing.length ? '尚无明确失败项，缺失数据使结果无法确认。' : '全部条件同时满足。'
+  return `${note(ctx.dirty)}
+    <div class="row">${badge(row.status)}<span class="muted">${esc(row.code)} · ${esc(row.industry)}</span><span class="spacer"></span>
+      <button type="button" class="secondary" data-act="pick" data-k="${esc(row.code)}">${icon('git-compare-arrows')}加入对比</button></div>
+    <div class="callout"><b>${passed} / ${row.checks.length} 项通过</b>　${conclusion}
+      ${s ? `<p>在 ${s.total} 组相邻阈值中入选 <b>${s.passes[row.code]} 次</b>。该次数仅反映条件敏感度。</p>` : ''}</div>
+    <h3>逐项核验</h3>
+    ${checkTable(row)}
+    ${missing.map(c => `<p class="warning">${esc(c.reason)}</p>`).join('')}
+    <p class="muted">差额按实际值减阈值计算，判定使用未舍入数值。百分比之间的差额用百分点表示。</p>
+    <details><summary>查看阈值来源与判定原值</summary>
+      ${table(['原始描述', '阈值来源', '实际执行条件', '判定原值'], row.checks.map((c, i) => {
+        const r = ctx.rules[i]
+        return `<tr><td>${esc(r.phrase || '—')}</td><td>${esc(r.basis || '手动设置')}</td><td>${esc(label(c))}</td><td>${c.actual == null ? '缺失' : esc(c.actual + metrics[c.field].unit)}</td></tr>`
+      }).join(''))}</details>
+    ${trial(ctx, row)}
+    ${sourceNotes(row, ctx.source)}`
+}
+
+return {stressBody,stockBody};
+})();
+modules.app=(()=>{
+const {metrics,checkRules,loadSnapshot,enrich,evaluate,diff,validateSnapshot}=modules.engine;
+const {parseIntent}=modules.intent;
+const {quantile,calibrate,stress}=modules.analysis;
+const {esc,icon,sym,fmt,label,formatValue,states,candidates,repair,scenario,plot}=modules.explain;
+const {stockBody,stressBody}=modules.evidence;
+
+const $=s=>document.querySelector(s)
+const dialog=$('#dialog'), input=$('#intent')
+const samples=['经营改善、估值合理、走势相对稳定','高 ROE、低回撤','市盈率上限调到18倍','市盈率大于30倍且小于15倍']
+const fields=Object.keys(metrics), key='zhiheng.strategies.v1'
+const icons={profit:'trending-up',pe:'scale',vol:'activity',drawdown:'chart-spline',price:'chart-column',revenue:'chart-no-axes-combined',roe:'layers'}
+const opts=(arr,val)=>arr.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(t)}</option>`).join('')
+const select=(name,attr,html)=>`<label class="select"><select aria-label="${name}" ${attr}>${html}</select>${icon('chevron-down',14)}</label>`
+const hits=rs=>rs.filter(r=>r.status==='in')
+const names=codes=>codes.map(c=>esc(rows.find(r=>r.code===c)?.name)).join('、')
+const same=(a,b)=>a.length===b.length&&a.every((r,i)=>r.field===b[i].field&&r.value===b[i].value&&r.op===b[i].op)
+const getSaved=()=>{try{const list=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(list)?list.filter(s=>s&&typeof s.name==='string'&&Array.isArray(s.rules)&&s.rules.length<=12&&!checkRules(s.rules).length):[]}catch{return []}}
+let beforeDemo=null,requestNumber=0
+let saved=getSaved(),source,rows=[],mode='normal',fault='',rules=[],base=[],baseText='',text='',parsed=[],dirty=true,active=1,selected=[],undo=null
+let results=[],sensitivity=null,issues=[],tab='in',query='',sortBy='',desc=false,displayCurve=null,change=null,toastTimer
+const ctx=()=>({rows,rules,results,sensitivity,source,dirty})
+const copy=obj=>structuredClone(obj)
+function toast(msg){ const t=$('#toast');t.hidden=false;t.textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2800) }
+function modal(title,body,cls=''){
+  dialog.className=cls
+  dialog.innerHTML=`<div class="modalhead"><h2 id="dialog-title">${esc(title)}</h2><button aria-label="关闭" data-act="close" class="iconbtn">${icon('x',21)}</button></div><div class="modalbody">${body}</div>`
+  if(!dialog.open)dialog.showModal()
+  dialog.querySelector('.modalbody').scrollTop=0
+}
+function dismiss(){if(dialog.open)dialog.close()}
+function clearView(){tab='in';query='';sortBy='';desc=false;change=null}
+function parse(value){
+  input.value=value
+  $('#ask').classList.remove('pending')
+  const out=parseIntent(value,copy(rules.length?rules:base))
+  text=value;parsed=out.blocked?['超出研究范围。'+out.issues.join(' ')]:out.issues
+  rules=calibrate(out.rules,rows)
+  active=Math.max(0,rules.findIndex(r=>r.field==='pe'))
+  if(out.mode==='edit'){
+    const i=rules.findIndex(r=>!base.some(b=>same([r],[b])))
+    if(i>=0)active=i
+  }
+  dirty=true;clearView();render()
+  const idx=rules.findIndex(r=>r.implicit&&['vol','drawdown'].includes(r.field)&&/回落|高点|峰谷|回吐/.test(r.phrase))
+  if(idx!==-1&&!issues.length)method(idx)
+}
+function restore(){
+  if(!base.length)return parse(samples[0])
+  parsed=[];rules=copy(base);text=input.value=baseText;dirty=false
+  active=Math.max(0,rules.findIndex(r=>r.field==='pe'))
+  clearView();render()
+}
+function apply(){
+  if(issues.length||fault)return
+  if(input.value.trim()!==text.trim()){parse(input.value.trim());return toast('描述已改变，请核对新的条件并确认')}
+  if(base.length&&!same(rules,base)){
+    undo={rules:copy(base),text:baseText}
+    change=diff(evaluate(rows,base),results)
+  }
+  base=copy(rules);baseText=text;dirty=false
+  render();toast('已确认条件，入选 '+hits(results).length+' 只')
+}
+function update(next,index=active){
+  rules=next;dirty=true;active=Math.max(0,Math.min(index,rules.length-1))
+  clearView();render()
+}
+function modify(i,attr,value,editing=false){
+  const r=rules[i];if(!r)return
+  if(attr==='field'){
+    const mapped=calibrate([{field:value,implicit:true,phrase:metrics[value].label,ambiguous:true}],rows)[0]
+    return update(rules.with(i,mapped),i)
+  }
+  rules[i]={...r,[attr]:value,implicit:false,ambiguous:false,basis:'手动调整'}
+  active=i;dirty=true;clearView()
+  if(editing){ const tag=$('[data-act="basis"][data-i="'+i+'"] .basis');if(tag)tag.textContent='手动调整' }
+  render(editing)
+}
+function invalid(msg){return `<div class="empty">${icon('circle-alert',25)}<b>${esc(msg)}</b><span>请核对条件或数据后重试</span></div>`}
+function delta(chg){
+  if(!chg)return ''
+  return `<div class="deltas">${chg.added.length?`<span class="ok">新增 ${chg.added.length} 只 · ${names(chg.added)}</span>`:''}${chg.removed.length?`<span class="warn">退出 ${chg.removed.length} 只 · ${names(chg.removed)}</span>`:''}${!chg.added.length&&!chg.removed.length?'入选名单未变':''}</div>`
+}
+function notices(){
+  const faults=fault?[fault]:issues
+  $('#notices').innerHTML=(mode!=='normal'?`<div class="banner warnbg">${icon('triangle-alert')}<div>异常演练 · ${mode==='missing'?'已隐藏美的集团的基本每股收益。':mode==='offline'?'模拟接口不可用。':'模拟行情统计量冲突。'}禁止保存和导出。</div><button data-act="normal">恢复真实快照</button></div>`:'')+
+    (faults.length?`<div class="banner bad">${icon('circle-alert',20)}<div><b>${fault?'无法使用数据':parsed.length?'需要补充说明':'暂不能执行'}</b>　${faults.map(esc).join('　')}</div><button data-act="${fault?'reload':'cancel'}">${fault?'重新加载':'恢复上次条件'}</button></div>`:'')
+}
+function rulesPanel(editing){
+  const pane=$('#conditions')
+  if(!editing){
+    const html=rules.map((r,i)=>`<div class="rule">
+      <button class="origin" data-act="basis" data-i="${i}" title="查看「${esc(r.phrase)}」的转译依据与备选口径">
+      <span class="metricIcon ${r.field}">${icon(icons[r.field],18)}</span><span class="phrase">${esc(r.phrase||'自定义')}</span></button>
+      ${select('条件 '+(i+1)+' 指标',`data-prop="field" data-i="${i}"`,opts(fields.map(f=>[f,metrics[f].label]),r.field))}
+      ${select('条件 '+(i+1)+' 运算符',`data-prop="op" data-i="${i}"`,opts(['>=','>','<=','<','='].map(op=>[op,sym(op)]),r.op))}
+      <label class="number"><input type="number" step="any" inputmode="decimal" data-prop="value" data-i="${i}" aria-label="条件 ${i+1} 阈值" value="${r.value??''}"><span>${metrics[r.field].unit}</span></label>
+      <button data-act="basis" class="why" data-i="${i}" aria-label="条件 ${i+1} 的校准依据"><span class="basis">${esc(r.basis)}</span>${icon('chevron-down',13)}</button>
+      <button class="iconbtn remove" aria-label="删除条件 ${i+1}" data-act="remove" data-i="${i}">${icon('x',16)}</button></div>`).join('')
+    pane.innerHTML=`<div class="paneltop"><h2>筛选条件 <small>${rules.length}</small></h2><span class="sub">全部满足</span><div class="spacer"></div><button class="action" data-act="add" ${parsed.length||rules.length>=12?'disabled':''}>${icon('plus',16)} 添加条件</button></div>
+    <div class="rulelist">${html||`<div class="empty">${icon('sliders-horizontal',24)}${parsed.length?'请修改上方描述，重新解析':'请添加筛选条件'}</div>`}</div><div id="rulefoot" class="panelbottom"></div>`
+  }
+  const ambiguous=rules.filter(r=>r.ambiguous).length
+  $('#rulefoot').innerHTML=`<button class="method" data-act="method">${icon(dirty?'circle-help':'circle-check',16)}${dirty&&ambiguous?`${ambiguous} 项解释待确认`:dirty?'查看转译依据':'已确认 · 查看依据'}</button><span class="spacer"></span>
+    <button class="quiet" data-act="${dirty?'cancel':undo?'undo':'reset'}">${icon('rotate-ccw',15)}${dirty&&base.length?'取消修改':!dirty&&undo?'撤销':'重置'}</button>
+    <button class="primary" data-act="${dirty?'apply':'save'}" ${issues.length||!dirty&&mode!=='normal'?'disabled':''}>${icon(dirty?'check':'bookmark',16)}${dirty?'确认筛选':'保存策略'}</button>`
+}
+function impact(){
+  const panel=$('#impact')
+  if(issues.length){panel.innerHTML=invalid('条件修正后可查看敏感度');return}
+  const r=rules[active]
+  const pick=select('敏感度分析指标','id="axisPick"',opts(rules.map((a,i)=>[i,metrics[a.field].label+(rules.filter(b=>b.field===a.field).length>1?' '+sym(a.op)+a.value:'')]),active))
+  displayCurve=plot(rows,rules,active)
+  const {svg,min,max}=displayCurve||{}
+  const robust=sensitivity&&sensitivity.total>1
+  const total=hits(results).length
+  panel.innerHTML=`<div class="paneltop"><h2>条件敏感度</h2><button class="iconbtn" data-act="stress" aria-label="查看条件敏感度计算方法">${icon('info',16)}</button><span class="spacer"></span>${pick}</div>
+    <div class="charthead"><span><b>${total}</b> 只入选</span><span class="hint">拖动图表试算</span><span class="tone">${metrics[r.field].label} ${sym(r.op)} ${r.value}${metrics[r.field].unit}</span></div>
+    ${displayCurve?`<div class="graph" id="graph">${svg}<input aria-label="移动阈值试算" type="range" id="threshold" min="${min}" max="${max}" step="0.01" value="${r.value}"></div>`:`<div class="empty">${r.op==='='?'等值条件仅命中精确值':'其余条件下无可用观测值'}</div>`}
+    <div class="panelbottom"><span class="robust">${icon('shield-check',17)}${robust?`<b>${sensitivity.core.length} 只</b>在 ${sensitivity.total} 种组合下均入选`:rules.length>6?'联合检验最多支持 6 项':'仅有当前一种可行组合'}</span><button data-act="stress" class="action">检验详情${icon('chevron-right',15)}</button></div>`
+}
+function render(editing=false){
+  $('#savedCount').textContent=saved.length?` (${saved.length})`:''
+  if(fault||!source){issues=[fault||'数据不可用'];results=[];notices();$('#conditions').innerHTML=invalid('快照未通过校验');$('#impact').innerHTML='';$('#results').innerHTML='';return}
+  issues=parsed.length?parsed:rules.length>12?['最多支持 12 条条件。']:checkRules(rules)
+  results=issues.length?[]:evaluate(rows,rules)
+  sensitivity=issues.length||rules.length>6?null:stress(rows,rules)
+  notices();rulesPanel(editing);impact();resultPanel()
+}
+function resultPanel(){
+  const panel=$('#results')
+  if(issues.length){panel.innerHTML=invalid('本次没有生成筛选结果');return}
+  const d=dirty?(base.length&&!same(base,rules)?diff(evaluate(rows,base),results):null):change
+  const tabs=Object.keys(states).map(k=>`<button class="tab ${tab===k?'chosen':''}" data-act="tab" data-k="${k}">${states[k]} <b>${results.filter(r=>r.status===k).length}</b></button>`).join('')
+  panel.innerHTML=`<div class="resulttop"><h2>${dirty?'筛选预览':'筛选结果'}</h2>
+  <div class="tabs">${tabs}</div><div class="spacer"></div>
+  <label class="find">${icon('search',16)}<input id="find" placeholder="查名称或代码" aria-label="查名称或代码" value="${esc(query)}" maxlength="30"></label>
+  <button class="secondary" data-act="compare" id="compare">${icon('git-compare-arrows',16)}对比 ${selected.length?`(${selected.length})`:''}</button>
+  <button class="iconbtn" data-act="export" aria-label="导出核验记录" title="${dirty?'请先确认筛选':'导出全部判断及来源 JSON'}" ${mode!=='normal'||dirty?'disabled':''}>${icon('download',19)}</button></div>
+  ${d?`<div class="changed"><b>相对上次确认</b>${delta(d)}</div>`:''}
+  <div id="table"></div>`
+  table()
+}
+function table(){
+  const list=query.trim()?results.filter(r=>(r.code+r.name).toLowerCase().includes(query.trim().toLowerCase())):results.filter(r=>r.status===tab)
+  const cols=[...new Set([...rules.map(r=>r.field),'price'])].slice(0,5)
+  const passes=r=>r.checks.filter(c=>c.state==='pass').length
+  list.sort((a,b)=>{
+    if(sortBy){
+      const val=r=>sortBy==='stable'?sensitivity.passes[r.code]:r[sortBy]
+      if(val(a)==null||val(b)==null)return (val(a)==null)-(val(b)==null)
+      return (val(a)-val(b))*(desc?-1:1)
+    }
+    return passes(b)-passes(a)||a.code.localeCompare(b.code)
+  })
+  const head=(f,t)=>`<th class="num"><button data-act="sort" data-k="${f}">${t}${sortBy===f?(desc?' ↓':' ↑'):icon('chevrons-up-down',13)}</button></th>`
+  const tr=list.map(row=>{
+    const checked=selected.includes(row.code)
+    const sure=sensitivity?.passes[row.code]
+    return `<tr data-code="${row.code}" class="${checked?'checked':''}">
+    <td><input type="checkbox" data-stock="${row.code}" aria-label="对比${esc(row.name)}" ${checked?'checked':''}></td>
+    <td><button class="stock" data-act="stock" data-k="${row.code}">${esc(row.name)}<small>${row.code}</small></button></td>
+    <td class="industry">${esc(row.industry)}</td>
+    ${cols.map(f=>{const state=row.checks.find(c=>c.field===f&&c.state!=='pass')?.state
+      return `<td class="num ${state||''}">${state?icon(state==='missing'?'circle-help':'circle-x',14):''}${f==='price'?fmt(row.price):formatValue(row,f)}</td>`}).join('')}
+    ${sensitivity?`<td class="num"><span class="spark" title="在 ${sensitivity.total} 组邻近阈值中通过 ${sure} 组"><span class="meter"><i style="width:${100*sure/sensitivity.total}%"></i></span>${sure}/${sensitivity.total}</span></td>`:''}
+    <td><span class="badge ${row.status}">${icon(row.status==='in'?'circle-check':row.status==='out'?'circle-x':'circle-help',14)}${row.status==='in'?'入选':row.status==='unknown'?'待核实':`${row.checks.filter(c=>c.state==='fail').length} 项未过`}</span></td>
+    <td><button data-act="stock" data-k="${row.code}" class="detail">看依据 ${icon('chevron-right',15)}</button></td></tr>`
+  }).join('')
+  $('#table').innerHTML=(query?`<div class="searchnote">已跨入选、排除和待核实三个分组搜索，共 ${list.length} 只。<button data-act="clear">清空搜索</button></div>`:'')+
+    (list.length?`<div class="scroll"><table class="stocklist"><thead><tr><th></th><th>股票名称</th><th>行业</th>${cols.map(f=>head(f,metrics[f].label+(f==='price'?' (元)':''))).join('')}${sensitivity?head('stable','组合通过数'):''}<th>判断</th><th>解释</th></tr></thead><tbody>${tr}</tbody></table></div>`:
+    `<div class="empty">${icon('scan-search',26)}<b>${query?'没有匹配的名称或代码':tab==='unknown'?'没有因数据不足而无法判断的样本':tab==='in'?'没有股票同时满足全部条件':'没有被排除的样本'}</b>${tab==='in'&&!query?'<button class="action" data-act="stress">检查限制最强的条件</button>':tab==='unknown'&&!query?'<button class="action" data-act="data">查看缺失值处理或演练异常</button>':''}</div>`)
+}
+const explanations={
+  profit:'用年度归母净利润正增长近似经营改善。一次性损益也能推高利润，可换成营收增速验证。',
+  revenue:'营业收入增长对应业务规模扩大，不能单凭收入判断盈利质量。',
+  pe:'“合理”暂定排除样本中估值最高的四分之一。选择 P75 是可修改的假设，跨行业市盈率差异较大，不代表内在价值。',
+  vol:'用样本中位数区分相对高低。若你关心从峰值下跌的幅度，可换用最大回撤。',
+  drawdown:'最大回撤衡量窗口内峰谷损失，数值越小，回撤越浅。它不描述日常波动频率。',
+  price:'价格高低仅相对于这批样本，不能推导估值是否便宜。',
+  roe:'用高于样本上四分位的年报加权净资产收益率表示较强的盈利能力。杠杆也会影响 ROE。'
+}
+function method(index=null){
+  const body=rules.map((r,i)=>{
+    if(index!=null&&index!==i)return ''
+    const vals=rows.map(a=>a[r.field]).filter(Number.isFinite).sort((a,b)=>a-b)
+    const alt=candidates(rows,rules,i)
+    const q=/P(25|50|75)$/.exec(r.basis)
+    const h=q?(vals.length-1)*(+q[1]/100):0
+    const derived=q&&vals.length?`<p class="math">${vals.length} 个有效值从小到大排列。${esc(q[0])} 的位置为第 ${+(1+h).toFixed(3)} 位，在 ${fmt(vals[Math.floor(h)],5)} 与 ${fmt(vals[Math.ceil(h)],5)} 之间线性插值，结果为 ${fmt(quantile(vals,+q[1]/100),5)}${metrics[r.field].unit}，阈值保留两位小数。</p>`:''
+    return `<div class="box"><h3>“${esc(r.phrase)}”　${esc(label(r))}</h3><p>${esc(r.basis)} · ${metrics[r.field].formula}</p><p class="muted">${r.implicit||r.basis==='正增长'||q?explanations[r.field]:r.ambiguous?'数字沿用原文，比较方向需要确认。':'按显式指定的比较方向和数值执行。'}</p>${derived}
+    <div class="chips">${alt.map((a,j)=>`<button class="choice ${same([a.rule],[r])?'selected':''}" data-act="choice" data-i="${i}" data-k="${j}">${esc(a.basis)} · ${sym(a.rule.op)} ${a.rule.value}${metrics[a.rule.field].unit}　${a.count} 只</button>`).join('')}</div></div>`
+  }).join('')
+  modal('确认你的意思',`<p class="muted">点击备选口径可立即试算。入选数按其他条件不变计算，所有分位数使用筛选前的完整样本。</p><div class="stack">${body}</div><div class="end"><button class="secondary" data-act="close">继续编辑</button><button class="primary" data-act="apply" ${issues.length?'disabled':''}>确认筛选</button></div>`)
+}
+function info(){
+  modal('数据与口径',`<div class="callout"><b>固定历史样本 · 2026-12-18 收盘</b><p>沪深两市人工选取的 24 家公司，覆盖家电、银行、医药等行业。行业是展示用简分类。样本偏向大型公司，不代表全 A 股或任何指数。</p></div>
+  <h3>证据从哪里来</h3><p>2025 年报或摘要，按披露的上年可比数计算同比。行情采用 Stock Analysis 历史页的 Close，英为财情历史页交叉核对。2026-11-20 至 12-18 共 21 个收盘价，均不复权。除息或股本变化会影响比较。</p>
+  <p>数据固定在上述时点，未接入实时行情。点击每只股票的「看依据」可访问年报、行情原页和中间计算量。系统不使用未来数据填补空缺。</p>
+  <details open><summary>字段、单位与公式</summary>${fields.map(f=>`<p><strong>${metrics[f].label}（${metrics[f].unit}）</strong>　${metrics[f].formula}</p>`).join('')}</details>
+  <h3>异常处理演练</h3><p>任一条件明确失败即排除。其余条件满足但有缺失则待核实。重复记录、日期错配、财务或行情统计冲突会阻断执行。演练只修改内存中的副本。</p><div class="chips"><button class="secondary" data-act="missing">缺失 EPS</button><button class="secondary" data-act="conflict">数据冲突</button><button class="secondary" data-act="offline">接口失败</button></div>`)
+}
+function help(){
+  modal('使用指南',`<div class="stack"><div class="box"><h3>从一句话开始</h3><p>描述经营、估值或波动偏好。点击原文或 P50、P75，选择你想用的指标，再确认筛选。每条条件之间用逗号分隔，全部满足才入选。</p><div class="chips">${[...samples,'营收同比至少10%，市盈率低于20倍','去掉波动率'].map((s,i)=>`<button class="choice" data-act="example" data-k="${i}">${s}</button>`).join('')}</div></div>
+  <div class="box"><h3>检验条件是否有用</h3><p>点击敏感度图的横轴位置，或拖动图表调整阈值。确认一次策略后，任何试算都会列出相对它新增和退出的公司。检验详情会逐项移除条件，显示哪些条件实际影响了结果。</p><p>搜索股票名称可跨分组查看排除原因，勾选最多四只对比。确认后可保存到本机或导出 JSON 核验记录。</p></div>
+  <div class="box"><h3>AI 能做什么</h3><p>本地中文字符特征与近邻分类器识别模糊短语，规则语法读取数字和方向。可用字段为${fields.map(f=>metrics[f].label).join('、')}。无法可靠识别时请改用明确指标。</p><p>本页不支持实时行情、行业限定、OR 组合、其他时间窗口、价格预测或交易指令。所有股票判断由确定性引擎完成。</p></div></div>`)
+}
+function compare(){
+  if(selected.length<2){
+    const list=results.slice().sort((a,b)=>Number(b.status==='in')-Number(a.status==='in'))
+    return modal('选择 2–4 只股票对比',`<div class="choose">${list.map(r=>`<label><input type="checkbox" data-stock="${r.code}" ${selected.includes(r.code)?'checked':''}>${esc(r.name)}<small>${states[r.status]}</small></label>`).join('')}</div><div class="end"><button class="primary" data-act="compare">开始对比</button></div>`)
+  }
+  const group=selected.map(code=>results.find(r=>r.code===code)).filter(Boolean)
+  const line=(name,fn)=>`<tr><td>${name}</td>${group.map(r=>`<td>${fn(r)}</td>`).join('')}</tr>`
+  modal('同口径对比',`<p class="muted">${source.asOf} · ${dirty?'按当前草稿试算':'已确认的策略'} · 点击名称查看原始证据</p><div class="scroll"><table class="mini compare"><thead><tr><th>股票</th>${group.map(r=>`<th><button class="action" data-act="stock" data-k="${r.code}">${esc(r.name)}</button></th>`).join('')}</tr></thead><tbody>
+  ${line('判断',r=>`<span class="badge ${r.status}">${states[r.status]}</span>`)}
+  ${rules.map((rule,i)=>line(esc(label(rule)),r=>`<span class="${r.checks[i].state}">${icon(r.checks[i].state==='pass'?'check':r.checks[i].state==='fail'?'x':'circle-help',15)} ${formatValue(r,rule.field)}</span>`)).join('')}
+  ${sensitivity?line('组合通过数',r=>sensitivity.passes[r.code]+'/'+sensitivity.total):''}
+  ${fields.filter(f=>!rules.some(r=>r.field===f)).map(f=>line(metrics[f].label,r=>formatValue(r,f))).join('')}
+  </tbody></table></div><div class="end"><button class="secondary" data-act="unpick">清空选择</button><button class="primary" data-act="close">返回</button></div>`,'wide')
+}
+function pick(code,on){
+  if(!on)selected=selected.filter(c=>c!==code)
+  else if(!selected.includes(code)){
+    if(selected.length>=4)return false
+    selected.push(code)
+  }
+  resultPanel();return true
+}
+function saveDialog(){
+  if(input.value.trim()!==text.trim()){parse(input.value.trim());return toast('已按新描述重新解析，请核对后确认')}
+  if(dirty||issues.length||mode!=='normal')return toast('请先在真实快照上确认筛选')
+  modal('保存策略',`<form id="saveForm"><label class="block">策略名称<input required maxlength="50" id="title" value="${esc(text.slice(0,50))}"></label><p>${rules.map(r=>esc(label(r))).join('　·　')}</p><p class="muted">保存至此浏览器，包括提问、阈值和快照日期。每次保存均新增一个版本。请勿输入个人信息。</p><div class="end"><button type="submit" class="primary">保存到本机</button></div></form>`)
+}
+function persist(list){
+  try{localStorage.setItem(key,JSON.stringify(list));saved=list;$('#savedCount').textContent=saved.length?' ('+saved.length+')':'';return true}
+  catch{modal('无法保存','<p>浏览器禁止本地存储或空间已满。可导出核验记录保留本次策略。</p>');return false}
+}
+function library(){
+  modal('我的策略',`<p class="muted">只保存在本机。载入后按当前快照重新计算，原阈值保持不变。</p><div class="stack">${saved.map((s,i)=>`<div class="box"><h3>${esc(s.name)}</h3><p>${s.rules.map(r=>esc(label(r))).join(' · ')}</p><div class="row"><span class="muted">${esc(s.asOf)} · 保存时入选 ${esc(s.count)} 只</span><span class="spacer"></span><button data-act="delete" data-i="${i}" class="iconbtn" aria-label="删除策略">${icon('trash-2')}</button><button data-act="load" data-i="${i}" class="secondary">载入</button></div></div>`).join('')||'<div class="empty">还没有策略，确认筛选后即可保存。</div>'}</div>`)
+}
+function download(){
+  if(dirty||mode!=='normal'||issues.length)return
+  const payload={schema:'zhiheng-1',intent:text,logic:'AND',rules,period:source.period,asOf:source.asOf,dates:source.dates,metrics,conclusion:'固定样本的历史条件匹配，非投资建议。组合通过数不是概率。',sensitivity,results}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
+  const a=document.createElement('a');a.href=url;a.download='知衡-筛选证据-'+source.asOf+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+async function start(which='normal'){
+  const request=++requestNumber
+  if(mode==='normal'&&which!=='normal'&&source){
+    beforeDemo=copy({rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change})
+    base=[];baseText='';undo=null
+  }
+  mode=which;fault='';dismiss();selected=[]
+  try{
+    const snap=await loadSnapshot('./snapshot.json',mode==='offline'?async()=>({ok:false,status:503}):typeof EMBEDDED_SNAPSHOT==='undefined'?fetch:async()=>({ok:true,json:async()=>copy(EMBEDDED_SNAPSHOT)}))
+    if(request!==requestNumber)return
+    if(snap.asOf!=='2026-12-18'||snap.period!=='2025'||snap.rows.length!==24)throw Error('数据版本或样本数不符合本次历史研究，已停止执行。')
+    if(which==='missing')snap.rows.find(r=>r.code==='000333').eps=null
+    if(which==='conflict')snap.rows[0].vol+=10
+    const errors=validateSnapshot(snap);if(errors.length)throw Error(errors[0])
+    source=snap;rows=snap.rows.map(enrich)
+    $('#asof').innerHTML=`${icon('clock-3',15)} 历史快照 · ${snap.asOf}<span class="dot"></span>沪深 ${rows.length} 只 ${icon('chevron-down',14)}`
+    if(which==='normal'&&beforeDemo){
+      ;({rules,base,baseText,text,parsed,dirty,active,undo,selected,query,tab,sortBy,desc,change}=beforeDemo)
+      beforeDemo=null;input.value=text;render()
+    }else if(which!=='normal'||!rules.length||parsed.length)parse(samples[0])
+    else {clearView();render()}
+    if(which==='missing'){tab='unknown';resultPanel()}
+  }catch(e){
+    if(request!==requestNumber)return
+    fault=e.message;source=null;rows=[];$('#asof').textContent='快照不可用';render()
+  }
+}
+document.querySelectorAll('[data-i]:not(button)').forEach(el=>el.outerHTML=icon(el.dataset.i,el.parentElement.id==='ask'?25:17))
+document.addEventListener('submit',e=>{
+  e.preventDefault()
+  if(e.target.id==='ask'&&!fault)return parse(input.value.trim())
+  if(e.target.id==='saveForm'){
+    const name=$('#title').value.trim()
+    if(!name)return $('#title').focus()
+    if(persist([{name,asOf:source.asOf,text,rules:copy(rules),count:hits(results).length},...saved])){dismiss();toast('策略已保存到「我的策略」')}
+  }
+})
+document.addEventListener('input',e=>{
+  const el=e.target
+  if(el.id==='intent'){
+    $('#ask').classList.toggle('pending',el.value.trim()!==text.trim())
+    $('#ask button').title=el.value.trim()===text.trim()?'解析意图':'新描述尚未解析，按回车键应用'
+  }
+  if(el.id==='find'){query=el.value;table()}
+  if(el.dataset.prop==='value')modify(+el.dataset.i,'value',el.value===''?null:el.valueAsNumber,true)
+  if(el.id==='threshold'){
+    const v=+el.value,a=scenario(rows,rules,active,v)
+    $('.charthead').innerHTML=a?`<span><b>${a.count}</b> 只入选</span><span class="tone">试算 ${v}${metrics[rules[active].field].unit} · 新增 ${a.added.length} 退出 ${a.removed.length}</span>`:'当前阈值与其他条件冲突'
+    if(a){const p=plot(rows,a.next,active);if(p)$('#graph svg').outerHTML=p.svg}
+  }
+})
+document.addEventListener('change',e=>{
+  const el=e.target
+  if(el.dataset.stock){
+    if(!pick(el.dataset.stock,el.checked)){el.checked=false;if(dialog.open)modal('最多对比四只股票','<button class="primary" data-act="compare">查看已选股票</button>');else toast('最多对比四只股票')}
+  }
+  if(el.id==='axisPick'){active=+el.value;impact()}
+  if(el.id==='threshold')modify(active,'value',Number(el.value))
+  if(el.tagName==='SELECT'&&el.dataset.prop)modify(+el.dataset.i,el.dataset.prop,el.value)
+})
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]')
+  const tr=e.target.closest('tr[data-code]')
+  if(!b&&tr&&!e.target.closest('input,button,td:first-child'))return showStock(tr.dataset.code)
+  if(!b)return
+  const {act,k}=b.dataset,i=+b.dataset.i
+  const go=()=>window.scrollTo({top:0,behavior:'instant'})
+  switch(act){
+    case 'home':go();input.focus();break
+    case 'close':dismiss();break
+    case 'help':help();break
+    case 'data':info();break
+    case 'library':library();break
+    case 'offline':case 'missing':case 'conflict':start(act);go();break
+    case 'normal':case 'reload':start();go();break
+    case 'example':case 'sample':dismiss();if(!fault)parse([...samples,'营收同比至少10%，市盈率低于20倍','去掉波动率'][k]);break
+    case 'cancel':restore();break
+    case 'reset':parse(samples[0]);break
+    case 'undo':if(undo){base=undo.rules;baseText=undo.text;undo=null;restore()}break
+    case 'add':{
+      const field=fields.find(f=>!rules.some(r=>r.field===f))||'profit'
+      const next=calibrate([...rules,{field,implicit:true,phrase:'新增条件',ambiguous:true}],rows)
+      update(next,next.length-1);break
+    }
+    case 'remove':update(rules.filter((_,j)=>i!==j));break
+    case 'basis':if(!parsed.length)method(i);break
+    case 'method':if(!parsed.length)method();else help();break
+    case 'choice':{const option=candidates(rows,rules,i)[k];dismiss();if(option)update(option.next,i);break}
+    case 'apply':dismiss();apply();break
+    case 'stress':modal('条件敏感度检验',stressBody(ctx()),'wide');break
+    case 'stock':showStock(k);break
+    case 'repair':{
+      const proposal=repair(results.find(r=>r.code===k),rules);if(!proposal)break
+      dismiss();update(proposal.next,proposal.changes[0].i);go();break
+    }
+    case 'pick':dismiss();if(pick(k,true))toast('已加入对比，可在结果区查看');else toast('最多对比四只股票');break
+    case 'compare':compare();break
+    case 'unpick':dismiss();selected=[];resultPanel();break
+    case 'tab':tab=k;query='';resultPanel();break
+    case 'clear':query='';resultPanel();break
+    case 'sort':desc=sortBy===k?!desc:true;sortBy=k;table();break
+    case 'save':saveDialog();break
+    case 'load':{
+      const s=saved[i];if(!source)return
+      text=input.value=String(s.text||s.name);parsed=[];dismiss();update(copy(s.rules),0);go();break
+    }
+    case 'delete':modal('删除本地策略？',`<p>${esc(saved[i].name)}</p><div class="end"><button class="secondary" data-act="library">取消</button><button class="primary" data-act="confirmDel" data-i="${i}">确认删除</button></div>`);break
+    case 'confirmDel':if(persist(saved.filter((_,j)=>i!==j)))library();break
+    case 'export':download();break
+  }
+})
+function showStock(code){
+  const r=results.find(o=>o.code===code)
+  if(r)modal(r.name+'　'+code,stockBody(ctx(),code),'drawer')
+}
+dialog.addEventListener('click',e=>{
+  const box=dialog.getBoundingClientRect()
+  if(e.target===dialog&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))dismiss()
+})
+start()
+
+
+return {};
+})();
+</script>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+–-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>

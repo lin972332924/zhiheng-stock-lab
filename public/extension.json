@@ -1,0 +1,2905 @@
+{
+  "priorDates": [
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20"
+  ],
+  "extra": [
+    {
+      "code": "600809",
+      "name": "山西汾酒",
+      "industry": "白酒",
+      "profit": 0.03,
+      "revenue": 7.52,
+      "eps": 10.0383,
+      "roe": 33.48,
+      "raw": {
+        "profit2025": 12246329337.25,
+        "profit2024": 12242884323.77,
+        "revenue2025": 38718257657.74,
+        "revenue2024": 36010992321.46,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-23",
+      "source": "山西汾酒 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12153874&stockid=600809",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600809/history/",
+      "verifyUrl": "https://cn.investing.com/equities/shanxi-fenjiu-historical-data",
+      "price": 149,
+      "vol": 45.536835812304204,
+      "drawdown": 8.352624663705187,
+      "stats": {
+        "n": 20,
+        "sum": 0.1522987948636798,
+        "squares": 0.016794057614155297,
+        "peak": 159.83,
+        "trough": 146.48,
+        "peakDate": "2026-12-07",
+        "troughDate": "2026-12-17"
+      }
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "industry": "白酒",
+      "profit": -19.61,
+      "revenue": -17.52,
+      "eps": 7.36,
+      "roe": 22.66,
+      "raw": {
+        "profit2025": 10830713936.14,
+        "profit2024": 13472986476.01,
+        "revenue2025": 25731010647.32,
+        "revenue2024": 31196248208.33,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-29",
+      "source": "泸州老窖 2025 年报摘要（新浪财经公告）",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12261747&stockid=000568",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/000568/history/",
+      "verifyUrl": "https://cn.investing.com/equities/lao-jiao-a-historical-data",
+      "price": 87.5,
+      "vol": 31.68472255622331,
+      "drawdown": 5.251759610178668,
+      "stats": {
+        "n": 20,
+        "sum": 0.0968250320495253,
+        "squares": 0.008038004828010837,
+        "peak": 92.35,
+        "trough": 87.5,
+        "peakDate": "2026-12-10",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "000596",
+      "name": "古井贡酒",
+      "industry": "白酒",
+      "profit": -35.67,
+      "revenue": -20.13,
+      "eps": 6.71,
+      "roe": 14.28,
+      "raw": {
+        "profit2025": 3549108530.34,
+        "profit2024": 5517251073.1,
+        "revenue2025": 18831982591.24,
+        "revenue2024": 23577928065.99,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-29",
+      "source": "古井贡酒 2025 年报摘要（新浪财经公告）",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000933&gather=1&id=12258230",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/000596/history/",
+      "verifyUrl": "https://cn.investing.com/equities/gujing-distill-a-historical-data",
+      "price": 106.9,
+      "vol": 39.4614022046424,
+      "drawdown": 10.328519550713622,
+      "stats": {
+        "n": 20,
+        "sum": 0.045275712872664964,
+        "squares": 0.011843305229113782,
+        "peak": 118.41,
+        "trough": 106.18,
+        "peakDate": "2026-12-10",
+        "troughDate": "2026-12-17"
+      }
+    },
+    {
+      "code": "002304",
+      "name": "洋河股份",
+      "industry": "白酒",
+      "profit": -66.94,
+      "revenue": -33.47,
+      "eps": 1.4644,
+      "roe": 4.62,
+      "raw": {
+        "profit2025": 2206058926.68,
+        "profit2024": 6673388602.12,
+        "revenue2025": 19211057613.05,
+        "revenue2024": 28876296993.56,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-28",
+      "source": "洋河股份 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12235160&stockid=002304",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/002304/history/",
+      "verifyUrl": "https://cn.investing.com/equities/yanghe-brewery-a-historical-data",
+      "price": 39.85,
+      "vol": 26.493545442580913,
+      "drawdown": 3.1054131054131053,
+      "stats": {
+        "n": 20,
+        "sum": 0.1345367896954175,
+        "squares": 0.006197170505047257,
+        "peak": 35.1,
+        "trough": 34.01,
+        "peakDate": "2026-11-23",
+        "troughDate": "2026-11-26"
+      }
+    },
+    {
+      "code": "600104",
+      "name": "上汽集团",
+      "industry": "汽车",
+      "profit": 506.45,
+      "revenue": 5.22,
+      "eps": 0.885,
+      "roe": 3.43,
+      "raw": {
+        "profit2025": 10105800270.34,
+        "profit2024": 1666376761.07,
+        "revenue2025": 646152101889.3,
+        "revenue2024": 614074061818.13,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-02",
+      "source": "上汽集团 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12055317&stockid=600104",
+      "note": "2024 年归母净利润基数较低，2025 年同比增长 506.45%，仍低于 2023 年。",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600104/history/",
+      "verifyUrl": "https://hk.finance.yahoo.com/quote/600104.SS/history/",
+      "price": 9.2,
+      "vol": 21.81901907396856,
+      "drawdown": 9.892262487757101,
+      "stats": {
+        "n": 20,
+        "sum": -0.10209248555022055,
+        "squares": 0.004110557380947411,
+        "peak": 10.21,
+        "trough": 9.2,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "601633",
+      "name": "长城汽车",
+      "industry": "汽车",
+      "profit": -22.07,
+      "revenue": 10.2,
+      "eps": 1.16,
+      "roe": 11.76,
+      "raw": {
+        "profit2025": 986528.02,
+        "profit2024": 1265977.74,
+        "revenue2025": 22282423.85,
+        "revenue2024": 20219377.96,
+        "unit": "万元"
+      },
+      "reportDate": "2026-03-28",
+      "source": "长城汽车 2025 年报（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12031773&stockid=601633",
+      "note": "按年报近五年主要会计数据的调整后口径，金额单位为万元。",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601633/history/",
+      "verifyUrl": "https://cn.investing.com/equities/great-wall-mot-historical-data",
+      "price": 11.77,
+      "vol": 46.84335139085887,
+      "drawdown": 11.45272867025365,
+      "stats": {
+        "n": 20,
+        "sum": -0.09195123808983507,
+        "squares": 0.01696707366051193,
+        "peak": 13.01,
+        "trough": 11.52,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-10"
+      }
+    },
+    {
+      "code": "000625",
+      "name": "长安汽车",
+      "industry": "汽车",
+      "profit": -44.34,
+      "revenue": 2.67,
+      "eps": 0.41,
+      "roe": 5.3,
+      "raw": {
+        "profit2025": 4075223181.54,
+        "profit2024": 7321363897.24,
+        "revenue2025": 163999803875.87,
+        "revenue2024": 159733034213.25,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-11",
+      "source": "长安汽车 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12078491&stockid=000625",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/000625/history/",
+      "verifyUrl": "https://cn.investing.com/equities/changan-auto-a-historical-data",
+      "price": 6.37,
+      "vol": 29.44223267739183,
+      "drawdown": 8.199121522693996,
+      "stats": {
+        "n": 20,
+        "sum": -0.06633166087350117,
+        "squares": 0.006755731063126103,
+        "peak": 6.83,
+        "trough": 6.27,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-11-26"
+      }
+    },
+    {
+      "code": "601238",
+      "name": "广汽集团",
+      "industry": "汽车",
+      "profit": -1166.51,
+      "revenue": -10.43,
+      "eps": -0.85,
+      "roe": -8.01,
+      "raw": {
+        "profit2025": -8783621243,
+        "profit2024": 823581893,
+        "revenue2025": 95661525530,
+        "revenue2024": 106797859228,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-28",
+      "source": "广汽集团 2025 年报（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12033717&stockid=601238",
+      "note": "2025 年由盈转亏，归母净利润同比按年报披露，基本每股收益为负。",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601238/history/",
+      "verifyUrl": "https://finance.yahoo.com/quote/601238.SS/history/",
+      "price": 4.24,
+      "vol": 23.235133622503916,
+      "drawdown": 9.594882729211088,
+      "stats": {
+        "n": 20,
+        "sum": -0.09857800953217188,
+        "squares": 0.004556340426204596,
+        "peak": 4.69,
+        "trough": 4.24,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "industry": "电力",
+      "profit": 11.3,
+      "revenue": -8.31,
+      "eps": 0.9166,
+      "roe": 11.35,
+      "raw": {
+        "profit2025": 7393381322,
+        "profit2024": 6643033266.19,
+        "revenue2025": 53014434927.3,
+        "revenue2024": 57819279281.44,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-30",
+      "source": "国投电力 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12278484&stockid=600886",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600886/history/",
+      "verifyUrl": "https://cn.investing.com/equities/huajing-historical-data",
+      "price": 15.81,
+      "vol": 19.176688748353016,
+      "drawdown": 6.004756242568371,
+      "stats": {
+        "n": 20,
+        "sum": -0.06042706521670904,
+        "squares": 0.002955255016754661,
+        "peak": 16.82,
+        "trough": 15.81,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "600011",
+      "name": "华能国际",
+      "industry": "电力",
+      "profit": 42.17,
+      "revenue": -6.62,
+      "eps": 0.74,
+      "roe": 19.04,
+      "raw": {
+        "profit2025": 14409553809,
+        "profit2024": 10135493813,
+        "revenue2025": 229288057955,
+        "revenue2024": 245550923498,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-25",
+      "source": "华能国际 2025 年报（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12015930&stockid=600011",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600011/history/",
+      "verifyUrl": "https://cn.investing.com/equities/huaneng-power-historical-data",
+      "price": 7.51,
+      "vol": 18.41350135221181,
+      "drawdown": 5.189873417721519,
+      "stats": {
+        "n": 20,
+        "sum": -0.04927196189931926,
+        "squares": 0.0026777686959585795,
+        "peak": 7.9,
+        "trough": 7.49,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-17"
+      }
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "industry": "电力",
+      "profit": 6,
+      "revenue": 6.22,
+      "eps": 0.453,
+      "roe": 8.21,
+      "raw": {
+        "profit2025": 9304211536.74,
+        "profit2024": 8777342050.34,
+        "revenue2025": 82075495244.95,
+        "revenue2024": 77272058526.64,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-30",
+      "source": "中国核电 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12278059&stockid=601985",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601985/history/",
+      "verifyUrl": "https://cn.investing.com/equities/china-national-nuclear-power-co-ltd-historical-data",
+      "price": 9.62,
+      "vol": 20.609202901730285,
+      "drawdown": 4.278606965174129,
+      "stats": {
+        "n": 20,
+        "sum": -0.03511094885338284,
+        "squares": 0.0032640380002189,
+        "peak": 10.05,
+        "trough": 9.62,
+        "peakDate": "2026-11-24",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "600795",
+      "name": "国电电力",
+      "industry": "电力",
+      "profit": -27.15,
+      "revenue": -4.99,
+      "eps": 0.402,
+      "roe": 12.283,
+      "raw": {
+        "profit2025": 7161419062.53,
+        "profit2024": 9831015730.47,
+        "revenue2025": 170243994133.7,
+        "revenue2024": 179182007412.53,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-15",
+      "source": "国电电力 2025 年报摘要（新浪财经公告）",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12089237&stockid=600795",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600795/history/",
+      "verifyUrl": "https://cn.investing.com/equities/gd-power-historical-data",
+      "price": 5.34,
+      "vol": 16.922112252263872,
+      "drawdown": 4.488330341113106,
+      "stats": {
+        "n": 20,
+        "sum": -0.04104321976049152,
+        "squares": 0.0022432748255607035,
+        "peak": 5.57,
+        "trough": 5.32,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-16"
+      }
+    },
+    {
+      "code": "600585",
+      "name": "海螺水泥",
+      "industry": "建材",
+      "profit": 5.42,
+      "revenue": -9.33,
+      "eps": 1.54,
+      "roe": 4.27,
+      "raw": {
+        "profit2025": 8113068,
+        "profit2024": 7696118,
+        "revenue2025": 82532051,
+        "revenue2024": 91029615,
+        "unit": "千元"
+      },
+      "reportDate": "2026-03-25",
+      "source": "海螺水泥 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12015401&stockid=600585",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600585/history/",
+      "verifyUrl": "https://cn.investing.com/equities/anhui-conch-historical-data",
+      "price": 17.86,
+      "vol": 23.488800247153865,
+      "drawdown": 5.1535087719298245,
+      "stats": {
+        "n": 20,
+        "sum": -0.01896978010094119,
+        "squares": 0.004177814454823427,
+        "peak": 18.24,
+        "trough": 17.3,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-04"
+      }
+    },
+    {
+      "code": "000786",
+      "name": "北新建材",
+      "industry": "建材",
+      "profit": -20.31,
+      "revenue": -2.09,
+      "eps": 1.717,
+      "roe": 11.11,
+      "raw": {
+        "profit2025": 2906380291.66,
+        "profit2024": 3646942470.4,
+        "revenue2025": 25280261918.22,
+        "revenue2024": 25821124419.48,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-26",
+      "source": "北新建材 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12019069&stockid=000786",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/000786/history/",
+      "verifyUrl": "https://cn.investing.com/equities/new-material-a-historical-data",
+      "price": 16.07,
+      "vol": 46.86418283397126,
+      "drawdown": 6.624055781522371,
+      "stats": {
+        "n": 20,
+        "sum": 0.0262073406612624,
+        "squares": 0.016593381323013197,
+        "peak": 17.21,
+        "trough": 16.07,
+        "peakDate": "2026-12-14",
+        "troughDate": "2026-12-18"
+      }
+    },
+    {
+      "code": "002271",
+      "name": "东方雨虹",
+      "industry": "建材",
+      "profit": 4.71,
+      "revenue": -1.7,
+      "eps": 0.05,
+      "roe": 0.5,
+      "raw": {
+        "profit2025": 113267071.15,
+        "profit2024": 108173220.94,
+        "revenue2025": 27578652775.3,
+        "revenue2024": 28055609124.88,
+        "unit": "元"
+      },
+      "reportDate": "2026-04-17",
+      "source": "东方雨虹 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12103785&stockid=002271",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/002271/history/",
+      "verifyUrl": "https://cn.investing.com/equities/oriental-yuhong-a-historical-data",
+      "price": 10.11,
+      "vol": 35.637902295224485,
+      "drawdown": 5.201698513800425,
+      "stats": {
+        "n": 20,
+        "sum": 0.07549163010319093,
+        "squares": 0.009860799120335538,
+        "peak": 9.42,
+        "trough": 8.93,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-11-26"
+      }
+    },
+    {
+      "code": "600801",
+      "name": "华新建材",
+      "industry": "建材",
+      "profit": 18.09,
+      "revenue": 3.31,
+      "eps": 1.37,
+      "roe": 9.05,
+      "raw": {
+        "profit2025": 2853332040,
+        "profit2024": 2416280487,
+        "revenue2025": 35348279760,
+        "revenue2024": 34217347727,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-27",
+      "source": "华新建材 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12024802&stockid=600801",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600801/history/",
+      "verifyUrl": "https://cn.investing.com/equities/huaxin-cement-historical-data",
+      "dividend": {
+        "date": "2026-12-03",
+        "cash": 0.5,
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723700&stockid=600801"
+      },
+      "price": 27.14,
+      "vol": 31.47654876017648,
+      "drawdown": 8.033442384587422,
+      "stats": {
+        "n": 20,
+        "sum": -0.003585341998287528,
+        "squares": 0.007470757541474765,
+        "peak": 27.51,
+        "trough": 25.3,
+        "peakDate": "2026-11-30",
+        "troughDate": "2026-12-04"
+      }
+    },
+    {
+      "code": "600660",
+      "name": "福耀玻璃",
+      "industry": "汽车零部件",
+      "profit": 24.2,
+      "revenue": 16.65,
+      "eps": 3.57,
+      "roe": 25.56,
+      "raw": {
+        "profit2025": 9312304150,
+        "profit2024": 7497976123,
+        "revenue2025": 45787435563,
+        "revenue2024": 39251657267,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-18",
+      "source": "福耀玻璃 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12000282&stockid=600660",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600660/history/",
+      "verifyUrl": "https://cn.investing.com/equities/fuyao-glass-historical-data",
+      "price": 57,
+      "vol": 23.36897138584876,
+      "drawdown": 7.288428324697755,
+      "stats": {
+        "n": 20,
+        "sum": -0.013607639988177045,
+        "squares": 0.004126745555611809,
+        "peak": 57.9,
+        "trough": 53.68,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-03"
+      }
+    },
+    {
+      "code": "601689",
+      "name": "拓普集团",
+      "industry": "汽车零部件",
+      "profit": -7.38,
+      "revenue": 11.21,
+      "eps": 1.61,
+      "roe": 12.37,
+      "raw": {
+        "profit2025": 2779071103.34,
+        "profit2024": 3000605982.24,
+        "revenue2025": 29581458675.27,
+        "revenue2024": 26600328450.94,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-24",
+      "source": "拓普集团 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12012706&stockid=601689",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601689/history/",
+      "verifyUrl": "https://cn.investing.com/equities/ningbo-tuopu-group-co-ltd-historical-data",
+      "price": 49.75,
+      "vol": 93.8294668174995,
+      "drawdown": 17.333575845762095,
+      "stats": {
+        "n": 20,
+        "sum": 0.06640292677582116,
+        "squares": 0.06659959760162788,
+        "peak": 54.98,
+        "trough": 45.45,
+        "peakDate": "2026-11-30",
+        "troughDate": "2026-12-07"
+      }
+    },
+    {
+      "code": "600741",
+      "name": "华域汽车",
+      "industry": "汽车零部件",
+      "profit": 7.51,
+      "revenue": 8.49,
+      "eps": 2.286,
+      "roe": 11.16,
+      "raw": {
+        "profit2025": 7207268139.61,
+        "profit2024": 6703625742.03,
+        "revenue2025": 183998900513.66,
+        "revenue2024": 169603589952.76,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-31",
+      "source": "华域汽车 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12037195&stockid=600741",
+      "note": "因同一控制下企业合并，采用年报追溯调整后的 2024 年比较数。",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/600741/history/",
+      "verifyUrl": "https://cn.investing.com/equities/huayu-automoti-historical-data",
+      "price": 15.96,
+      "vol": 31.704347795553563,
+      "drawdown": 9.892086330935252,
+      "stats": {
+        "n": 20,
+        "sum": -0.0402776883167314,
+        "squares": 0.007659744653920855,
+        "peak": 16.68,
+        "trough": 15.03,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-03"
+      }
+    },
+    {
+      "code": "002050",
+      "name": "三花智控",
+      "industry": "汽车零部件",
+      "profit": 31.1,
+      "revenue": 10.97,
+      "eps": 1.03,
+      "roe": 15.8,
+      "raw": {
+        "profit2025": 4062891412.1,
+        "profit2024": 3099165128.06,
+        "revenue2025": 31011744510.27,
+        "revenue2024": 27947164515.93,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-24",
+      "source": "三花智控 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12012971&stockid=002050",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/she/002050/history/",
+      "verifyUrl": "https://cn.investing.com/equities/zhejiang-sanhua-co-ltd-historical-data",
+      "price": 34.16,
+      "vol": 67.79359495695905,
+      "drawdown": 12.017640573318634,
+      "stats": {
+        "n": 20,
+        "sum": 0.10149683692155442,
+        "squares": 0.03516724659627638,
+        "peak": 36.28,
+        "trough": 31.92,
+        "peakDate": "2026-11-30",
+        "troughDate": "2026-12-07"
+      }
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "industry": "建筑",
+      "profit": -15.4,
+      "revenue": -4.8,
+      "eps": 0.94,
+      "roe": 8.15,
+      "raw": {
+        "profit2025": 39069002,
+        "profit2024": 46193694,
+        "revenue2025": 2082141811,
+        "revenue2024": 2187334286,
+        "unit": "千元"
+      },
+      "reportDate": "2026-04-18",
+      "source": "中国建筑 2025 年报摘要（新浪财经公告）",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12114021",
+      "note": "采用年报调整后的 2024 年比较数。",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601668/history/",
+      "verifyUrl": "https://cn.investing.com/equities/china-state-co-ss-historical-data",
+      "price": 4.75,
+      "vol": 19.727886828299297,
+      "drawdown": 4.421052631578948,
+      "stats": {
+        "n": 20,
+        "sum": 0.0014571838107502177,
+        "squares": 0.00293447158807953,
+        "peak": 4.75,
+        "trough": 4.54,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-11-30"
+      }
+    },
+    {
+      "code": "601186",
+      "name": "中国铁建",
+      "industry": "建筑",
+      "profit": -17.34,
+      "revenue": -3.5,
+      "eps": 1.18,
+      "roe": 5.91,
+      "raw": {
+        "profit2025": 18362618,
+        "profit2024": 22215074,
+        "revenue2025": 1029784460,
+        "revenue2024": 1067171337,
+        "unit": "千元"
+      },
+      "reportDate": "2026-03-31",
+      "source": "中国铁建 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12037158&stockid=601186",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601186/history/",
+      "verifyUrl": "https://hk.finance.yahoo.com/quote/601186.SS/history/",
+      "price": 6.02,
+      "vol": 18.875378990765558,
+      "drawdown": 3.242320819112628,
+      "stats": {
+        "n": 20,
+        "sum": 0.028282904396872977,
+        "squares": 0.0027262337169353568,
+        "peak": 5.86,
+        "trough": 5.67,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-04"
+      }
+    },
+    {
+      "code": "601390",
+      "name": "中国中铁",
+      "industry": "建筑",
+      "profit": -17.91,
+      "revenue": -5.77,
+      "eps": 0.848,
+      "roe": 6.72,
+      "raw": {
+        "profit2025": 22891703,
+        "profit2024": 27886745,
+        "revenue2025": 1090626001,
+        "revenue2024": 1157439041,
+        "unit": "千元"
+      },
+      "reportDate": "2026-03-31",
+      "source": "中国中铁 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12040532&stockid=601390",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601390/history/",
+      "verifyUrl": "https://cn.investing.com/equities/cn-railway-grp-historical-data",
+      "price": 4.37,
+      "vol": 19.656254385826845,
+      "drawdown": 3.7037037037037037,
+      "stats": {
+        "n": 20,
+        "sum": 0.012965503124579336,
+        "squares": 0.002921499814010663,
+        "peak": 4.32,
+        "trough": 4.16,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-11-26"
+      }
+    },
+    {
+      "code": "601800",
+      "name": "中国交建",
+      "industry": "建筑",
+      "profit": -36.92,
+      "revenue": -5.29,
+      "eps": 0.85,
+      "roe": 4.79,
+      "raw": {
+        "profit2025": 14751374779,
+        "profit2024": 23384093178,
+        "revenue2025": 731108751343,
+        "revenue2024": 771944258710,
+        "unit": "元"
+      },
+      "reportDate": "2026-03-31",
+      "source": "中国交建 2025 年报摘要（新浪财经公告）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12046174&stockid=601800",
+      "priceSource": "Stock Analysis · Historical Data · Close",
+      "priceUrl": "https://stockanalysis.com/quote/sha/601800/history/",
+      "verifyUrl": "https://cn.investing.com/equities/cn-commu-cons-historical-data",
+      "price": 6.38,
+      "vol": 28.171278337820198,
+      "drawdown": 4.3478260869565215,
+      "stats": {
+        "n": 20,
+        "sum": 0.06779898273430962,
+        "squares": 0.006213484920669646,
+        "peak": 5.98,
+        "trough": 5.72,
+        "peakDate": "2026-11-20",
+        "troughDate": "2026-12-04"
+      }
+    }
+  ],
+  "details": [
+    {
+      "code": "600519",
+      "quality": {
+        "code": "600519",
+        "cf25": 61522204989.35,
+        "cf24": 92463692168.43,
+        "profit23": 74734071550.75,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12104102&stockid=600519",
+        "note": ""
+      },
+      "prior": {
+        "price": 1485.75,
+        "vol": 26.362930769814557,
+        "drawdown": 5.25,
+        "stats": {
+          "n": 20,
+          "sum": 0.10988800583611547,
+          "squares": 0.005843879110659949,
+          "peak": 1480,
+          "trough": 1402.3,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 1475.35,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600519/history/",
+        "rankCount": 35,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600519.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000858",
+      "quality": {
+        "code": "000858",
+        "cf25": 29706259919.13,
+        "cf24": 33939755192.78,
+        "profit23": 30210585269.3,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12294749&stockid=000858",
+        "note": ""
+      },
+      "prior": {
+        "price": 72.55,
+        "vol": 25.388262457875904,
+        "drawdown": 4.523872329200739,
+        "stats": {
+          "n": 20,
+          "sum": -0.015450957102270846,
+          "squares": 0.004871743564867949,
+          "peak": 75.82,
+          "trough": 72.39,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 72.05,
+        "priceUrl": "https://stockanalysis.com/quote/she/000858/history/",
+        "rankCount": 33,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 22,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000858.SZ/history/",
+          "https://www.sohu.com/a/1085697963_121319643"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-10-28",
+            "volume": 70772456,
+            "mean5": 31587625,
+            "change": -3.95330326346511
+          }
+        ]
+      }
+    },
+    {
+      "code": "000333",
+      "quality": {
+        "code": "000333",
+        "cf25": 53345930,
+        "cf24": 60511572,
+        "profit23": 33719935,
+        "unit": "千元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12043884&stockid=000333",
+        "note": ""
+      },
+      "prior": {
+        "price": 94.82,
+        "vol": 20.45958380015714,
+        "drawdown": 2.34992760886513,
+        "stats": {
+          "n": 20,
+          "sum": 0.10424423839161234,
+          "squares": 0.0036994132270659437,
+          "peak": 89.79,
+          "trough": 87.68,
+          "peakDate": "2026-11-09",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 94.28,
+        "priceUrl": "https://stockanalysis.com/quote/she/000333/history/",
+        "rankCount": 28,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-16",
+            "volume": 37622590,
+            "mean5": 25074065.4,
+            "change": -2.175749894381073
+          }
+        ],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000333.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000651",
+      "quality": {
+        "code": "000651",
+        "cf25": 46383114754.02,
+        "cf24": 29369250570.66,
+        "profit23": 29017387604.18,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12270401&stockid=000651",
+        "note": ""
+      },
+      "prior": {
+        "price": 40.86,
+        "vol": 17.873596581632757,
+        "drawdown": 1.6921837228041903,
+        "stats": {
+          "n": 20,
+          "sum": 0.09444933275704703,
+          "squares": 0.002854701934220552,
+          "peak": 37.23,
+          "trough": 36.6,
+          "peakDate": "2026-10-23",
+          "troughDate": "2026-10-27"
+        },
+        "open23": 40.65,
+        "priceUrl": "https://stockanalysis.com/quote/she/000651/history/",
+        "rankCount": 19,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-09",
+            "volume": 104832996,
+            "mean5": 37185346.8,
+            "change": -3.8954635108481264
+          }
+        ],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000651.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600036",
+      "quality": {
+        "code": "600036",
+        "cf25": 451457,
+        "cf24": 447023,
+        "profit23": 146602,
+        "unit": "百万元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12032890&stockid=600036",
+        "note": ""
+      },
+      "prior": {
+        "price": 44,
+        "vol": 16.939761177805835,
+        "drawdown": 2.319173363949483,
+        "stats": {
+          "n": 20,
+          "sum": 0.05316005337894969,
+          "squares": 0.002304853002834407,
+          "peak": 43.55,
+          "trough": 42.54,
+          "peakDate": "2026-10-30",
+          "troughDate": "2026-11-04"
+        },
+        "open23": 43.73,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600036/history/",
+        "rankCount": 23,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600036.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601398",
+      "quality": {
+        "code": "601398",
+        "cf25": 1890530,
+        "cf24": 579194,
+        "profit23": 363993,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12033953&stockid=601398",
+        "note": ""
+      },
+      "prior": {
+        "price": 9.4,
+        "vol": 24.457479155606386,
+        "drawdown": 4.89749430523918,
+        "stats": {
+          "n": 20,
+          "sum": 0.124656770398765,
+          "squares": 0.005286964506936133,
+          "peak": 8.78,
+          "trough": 8.35,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-05"
+        },
+        "open23": 9.28,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601398/history/",
+        "rankCount": 16,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-23",
+            "volume": 566433506,
+            "mean5": 346559402.2,
+            "change": -2.6595744680851063
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601398.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": [],
+        "priorDividend": {
+          "date": "2026-10-21",
+          "cash": 0.1511,
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2026/2026-10/2026-10-15/12641627.PDF#page=1"
+        }
+      }
+    },
+    {
+      "code": "601318",
+      "quality": {
+        "code": "601318",
+        "cf25": 658632,
+        "cf24": 382474,
+        "profit23": 85665,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12025016&stockid=601318",
+        "note": "2023 年归母净利润取自集团业绩表，未采用营运利润。"
+      },
+      "prior": {
+        "price": 55.46,
+        "vol": 17.112358476800775,
+        "drawdown": 2.326007326007326,
+        "stats": {
+          "n": 20,
+          "sum": 0.07026052007352435,
+          "squares": 0.002454693478547011,
+          "peak": 54.6,
+          "trough": 53.33,
+          "peakDate": "2026-11-09",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 54.99,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601318/history/",
+        "rankCount": 13,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-15",
+            "volume": 89775546,
+            "mean5": 46919576.8,
+            "change": -2.5547445255474455
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601318.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600900",
+      "quality": {
+        "code": "600900",
+        "cf25": 60562925570.41,
+        "cf24": 59648468284.22,
+        "profit23": 27244616815.27,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12283240&stockid=600900",
+        "note": "2024 年经营现金流按调整后数据列示，与调整前相同。"
+      },
+      "prior": {
+        "price": 31.62,
+        "vol": 18.970715565249808,
+        "drawdown": 2.367455818606202,
+        "stats": {
+          "n": 20,
+          "sum": 0.07257188634449874,
+          "squares": 0.002976775574100028,
+          "peak": 29.99,
+          "trough": 29.28,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-05"
+        },
+        "open23": 31.4,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600900/history/",
+        "rankCount": 20,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-08",
+            "volume": 166075815,
+            "mean5": 101948216,
+            "change": -2.086677367576244
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600900.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601088",
+      "quality": {
+        "code": "601088",
+        "cf25": 75059,
+        "cf24": 91086,
+        "profit23": 57756,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12048551&stockid=601088",
+        "note": "按 2025 年报重述后数据，2024 年经营现金流为 91,086 百万元，2023 年归母净利润为 57,756 百万元。"
+      },
+      "prior": {
+        "price": 52,
+        "vol": 33.114545535606666,
+        "drawdown": 8.096153846153847,
+        "stats": {
+          "n": 20,
+          "sum": 0.03945942196578067,
+          "squares": 0.00834566555090541,
+          "peak": 52,
+          "trough": 47.79,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-05"
+        },
+        "open23": 51.71,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601088/history/",
+        "rankCount": 33,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-27",
+            "volume": 55605716,
+            "mean5": 30479306.4,
+            "change": -4.037735849056604
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601088.SS/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-05",
+            "volume": 64866932,
+            "mean5": 35214760.2,
+            "change": -6.257355825814045
+          }
+        ],
+        "priorDividend": {
+          "date": "2026-10-26",
+          "cash": 0.98,
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-16/1225606806.PDF#page=1"
+        }
+      }
+    },
+    {
+      "code": "600030",
+      "quality": {
+        "code": "600030",
+        "cf25": 74104321265.96,
+        "cf24": 172563003555.4,
+        "profit23": 19720547412.84,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12022837&stockid=600030",
+        "note": "取调整后口径，两项比较期数值与调整前一致。"
+      },
+      "prior": {
+        "price": 25.39,
+        "vol": 24.726146799190506,
+        "drawdown": 5.41066562864928,
+        "stats": {
+          "n": 20,
+          "sum": -0.00009566500196611649,
+          "squares": 0.004609629177894107,
+          "peak": 25.69,
+          "trough": 24.3,
+          "peakDate": "2026-10-26",
+          "troughDate": "2026-10-30"
+        },
+        "open23": 25.39,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600030/history/",
+        "rankCount": 11,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 14,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600030.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600276",
+      "quality": {
+        "code": "600276",
+        "cf25": 11235378130.63,
+        "cf24": 7422753038.71,
+        "profit23": 4302435930.05,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12019371&stockid=600276",
+        "note": ""
+      },
+      "prior": {
+        "price": 47,
+        "vol": 29.895951549965318,
+        "drawdown": 7.0394606385088245,
+        "stats": {
+          "n": 20,
+          "sum": 0.002881618648315154,
+          "squares": 0.006739141560301563,
+          "peak": 50.43,
+          "trough": 46.88,
+          "peakDate": "2026-11-06",
+          "troughDate": "2026-11-19"
+        },
+        "open23": 47,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600276/history/",
+        "rankCount": 3,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-17",
+            "volume": 95804357,
+            "mean5": 33574737,
+            "change": -5.301455301455301
+          }
+        ],
+        "priorRankCount": 21,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600276.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601899",
+      "quality": {
+        "code": "601899",
+        "cf25": 75429516296,
+        "cf24": 48860346839,
+        "profit23": 21119419571,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009555&stockid=601899",
+        "note": ""
+      },
+      "prior": {
+        "price": 23.73,
+        "vol": 43.48460364048093,
+        "drawdown": 19.504748982360923,
+        "stats": {
+          "n": 20,
+          "sum": -0.18523914457362234,
+          "squares": 0.015972543828413927,
+          "peak": 29.48,
+          "trough": 23.73,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 24.01,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601899/history/",
+        "rankCount": 21,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 1,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601899.SS/history/"
+        ],
+        "priorEvents": 4,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-10-26",
+            "volume": 303206582,
+            "mean5": 196816694,
+            "change": -4.584925321292116
+          },
+          {
+            "date": "2026-11-02",
+            "volume": 281525575,
+            "mean5": 183523575,
+            "change": -2.753623188405797
+          },
+          {
+            "date": "2026-11-18",
+            "volume": 333041647,
+            "mean5": 187581482.4,
+            "change": -5.656021546748749
+          },
+          {
+            "date": "2026-11-19",
+            "volume": 422591394,
+            "mean5": 224906716.4,
+            "change": -2.6101141924959217
+          }
+        ]
+      }
+    },
+    {
+      "code": "600887",
+      "quality": {
+        "code": "600887",
+        "cf25": 14343920490.32,
+        "cf24": 21739740393.38,
+        "profit23": 10428540457.94,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12279892&stockid=600887",
+        "note": ""
+      },
+      "prior": {
+        "price": 33.35,
+        "vol": 22.642141562188893,
+        "drawdown": 2.732761360025421,
+        "stats": {
+          "n": 20,
+          "sum": 0.17072912326914091,
+          "squares": 0.005322764897216372,
+          "peak": 31.47,
+          "trough": 30.61,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 33.02,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600887/history/",
+        "rankCount": 33,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-27",
+            "volume": 120408338,
+            "mean5": 79454353.6,
+            "change": -2.3930601256356567
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600887.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "002594",
+      "quality": {
+        "code": "002594",
+        "cf25": 59135544000,
+        "cf24": 133453873000,
+        "profit23": 30040811000,
+        "unit": "元",
+        "qualityUrl": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=11",
+        "note": ""
+      },
+      "prior": {
+        "price": 79.68,
+        "vol": 20.349359124445456,
+        "drawdown": 7.6173913043478265,
+        "stats": {
+          "n": 20,
+          "sum": -0.02003024134908893,
+          "squares": 0.0031422160517336067,
+          "peak": 86.25,
+          "trough": 79.68,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 78.5,
+        "priceUrl": "https://stockanalysis.com/quote/she/002594/history/",
+        "rankCount": 11,
+        "events": 2,
+        "volumeEvents": [
+          {
+            "date": "2026-11-24",
+            "volume": 39083283,
+            "mean5": 23153780.2,
+            "change": -2.6652998462327013
+          },
+          {
+            "date": "2026-12-02",
+            "volume": 54572902,
+            "mean5": 34236172.6,
+            "change": -3.8661806821140328
+          }
+        ],
+        "priorRankCount": 1,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/002594.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "300750",
+      "quality": {
+        "code": "300750",
+        "cf25": 133219982,
+        "cf24": 96990345,
+        "profit23": 44121248,
+        "unit": "千元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11987703&stockid=300750",
+        "note": ""
+      },
+      "prior": {
+        "price": 227.78,
+        "vol": 36.91276287608425,
+        "drawdown": 13.739301673862,
+        "stats": {
+          "n": 20,
+          "sum": -0.0370477863894626,
+          "squares": 0.01034183692372846,
+          "peak": 264.06,
+          "trough": 227.78,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 227,
+        "priceUrl": "https://stockanalysis.com/quote/she/300750/history/",
+        "rankCount": 7,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-25",
+            "volume": 73028850,
+            "mean5": 39518709,
+            "change": -8.334432862734749
+          }
+        ],
+        "priorRankCount": 2,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/300750.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600309",
+      "quality": {
+        "code": "600309",
+        "cf25": 33105189455.82,
+        "cf24": 30053435178.33,
+        "profit23": 16815755534.31,
+        "unit": "元",
+        "qualityUrl": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225130793.PDF#page=7",
+        "note": ""
+      },
+      "prior": {
+        "price": 69.22,
+        "vol": 26.77786931888203,
+        "drawdown": 7.4612666485458,
+        "stats": {
+          "n": 20,
+          "sum": 0.03679309980772438,
+          "squares": 0.005474048284245804,
+          "peak": 73.58,
+          "trough": 68.09,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-13"
+        },
+        "open23": 69,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600309/history/",
+        "rankCount": 15,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 18,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600309.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000001",
+      "quality": {
+        "code": "000001",
+        "cf25": 315858,
+        "cf24": 63336,
+        "profit23": 46455,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009198&stockid=000001",
+        "note": ""
+      },
+      "prior": {
+        "price": 12.22,
+        "vol": 19.85674044584737,
+        "drawdown": 2.113821138211382,
+        "stats": {
+          "n": 20,
+          "sum": 0.08883075672367768,
+          "squares": 0.003367367659680169,
+          "peak": 12.3,
+          "trough": 12.04,
+          "peakDate": "2026-11-16",
+          "troughDate": "2026-11-19"
+        },
+        "open23": 12.2,
+        "priceUrl": "https://stockanalysis.com/quote/she/000001/history/",
+        "rankCount": 9,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 39,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000001.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601857",
+      "quality": {
+        "code": "601857",
+        "cf25": 412510,
+        "cf24": 406532,
+        "profit23": 161414,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12034546&stockid=601857",
+        "note": "取第 2.2 节中国企业会计准则数据，未使用国际财务报告会计准则下的归母净利润。"
+      },
+      "prior": {
+        "price": 13.22,
+        "vol": 49.72861717782276,
+        "drawdown": 15.691868758915835,
+        "stats": {
+          "n": 20,
+          "sum": 0.045753393890327954,
+          "squares": 0.018749816256572842,
+          "peak": 14.02,
+          "trough": 11.82,
+          "peakDate": "2026-11-02",
+          "troughDate": "2026-11-10"
+        },
+        "open23": 13.09,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601857/history/",
+        "rankCount": 11,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-10",
+            "volume": 212930255,
+            "mean5": 108653290.6,
+            "change": -4.99219968798752
+          }
+        ],
+        "priorRankCount": 34,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601857.SS/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-05",
+            "volume": 301288481,
+            "mean5": 193989072.6,
+            "change": -7.929515418502203
+          }
+        ]
+      }
+    },
+    {
+      "code": "601166",
+      "quality": {
+        "code": "601166",
+        "cf25": 653656,
+        "cf24": -237258,
+        "profit23": 77116,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12025290&stockid=601166",
+        "note": "2024 年经营现金流为净流出，2025 年转正，不计算常规同比增速。"
+      },
+      "prior": {
+        "price": 20.3,
+        "vol": 15.672430728709458,
+        "drawdown": 1.9066733567486203,
+        "stats": {
+          "n": 20,
+          "sum": 0.10107323033963356,
+          "squares": 0.002362725058841308,
+          "peak": 19.93,
+          "trough": 19.55,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 20.2,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601166/history/",
+        "rankCount": 8,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601166.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600019",
+      "quality": {
+        "code": "600019",
+        "cf25": 33597,
+        "cf24": 27736,
+        "profit23": 11944,
+        "unit": "百万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12277859&stockid=600019",
+        "note": ""
+      },
+      "prior": {
+        "price": 6.34,
+        "vol": 17.42538208463386,
+        "drawdown": 3.0448717948717947,
+        "stats": {
+          "n": 20,
+          "sum": 0.07660569523919669,
+          "squares": 0.0025828005458501057,
+          "peak": 6.24,
+          "trough": 6.05,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 6.3,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600019/history/",
+        "rankCount": 7,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600019.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600028",
+      "quality": {
+        "code": "600028",
+        "cf25": 162496,
+        "cf24": 149360,
+        "profit23": 60463,
+        "unit": "百万元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12009908&stockid=600028",
+        "note": "取中国企业会计准则数据。"
+      },
+      "prior": {
+        "price": 6.03,
+        "vol": 29.332952479938328,
+        "drawdown": 4.915254237288136,
+        "stats": {
+          "n": 20,
+          "sum": 0.11945457346705335,
+          "squares": 0.007200779249211383,
+          "peak": 5.9,
+          "trough": 5.61,
+          "peakDate": "2026-10-30",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 6.01,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600028/history/",
+        "rankCount": 13,
+        "events": 2,
+        "volumeEvents": [
+          {
+            "date": "2026-11-27",
+            "volume": 336623554,
+            "mean5": 223771801.6,
+            "change": -3.367003367003367
+          },
+          {
+            "date": "2026-12-10",
+            "volume": 441777887,
+            "mean5": 160005491.2,
+            "change": -4.436860068259386
+          }
+        ],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600028.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600690",
+      "quality": {
+        "code": "600690",
+        "cf25": 26002941969.92,
+        "cf24": 26318091311.95,
+        "profit23": 16596615045.87,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12024960&stockid=600690",
+        "note": "2024 年经营现金流取调整后数据。"
+      },
+      "prior": {
+        "price": 23.02,
+        "vol": 31.80475988404331,
+        "drawdown": 3.885291396854764,
+        "stats": {
+          "n": 20,
+          "sum": 0.1626669313955046,
+          "squares": 0.008949737748462184,
+          "peak": 21.62,
+          "trough": 20.78,
+          "peakDate": "2026-11-06",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 22.79,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600690/history/",
+        "rankCount": 37,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600690.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "002415",
+      "quality": {
+        "code": "002415",
+        "cf25": 25339411083.1,
+        "cf24": 13264092022.73,
+        "profit23": 14107726276.26,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12113895&stockid=002415",
+        "note": ""
+      },
+      "prior": {
+        "price": 35.25,
+        "vol": 24.306985661829543,
+        "drawdown": 4.911591355599215,
+        "stats": {
+          "n": 20,
+          "sum": 0.04485647576541496,
+          "squares": 0.004555272427779015,
+          "peak": 35.63,
+          "trough": 33.88,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 34.85,
+        "priceUrl": "https://stockanalysis.com/quote/she/002415/history/",
+        "rankCount": 39,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 35,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/002415.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000725",
+      "quality": {
+        "code": "000725",
+        "cf25": 48824555674,
+        "cf24": 47737577379,
+        "profit23": 2547435360,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12053576&stockid=000725",
+        "note": ""
+      },
+      "prior": {
+        "price": 4.39,
+        "vol": 40.03995599065341,
+        "drawdown": 15.212981744421906,
+        "stats": {
+          "n": 20,
+          "sum": -0.10963372304566055,
+          "squares": 0.01268858220070286,
+          "peak": 4.93,
+          "trough": 4.18,
+          "peakDate": "2026-10-23",
+          "troughDate": "2026-11-16"
+        },
+        "open23": 4.36,
+        "priceUrl": "https://stockanalysis.com/quote/she/000725/history/",
+        "rankCount": 7,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 7,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000725.SZ/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-02",
+            "volume": 1183233705,
+            "mean5": 640447312.8,
+            "change": -2.690582959641256
+          }
+        ]
+      }
+    },
+    {
+      "code": "600809",
+      "quality": {
+        "code": "600809",
+        "cf25": 9013519822.15,
+        "cf24": 12172323337.21,
+        "profit23": 10438114410.47,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12153874&stockid=600809",
+        "note": ""
+      },
+      "prior": {
+        "price": 129,
+        "vol": 44.36986930003627,
+        "drawdown": 6.762849413886384,
+        "stats": {
+          "n": 20,
+          "sum": 0.1437240021895041,
+          "squares": 0.015876091635642908,
+          "peak": 133.08,
+          "trough": 124.08,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 128.9,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600809/history/",
+        "rankCount": 34,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 30,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600809.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000568",
+      "quality": {
+        "code": "000568",
+        "cf25": 7123218677.88,
+        "cf24": 19181768363.65,
+        "profit23": 13246394700.59,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12261747&stockid=000568",
+        "note": ""
+      },
+      "prior": {
+        "price": 79.74,
+        "vol": 47.82984251966902,
+        "drawdown": 5.457681409387705,
+        "stats": {
+          "n": 20,
+          "sum": 0.13920406311045364,
+          "squares": 0.01821737382665245,
+          "peak": 81.17,
+          "trough": 76.74,
+          "peakDate": "2026-11-06",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 79,
+        "priceUrl": "https://stockanalysis.com/quote/she/000568/history/",
+        "rankCount": 32,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 31,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000568.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000596",
+      "quality": {
+        "code": "000596",
+        "cf25": 1947212977,
+        "cf24": 4727652873.85,
+        "profit23": 4589164052.8,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000933&gather=1&id=12258230",
+        "note": ""
+      },
+      "prior": {
+        "price": 102.77,
+        "vol": 65.77817709221759,
+        "drawdown": 8.819093248158993,
+        "stats": {
+          "n": 20,
+          "sum": 0.18996956919190766,
+          "squares": 0.03442688338869701,
+          "peak": 112.71,
+          "trough": 102.77,
+          "peakDate": "2026-11-16",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 102.96,
+        "priceUrl": "https://stockanalysis.com/quote/she/000596/history/",
+        "rankCount": 23,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 28,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/000596.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "002304",
+      "quality": {
+        "code": "002304",
+        "cf25": -763040326.79,
+        "cf24": 4628711237.28,
+        "profit23": 10015930040.27,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12235160&stockid=002304",
+        "note": "经营现金流由正转负。"
+      },
+      "prior": {
+        "price": 34.94,
+        "vol": 25.14018739123978,
+        "drawdown": 9.434940383618455,
+        "stats": {
+          "n": 20,
+          "sum": -0.0609995211537403,
+          "squares": 0.0049513452612978594,
+          "peak": 38.58,
+          "trough": 34.94,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 34.7,
+        "priceUrl": "https://stockanalysis.com/quote/she/002304/history/",
+        "rankCount": 39,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 1,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/002304.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600104",
+      "quality": {
+        "code": "600104",
+        "cf25": 34306601905.98,
+        "cf24": 69267789561.24,
+        "profit23": 14106165142.98,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12055317&stockid=600104",
+        "note": ""
+      },
+      "prior": {
+        "price": 10.21,
+        "vol": 31.149128019263046,
+        "drawdown": 8.256880733944953,
+        "stats": {
+          "n": 20,
+          "sum": -0.04031026877925603,
+          "squares": 0.007396759916567189,
+          "peak": 10.9,
+          "trough": 10,
+          "peakDate": "2026-10-28",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 10.21,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600104/history/",
+        "rankCount": 1,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-09",
+            "volume": 68090917,
+            "mean5": 43791937.4,
+            "change": -2.4922118380062304
+          }
+        ],
+        "priorRankCount": 5,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600104.SS/history/"
+        ],
+        "priorEvents": 2,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-10-30",
+            "volume": 68375800,
+            "mean5": 33785638.6,
+            "change": -5.806451612903226
+          },
+          {
+            "date": "2026-11-12",
+            "volume": 57540755,
+            "mean5": 30508671.8,
+            "change": -2.818270165208941
+          }
+        ]
+      }
+    },
+    {
+      "code": "601633",
+      "quality": {
+        "code": "601633",
+        "cf25": 4035540.13,
+        "cf24": 2777148.38,
+        "profit23": 701098.02,
+        "unit": "万元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12031773&stockid=601633",
+        "note": "2024 年经营现金流和 2023 年归母净利润采用调整后数据，金额单位为万元。"
+      },
+      "prior": {
+        "price": 13.01,
+        "vol": 20.460641229617853,
+        "drawdown": 10.438413361169102,
+        "stats": {
+          "n": 20,
+          "sum": -0.06447975195136557,
+          "squares": 0.0033642783297186626,
+          "peak": 14.37,
+          "trough": 12.87,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-13"
+        },
+        "open23": 13.2,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601633/history/",
+        "rankCount": 4,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-09",
+            "volume": 37369589,
+            "mean5": 16275740.4,
+            "change": -3.877887788778878
+          }
+        ],
+        "priorRankCount": 3,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/601633.SS/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-11",
+            "volume": 25066428,
+            "mean5": 15993844.8,
+            "change": -2.0393299344501092
+          }
+        ]
+      }
+    },
+    {
+      "code": "000625",
+      "quality": {
+        "code": "000625",
+        "cf25": 1835673358.56,
+        "cf24": 4849398813.14,
+        "profit23": 11327463013.15,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12078491&stockid=000625",
+        "note": ""
+      },
+      "prior": {
+        "price": 6.83,
+        "vol": 14.351097933301007,
+        "drawdown": 5.793103448275862,
+        "stats": {
+          "n": 20,
+          "sum": -0.03373198239288744,
+          "squares": 0.0016097201992413314,
+          "peak": 7.25,
+          "trough": 6.83,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 6.8,
+        "priceUrl": "https://stockanalysis.com/quote/she/000625/history/",
+        "rankCount": 5,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-26",
+            "volume": 70935557,
+            "mean5": 44319583.6,
+            "change": -3.9816232771822357
+          }
+        ],
+        "priorRankCount": 1,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/000625.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601238",
+      "quality": {
+        "code": "601238",
+        "cf25": -15026294544,
+        "cf24": 10918597387,
+        "profit23": 4428903018,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12033717&stockid=601238",
+        "note": "经营现金流由正转负。"
+      },
+      "prior": {
+        "price": 4.69,
+        "vol": 22.700022981816105,
+        "drawdown": 6.6,
+        "stats": {
+          "n": 20,
+          "sum": -0.031577094185857524,
+          "squares": 0.003934986526450289,
+          "peak": 5,
+          "trough": 4.67,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-19"
+        },
+        "open23": 4.65,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601238/history/",
+        "rankCount": 1,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 3,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/601238.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600886",
+      "quality": {
+        "code": "600886",
+        "cf25": 31569574019.8,
+        "cf24": 24657128874.02,
+        "profit23": 6704936953.85,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12278484&stockid=600886",
+        "note": ""
+      },
+      "prior": {
+        "price": 16.82,
+        "vol": 22.24854040924023,
+        "drawdown": 4.802955665024631,
+        "stats": {
+          "n": 20,
+          "sum": 0.0721511271881865,
+          "squares": 0.003992413645222435,
+          "peak": 16.24,
+          "trough": 15.46,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-05"
+        },
+        "open23": 16.82,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600886/history/",
+        "rankCount": 10,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600886.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600011",
+      "quality": {
+        "code": "600011",
+        "cf25": 67212899994,
+        "cf24": 50530261245,
+        "profit23": 8445560446,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12015930&stockid=600011",
+        "note": ""
+      },
+      "prior": {
+        "price": 7.9,
+        "vol": 27.7842294221454,
+        "drawdown": 3.1662269129287597,
+        "stats": {
+          "n": 20,
+          "sum": 0.0889452160435531,
+          "squares": 0.0062159215756556006,
+          "peak": 7.58,
+          "trough": 7.34,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-04"
+        },
+        "open23": 7.86,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600011/history/",
+        "rankCount": 12,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-30",
+            "volume": 145261651,
+            "mean5": 68578407.8,
+            "change": -3.350515463917526
+          }
+        ],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600011.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601985",
+      "quality": {
+        "code": "601985",
+        "cf25": 37408396868.53,
+        "cf24": 40720532971.06,
+        "profit23": 10623826706.6,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12278059&stockid=601985",
+        "note": ""
+      },
+      "prior": {
+        "price": 9.98,
+        "vol": 19.292039848913838,
+        "drawdown": 3.722334004024145,
+        "stats": {
+          "n": 20,
+          "sum": 0.06778195424109579,
+          "squares": 0.003035859836318656,
+          "peak": 9.94,
+          "trough": 9.57,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 9.95,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601985/history/",
+        "rankCount": 6,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601985.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": [],
+        "priorDividend": {
+          "date": "2026-10-23",
+          "cash": 0.02,
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-16/1225606815.PDF#page=1"
+        }
+      }
+    },
+    {
+      "code": "600795",
+      "quality": {
+        "code": "600795",
+        "cf25": 53668239032.25,
+        "cf24": 55639607993.49,
+        "profit23": 5608589563,
+        "unit": "元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12089237&stockid=600795",
+        "note": ""
+      },
+      "prior": {
+        "price": 5.57,
+        "vol": 24.974096520637374,
+        "drawdown": 2.973977695167286,
+        "stats": {
+          "n": 20,
+          "sum": 0.11462356571871024,
+          "squares": 0.0053594695367052145,
+          "peak": 5.38,
+          "trough": 5.22,
+          "peakDate": "2026-10-29",
+          "troughDate": "2026-11-04"
+        },
+        "open23": 5.56,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600795/history/",
+        "rankCount": 14,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600795.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600585",
+      "quality": {
+        "code": "600585",
+        "cf25": 16643908,
+        "cf24": 18476253,
+        "profit23": 10427552,
+        "unit": "千元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12015401&stockid=600585",
+        "note": ""
+      },
+      "prior": {
+        "price": 18.24,
+        "vol": 24.309579156751695,
+        "drawdown": 3.9310716208939147,
+        "stats": {
+          "n": 20,
+          "sum": 0.004416767840042524,
+          "squares": 0.004456593303331893,
+          "peak": 18.57,
+          "trough": 17.84,
+          "peakDate": "2026-11-09",
+          "troughDate": "2026-11-12"
+        },
+        "open23": 18.06,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600585/history/",
+        "rankCount": 13,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-12-02",
+            "volume": 43653868,
+            "mean5": 25694056,
+            "change": -2.9559397657557165
+          }
+        ],
+        "priorRankCount": 26,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600585.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "000786",
+      "quality": {
+        "code": "000786",
+        "cf25": 4203945682.37,
+        "cf24": 5134465515.62,
+        "profit23": 3524001193.59,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12019069&stockid=000786",
+        "note": ""
+      },
+      "prior": {
+        "price": 15.78,
+        "vol": 34.422772355211094,
+        "drawdown": 9.982886480319452,
+        "stats": {
+          "n": 20,
+          "sum": -0.04132632001921477,
+          "squares": 0.009019368583838382,
+          "peak": 17.53,
+          "trough": 15.78,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 15.67,
+        "priceUrl": "https://stockanalysis.com/quote/she/000786/history/",
+        "rankCount": 12,
+        "events": 1,
+        "volumeEvents": [
+          {
+            "date": "2026-11-24",
+            "volume": 28773728,
+            "mean5": 17203282.2,
+            "change": -3.6305732484076434
+          }
+        ],
+        "priorRankCount": 2,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/000786.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "002271",
+      "quality": {
+        "code": "002271",
+        "cf25": 3554185742.99,
+        "cf24": 3457444253.01,
+        "profit23": 2273331266.86,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12103785&stockid=002271",
+        "note": ""
+      },
+      "prior": {
+        "price": 9.42,
+        "vol": 40.620540316191835,
+        "drawdown": 15.058611361587015,
+        "stats": {
+          "n": 20,
+          "sum": -0.11616248107997218,
+          "squares": 0.01311537563069462,
+          "peak": 11.09,
+          "trough": 9.42,
+          "peakDate": "2026-11-05",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 9.33,
+        "priceUrl": "https://stockanalysis.com/quote/she/002271/history/",
+        "rankCount": 22,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 1,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/002271.SZ/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-18",
+            "volume": 72186536,
+            "mean5": 32440624,
+            "change": -3.688933200398804
+          }
+        ]
+      }
+    },
+    {
+      "code": "600801",
+      "quality": {
+        "code": "600801",
+        "cf25": 6694037666,
+        "cf24": 5977317233,
+        "profit23": 2762116715,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12024802&stockid=600801",
+        "note": ""
+      },
+      "prior": {
+        "price": 27.34,
+        "vol": 61.35664442290584,
+        "drawdown": 8.52148579752367,
+        "stats": {
+          "n": 20,
+          "sum": 0.19431468608311975,
+          "squares": 0.0302720838621486,
+          "peak": 27.46,
+          "trough": 25.12,
+          "peakDate": "2026-11-06",
+          "troughDate": "2026-11-09"
+        },
+        "open23": 27.15,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600801/history/",
+        "rankCount": 30,
+        "events": 2,
+        "volumeEvents": [
+          {
+            "date": "2026-12-01",
+            "volume": 12369014,
+            "mean5": 7977392.8,
+            "change": -2.7989821882951653
+          },
+          {
+            "date": "2026-12-02",
+            "volume": 17328008,
+            "mean5": 8968204,
+            "change": -4.861630516080778
+          }
+        ],
+        "priorRankCount": 38,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600801.SS/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-09",
+            "volume": 27845691,
+            "mean5": 16817194.4,
+            "change": -8.52148579752367
+          }
+        ]
+      }
+    },
+    {
+      "code": "600660",
+      "quality": {
+        "code": "600660",
+        "cf25": 12055090552,
+        "cf24": 8562187329,
+        "profit23": 5629256054,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12000282&stockid=600660",
+        "note": ""
+      },
+      "prior": {
+        "price": 57.9,
+        "vol": 15.620797488746573,
+        "drawdown": 1.4146772767462423,
+        "stats": {
+          "n": 20,
+          "sum": 0.09599641073253207,
+          "squares": 0.002300518309352718,
+          "peak": 56.55,
+          "trough": 55.75,
+          "peakDate": "2026-11-09",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 57.9,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600660/history/",
+        "rankCount": 33,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 40,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/600660.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601689",
+      "quality": {
+        "code": "601689",
+        "cf25": 4482090128.26,
+        "cf24": 3236068686.84,
+        "profit23": 2150642258.47,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12012706&stockid=601689",
+        "note": "2023 年归母净利润采用调整后数据，金额与调整前相同。"
+      },
+      "prior": {
+        "price": 48.11,
+        "vol": 49.08182491699775,
+        "drawdown": 7.175177763413058,
+        "stats": {
+          "n": 20,
+          "sum": 0.08105836302188552,
+          "squares": 0.01849181069113604,
+          "peak": 46.41,
+          "trough": 43.08,
+          "peakDate": "2026-10-28",
+          "troughDate": "2026-10-30"
+        },
+        "open23": 48.5,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601689/history/",
+        "rankCount": 28,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 34,
+        "priorRankUrls": [
+          "https://www.laocaifu.com/stock/601689/lishi/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "600741",
+      "quality": {
+        "code": "600741",
+        "cf25": 9523102797.47,
+        "cf24": 8229208220.66,
+        "profit23": 7214175836.76,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12037195&stockid=600741",
+        "note": "2024 年经营现金流采用调整后数据。"
+      },
+      "prior": {
+        "price": 16.68,
+        "vol": 18.878623821059755,
+        "drawdown": 1.4345487148834428,
+        "stats": {
+          "n": 20,
+          "sum": 0.10042550355022306,
+          "squares": 0.0031914253223581145,
+          "peak": 16.73,
+          "trough": 16.49,
+          "peakDate": "2026-11-10",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 16.74,
+        "priceUrl": "https://stockanalysis.com/quote/sha/600741/history/",
+        "rankCount": 20,
+        "events": 2,
+        "volumeEvents": [
+          {
+            "date": "2026-11-23",
+            "volume": 23545500,
+            "mean5": 15031744.2,
+            "change": -3.1774580335731413
+          },
+          {
+            "date": "2026-11-24",
+            "volume": 24798282,
+            "mean5": 16503603.4,
+            "change": -3.5913312693498454
+          }
+        ],
+        "priorRankCount": 36,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/600741.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "002050",
+      "quality": {
+        "code": "002050",
+        "cf25": 5090762717.98,
+        "cf24": 4366630948.36,
+        "profit23": 2920992940.01,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12012971&stockid=002050",
+        "note": ""
+      },
+      "prior": {
+        "price": 31.4,
+        "vol": 46.215237046469205,
+        "drawdown": 13.617606602475929,
+        "stats": {
+          "n": 20,
+          "sum": -0.1024754117373643,
+          "squares": 0.01662867739338053,
+          "peak": 36.35,
+          "trough": 31.4,
+          "peakDate": "2026-11-11",
+          "troughDate": "2026-11-20"
+        },
+        "open23": 31.01,
+        "priceUrl": "https://stockanalysis.com/quote/she/002050/history/",
+        "rankCount": 23,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 3,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/002050.SZ/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601668",
+      "quality": {
+        "code": "601668",
+        "cf25": 20537132,
+        "cf24": 15825793,
+        "profit23": 54264173,
+        "unit": "千元",
+        "qualityUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12114021",
+        "note": "2024 年经营现金流采用调整后数据。"
+      },
+      "prior": {
+        "price": 4.75,
+        "vol": 14.90804031486885,
+        "drawdown": 3.5940803382663846,
+        "stats": {
+          "n": 20,
+          "sum": 0.05497874811618608,
+          "squares": 0.0018268250636359776,
+          "peak": 4.73,
+          "trough": 4.56,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-11"
+        },
+        "open23": 4.75,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601668/history/",
+        "rankCount": 38,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 41,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/601668.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601186",
+      "quality": {
+        "code": "601186",
+        "cf25": 2956977,
+        "cf24": -31423832,
+        "profit23": 26096971,
+        "unit": "千元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12037158&stockid=601186",
+        "note": "2024 年经营现金流为净流出，2025 年转正，不计算常规同比增速。"
+      },
+      "prior": {
+        "price": 5.86,
+        "vol": 17.803632069147593,
+        "drawdown": 4.25531914893617,
+        "stats": {
+          "n": 20,
+          "sum": -0.02405302695258338,
+          "squares": 0.002418775414095763,
+          "peak": 6.11,
+          "trough": 5.85,
+          "peakDate": "2026-10-26",
+          "troughDate": "2026-11-13"
+        },
+        "open23": 5.86,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601186/history/",
+        "rankCount": 31,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 3,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601186.SS/history/"
+        ],
+        "priorEvents": 1,
+        "priorVolumeEvents": [
+          {
+            "date": "2026-11-02",
+            "volume": 138070737,
+            "mean5": 37281641.6,
+            "change": -3.6184210526315788
+          }
+        ]
+      }
+    },
+    {
+      "code": "601390",
+      "quality": {
+        "code": "601390",
+        "cf25": 28771766,
+        "cf24": 28051091,
+        "profit23": 33482775,
+        "unit": "千元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12040532&stockid=601390",
+        "note": ""
+      },
+      "prior": {
+        "price": 4.32,
+        "vol": 17.669356245574285,
+        "drawdown": 3.8636363636363638,
+        "stats": {
+          "n": 20,
+          "sum": 0.029358195287106148,
+          "squares": 0.0023970304404651753,
+          "peak": 4.4,
+          "trough": 4.23,
+          "peakDate": "2026-11-04",
+          "troughDate": "2026-11-13"
+        },
+        "open23": 4.33,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601390/history/",
+        "rankCount": 33,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 29,
+        "priorRankUrls": [
+          "https://hk.finance.yahoo.com/quote/601390.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    },
+    {
+      "code": "601800",
+      "quality": {
+        "code": "601800",
+        "cf25": 15333042142,
+        "cf24": 12506416778,
+        "profit23": 23816263046,
+        "unit": "元",
+        "qualityUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12046174&stockid=601800",
+        "note": ""
+      },
+      "prior": {
+        "price": 5.98,
+        "vol": 17.56109865113758,
+        "drawdown": 5.555555555555555,
+        "stats": {
+          "n": 20,
+          "sum": -0.010474704500506693,
+          "squares": 0.0023306651506332272,
+          "peak": 6.3,
+          "trough": 5.95,
+          "peakDate": "2026-11-03",
+          "troughDate": "2026-11-13"
+        },
+        "open23": 6.01,
+        "priceUrl": "https://stockanalysis.com/quote/sha/601800/history/",
+        "rankCount": 37,
+        "events": 0,
+        "volumeEvents": [],
+        "priorRankCount": 11,
+        "priorRankUrls": [
+          "https://finance.yahoo.com/quote/601800.SS/history/"
+        ],
+        "priorEvents": 0,
+        "priorVolumeEvents": []
+      }
+    }
+  ]
+}

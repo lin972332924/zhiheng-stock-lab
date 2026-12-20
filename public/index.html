@@ -12,7 +12,7 @@
 <body>
 <header><div class="wrap nav">
 <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7486ff"/><stop offset="1" stop-color="#4434d7"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M8 25 16 15 23 22 32 10" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 31H31" stroke="#98e5fd" stroke-width="3.4" stroke-linecap="round"/></svg>知衡</div>
-<nav><button class="active" data-act="home">智能选股</button><button data-act="library"><i data-i="bookmark"></i>我的策略<span id="savedCount"></span></button></nav>
+<nav><button class="active" data-act="home">智能选股</button><button data-act="library"><i data-i="bookmark"></i>我的策略<span id="savedCount"></span></button><button data-act="history"><i data-i="clock-3"></i>策略轨迹</button><button data-act="playback"><i data-i="chart-spline"></i>历史回放</button></nav>
 <div class="spacer"></div>
 <button class="navbtn" data-act="data"><i data-i="database"></i>数据与口径</button>
 <button class="navbtn" data-act="help" aria-label="使用指南"><i data-i="circle-help"></i><span>使用指南</span></button>
@@ -24,8 +24,9 @@
 <button data-act="data" class="asof" id="asof">正在校验快照…</button>
 </div>
 <form id="ask"><i data-i="sparkles"></i><input id="intent" aria-label="描述选股意图" maxlength="240" autocomplete="off" placeholder="描述你的选股想法，或继续修改条件"><button type="submit" class="primary"><i data-i="scan-line"></i>解析意图</button></form>
-<div class="examples"><span>试一试</span><button data-act="sample" data-k="0">稳健成长</button><button data-act="sample" data-k="1">高 ROE、低回撤</button><button data-act="sample" data-k="2">市盈率上限调到 18 倍</button><button data-act="sample" data-k="3">冲突示例</button><button class="more" data-act="help">支持哪些说法？</button></div>
+<div class="examples"><span>试一试</span><button data-act="sample" data-k="0">稳健成长</button><button data-act="sample" data-k="4">盈利质量与同行估值</button><button data-act="sample" data-k="5">现金流与放量风险</button><button data-act="sample" data-k="2">市盈率上限调到 15 倍</button><button data-act="sample" data-k="3">冲突示例</button><button data-act="local" class="modelButton"><i data-i="sparkles"></i>本机模型</button><button class="more" data-act="help">支持哪些说法？</button></div>
 </section>
+<div class="mobileTools"><button data-act="history">策略轨迹</button><button data-act="playback">历史回放</button><button data-act="local">本机模型</button></div>
 <div id="notices" aria-live="polite"></div>
 <div class="grid">
 <section class="panel rules" id="conditions" aria-label="筛选条件"></section>

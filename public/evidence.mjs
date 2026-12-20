@@ -98,7 +98,7 @@ function trial(ctx, row) {
     return `<p>${esc(name)} ${esc(sym(ctx.rules[i].op))} ${esc(from)}${unit}　改为 <b>${esc(sym(ctx.rules[i].op))} ${fmt(to)}${unit}</b></p>`
   }).join('')
   return `<h3>怎样调整才会入选？</h3>
-    <div class="box"><p class="muted">只放宽未通过的 ${proposal.changes.length} 项，保留比较符。按 0.01 步长寻找最近可行阈值。</p>
+    <div class="box"><p class="muted">只放宽未通过的 ${proposal.changes.length} 项，保留比较符。按 0.01 步长寻找最近可行阈值，次数按整数计算。</p>
     ${changes}
     <p>试算后入选 <b>${after.filter(r => r.status === 'in').length} 只</b>，新增 ${added.length} 只，移出 ${removed.length} 只。</p>
     <p>新增　${names(added, ctx.rows)}</p>
@@ -121,7 +121,7 @@ export function stockBody(ctx, code) {
       ${s ? `<p>在 ${s.total} 组相邻阈值中入选 <b>${s.passes[row.code]} 次</b>。该次数仅反映条件敏感度。</p>` : ''}</div>
     <h3>逐项核验</h3>
     ${checkTable(row)}
-    ${missing.map(c => `<p class="warning">${esc(c.reason)}</p>`).join('')}
+    ${[...new Map(missing.map(c=>[c.reason,c])).values()].map(c => `<p class="warning">${esc(c.reason)}</p>`).join('')}
     <p class="muted">差额按实际值减阈值计算，判定使用未舍入数值。百分比之间的差额用百分点表示。</p>
     <details><summary>查看阈值来源与判定原值</summary>
       ${table(['原始描述', '阈值来源', '实际执行条件', '判定原值'], row.checks.map((c, i) => {

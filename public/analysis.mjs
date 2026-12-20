@@ -18,6 +18,14 @@ export function calibrate(rules, rows) {
     if (rule.basis) return { ...rule }
     if (rule.implicit !== true) return { ...rule, basis: '用户输入' }
     const { field, phrase } = rule
+    const meanings={
+      cash:['>=',100,'营现覆盖'],cashDelta:['>',0,'覆盖率改善'],growth2:['>',0,'连续正增'],
+      peer:['<',0,'同行中位'],events:['=',0,'近20日'],hist:['<=',50,'近41日']
+    }
+    if (meanings[field]) {
+      const [op,value,basis]=meanings[field]
+      return {...rule,op,value,basis}
+    }
     if (field === 'profit' || field === 'revenue')
       return { ...rule, op: '>', value: 0, basis: '正增长' }
     if (!['pe', 'price', 'vol', 'drawdown', 'roe'].includes(field))

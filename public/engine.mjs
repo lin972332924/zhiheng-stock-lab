@@ -1,5 +1,7 @@
 // All decisions are numeric, use a field allowlist, and run without model calls.
+import { researchFields } from './definitions.mjs'
 export const metrics = Object.freeze({
+  ...researchFields,
   profit:   { label: '归母净利润同比', unit: '%', formula: '年报披露的归属于上市公司股东的净利润同比增幅。上年基数不可比时留空。' },
   revenue:  { label: '营收同比', unit: '%', formula: '年报披露的营业收入相对上年同期的增幅。' },
   pe:       { label: '静态市盈率', unit: '倍', formula: '截止日收盘价 ÷ 年报基本每股收益（元/股）。每股收益非正时不参与估值比较。' },
@@ -38,8 +40,8 @@ export function checkRules(rules) {
       errors.push(`${label}需输入绝对值不超过 100 万的有限数值。`)
       continue
     }
-    const positiveOnly = field === 'price' || field === 'pe'
-    const nonNegative = field === 'vol' || field === 'drawdown'
+    const positiveOnly = ['price','pe','hist'].includes(field)
+    const nonNegative = ['vol','drawdown','events'].includes(field)
     if ((positiveOnly || nonNegative) && value < 0) {
       errors.push(`${label}的阈值不能为负数。`)
       continue
@@ -48,9 +50,13 @@ export function checkRules(rules) {
       errors.push('最大回撤幅度的阈值不能超过 100%。')
       continue
     }
+    if ((field === 'events' && (!Number.isInteger(value) || value > 20)) || (field === 'hist' && value > 100) || (field === 'peer' && value < -100)) {
+      errors.push(label + '超出定义范围。次数须为 0 到 20 的整数，分位上限为 100%，同行溢价下限为 −100%。')
+      continue
+    }
     const range = ranges.get(field) ?? {
-      lo: positiveOnly || nonNegative ? 0 : -Infinity, loOpen: positiveOnly,
-      hi: field === 'drawdown' ? 100 : Infinity, hiOpen: field === 'drawdown'
+      lo: positiveOnly || nonNegative ? 0 : field === 'peer' ? -100 : -Infinity, loOpen: positiveOnly || field === 'peer',
+      hi: ['drawdown','hist'].includes(field) ? 100 : field === 'events' ? 20 : Infinity, hiOpen: field === 'drawdown'
     }
     if (op === '=' || op.startsWith('>')) {
       if (value > range.lo) { range.lo = value; range.loOpen = op === '>' }
@@ -63,7 +69,7 @@ export function checkRules(rules) {
     ranges.set(field, range)
   }
   for (const [field, { lo, hi, loOpen, hiOpen }] of ranges) {
-    if (lo > hi || (lo === hi && (loOpen || hiOpen))) {
+    if (lo > hi || (lo === hi && (loOpen || hiOpen)) || (field === 'events' && lo + Number(loOpen) > hi - Number(hiOpen))) {
       const { label, unit } = metrics[field]
       errors.push(`${label}条件冲突，${loOpen ? '>' : '≥'} ${lo}${unit} 与 ${hiOpen ? '<' : '≤'} ${hi}${unit} 无法同时成立。请修改或移除其中一项。`)
     }
@@ -118,6 +124,7 @@ export function enrich(row) {
 }
 
 function missingReason(row, field) {
+  if (row.missingNotes?.[field]) return row.missingNotes[field]
   if (field === 'pe') {
     if (!finite(row.eps)) return '年报基本每股收益缺失，无法计算静态市盈率。'
     if (row.eps <= 0) return '基本每股收益非正，静态市盈率不适用于本次比较。'

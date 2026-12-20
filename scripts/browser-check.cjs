@@ -46,6 +46,21 @@ async function run() {
     }
     const contains = async (s, re) => assert.match((await loc(s).innerText()).replace(/\s+/g, ' '), re)
     const values = () => loc('#conditions [data-prop=value]').evaluateAll(es => es.map(el => el.valueAsNumber))
+    const predicates = () => loc('#conditions [data-prop=field]').evaluateAll(fields => fields.map(el => {
+      const get = name => document.querySelector('#conditions [data-prop="' + name + '"][data-i="' + el.dataset.i + '"]')
+      return [el.value, get('op').value, get('value').valueAsNumber]
+    }))
+    // Read the actual download stream, not internal state or a data-URI snapshot.
+    const downloadText = async (selector, pattern) => {
+      const [download] = await Promise.all([page.waitForEvent('download'), click(selector)])
+      try {
+        assert.match(download.suggestedFilename(), pattern)
+        const chunks = []
+        for await (const chunk of await download.createReadStream()) chunks.push(chunk)
+        return Buffer.concat(chunks).toString('utf8').replace(/^\uFEFF/, '')
+      } finally { await download.delete() }
+    }
+    const auditExport = async () => JSON.parse(await downloadText('[data-act=export]', /2026-12-18\.json$/))
     const report = title => {
       assert.deepEqual(faults, [])
       console.log('通过 · ' + title)
@@ -118,7 +133,7 @@ async function run() {
     await contains('#table', /五粮液/)
     await cancel()
     await submit('PE小于20，明天哪只必涨')
-    await contains('#notices', /不提供涨跌预测/)
+    await contains('#notices', /不提供(?:交易建议、)?涨跌预测/)
     assert.equal(await loc('#results tr').count(), 0)
     await click('#notices [data-act=cancel]')
     await count(7, 17)
@@ -232,11 +247,57 @@ async function run() {
     await modal('eligible')
     await contains('#dialog',/-2\.88%.*2\.36 个百分点/)
     await contains('#dialog',/22\.14倍.*24\.73%/)
+    await contains('#dialog',/已核验的税前股息.*-2\.7412%.*-0\.4079%/)
+    const distributions = loc('#dialog details').filter({hasText:/笔股息、登记与派发日/})
+    await distributions.locator('summary').click()
+    await distributions.locator('tbody').waitFor({state:'visible'})
+    const cashRows = await distributions.locator('tbody tr').evaluateAll(rows => rows.map(row => {
+      const cells = [...row.cells].map(c => c.innerText.trim())
+      const a = row.querySelector('a')
+      return {code:row.querySelector('small').innerText, group:cells[1], record:cells[2], paid:cells[3],
+        cash:Number(cells[4]), source:a.href, newTab:a.target === '_blank' && a.rel.includes('noopener')}
+    }))
+    assert.deepEqual(cashRows.map(r=>[r.code,r.record,r.paid,r.cash]),[
+      ['000333','2026-11-27','2026-11-30',0.50],
+      ['600801','2026-12-02','2026-12-03',0.50],
+      ['600887','2026-12-15','2026-12-16',0.42],
+      ['600519','2026-12-17','2026-12-18',25.60],
+    ])
+    assert.ok(cashRows.every(r=>r.newTab && /^https:\/\//.test(r.source)))
+    assert.ok(cashRows.some(r=>r.group==='仅基准') && cashRows.some(r=>r.group==='策略及基准'))
+    await contains('#dialog',/未核实的分红不作零值认定/)
+    report('展开股息核验清单，核对登记日、派发日、每股现金与公告链接')
     await loc('#replayCost').selectOption('0')
     await contains('#dialog',/-2\.69%/)
-    const csv=page.waitForEvent('download')
-    await click('#dialog [download]')
-    assert.match((await csv).suggestedFilename(),/\.csv$/)
+    const csv=await downloadText('#dialog [download]',/-0bp\.csv$/)
+    // The export quotes every cell and doubles embedded quotation marks.
+    const csvRows=csv.trimEnd().split(/\r?\n/).map(line=>
+      [...line.matchAll(/"((?:[^"]|"")*)"/g)].map(m=>m[1].replaceAll('""','"')))
+    assert.deepEqual(csvRows[2].slice(0,4),['2026-11-20','2026-11-23','2026-12-18','0'])
+    const start=csvRows.findIndex(r=>r[3]==='股权登记日')
+    assert.ok(start>6)
+    const events=csvRows.slice(start+1)
+    assert.equal(events.length,cashRows.length)
+    const trades=csvRows.slice(6,start-3).filter(r=>r.length===13)
+    assert.equal(trades.length,47)
+    const strategy=trades.filter(r=>r[2]==='策略及基准')
+    assert.ok(strategy.length>0 && strategy.length<trades.length)
+    const exact=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,'数值复算不一致 '+a+' / '+b)
+    for(const e of events){
+      const row=cashRows.find(r=>r.code===e[0])
+      const fill=trades.find(t=>t[0]===e[0])
+      assert.ok(row&&fill)
+      assert.deepEqual(e.slice(2,6),[row.group,row.record,row.paid,row.paid])
+      assert.equal(+e[6],row.cash)
+      assert.equal(e[8],row.source)
+      exact(+e[7],100*row.cash/Number(fill[4]))
+    }
+    const adjusted=group=>group.reduce((sum,t)=>sum+Number(t[8])+Number(events.find(e=>e[0]===t[0])?.[7]||0),0)/group.length
+    const scenario=csvRows[start-1].map(Number)
+    exact(scenario[0],adjusted(strategy))
+    exact(scenario[1],adjusted(trades))
+    exact(scenario[2],scenario[0]-scenario[1])
+    report('从浏览器下载的 CSV 独立复算税前股息增量、组合与基准情景')
     await close()
     report('不可比样本确认、信号日重算、交易成本、基准和成交明细下载')
     await click('[data-act=sample][data-k="4"]')
@@ -280,6 +341,14 @@ async function run() {
     await close()
     await count(7,17)
     report('空行业范围、切换基础池、本机模型风险预检且不加载资源')
+    await click('.examples [data-act=local]')
+    await loc('#spoken').fill('市盈率低于14倍')
+    await modal('generate')
+    await contains('#draftStatus',/当前筛选未变/)
+    await modal('normalDraft')
+    assert.deepEqual(await loc('[data-prop=field]').evaluateAll(es=>es.map(e=>e.value)),['pe'])
+    assert.ok(await loc('[data-act=export]').isDisabled())
+    report('模型入口拒绝数值，用户主动切换普通解析，仍须确认')
     await submit('经营改善，股息率大于3%')
     await click('#notices [data-act=clarify]')
     await loc('#dialog [data-example="1"]').selectOption('低估值')
@@ -287,6 +356,15 @@ async function run() {
     assert.deepEqual(await loc('[data-prop=field]').evaluateAll(es=>es.map(e=>e.value)),['profit','pe'])
     assert.ok(await loc('[data-act=export]').isDisabled())
     report('逐句澄清不会静默丢弃未支持的条件，替换后仍须确认')
+    await submit('要么经营改善，要么估值合理')
+    await contains('#notices',/择一/)
+    assert.equal(await loc('#results tr').count(),0)
+    await submit('最近两年归母净利润同比均低于5%')
+    await contains('#notices',/最小值|上限/)
+    assert.equal(await loc('#results tr').count(),0)
+    await submit('收盘价不超过1,500.00元')
+    assert.deepEqual(await values(),[1500])
+    report('择一、跨年上限、千分位输入的语义检查')
     await page.setViewportSize({width:390,height:844})
     await page.goto(pathToFileURL(index).href+'?v=mobile')
     await click('[data-act=sample][data-k="4"]')
@@ -297,6 +375,68 @@ async function run() {
     await contains('#dialog',/可比样本/)
     await close()
     report('移动端复合输入、横向示例和回放入口')
+
+    await page.setViewportSize({width:1440,height:980})
+    await page.goto(pathToFileURL(index).href)
+    await submit('收盘价不高于一百元的家电股')
+    await contains('#notices',/仅看家电/)
+    assert.deepEqual(await predicates(),[['price','<=',100]])
+    await apply()
+    const followup='上限改成四十元'
+    await submit(followup)
+    await contains('#notices',/仅看家电/)
+    assert.deepEqual(await predicates(),[['price','<=',40]])
+    assert.ok(await loc('[data-act=export]').isDisabled())
+    await apply()
+    const scoped=await auditExport()
+    assert.equal(scoped.intent,followup)
+    assert.deepEqual(scoped.scope,{include:['家电'],exclude:[]})
+    assert.equal(scoped.size,48)
+    assert.ok(scoped.results.length>=2 && scoped.results.every(r=>r.industry==='家电'))
+    assert.ok(scoped.excludedByScope.every(r=>r.industry!=='家电'))
+    const universe=[...scoped.results,...scoped.excludedByScope]
+    assert.equal(universe.length,48)
+    assert.equal(new Set(universe.map(r=>r.code)).size,48)
+    for(const row of scoped.results)assert.equal(row.status,row.checks[0].actual<=40?'in':'out')
+    report('中文金额、后置行业和省略指标的追问，导出范围内外 48 只完整记录')
+
+    // Derive exact endpoints from a real exported price, then compose a
+    // strict lower bound via exclusion and an inclusive upper bound.
+    const prices=scoped.results.map(row=>row.checks[0].actual)
+    const low=Math.min(...prices), high=Math.max(...prices)
+    assert.ok(low>0 && low<high)
+    await submit('剔除收盘价小于或等于'+low+'元的股票，收盘价不超过'+high+'元')
+    assert.deepEqual(await predicates(),[['price','>',low],['price','<=',high]])
+    await apply()
+    const interval=await auditExport()
+    assert.equal(interval.results.length,48)
+    for(const row of interval.results){
+      const [a,b]=row.checks
+      assert.equal(a.actual,b.actual)
+      assert.equal(row.status,a.actual>low && b.actual<=high?'in':'out',row.code)
+    }
+    assert.ok(interval.results.some(r=>r.checks[0].actual===low && r.status==='out'))
+    assert.ok(interval.results.some(r=>r.checks[0].actual===high && r.status==='in'))
+    report('以真实收盘价作为开闭端点，逐行验证排除条件取补集和区间交集')
+
+    await submit('排除银行，市盈率不超过25倍')
+    await tally(36,7,1)
+    await apply()
+    const without=await auditExport()
+    assert.equal(without.excludedByScope.length,4)
+    assert.ok(without.excludedByScope.every(r=>r.industry==='银行'))
+    await submit('把银行也加进去')
+    await tally(40,7,1)
+    await apply()
+    const restored=await auditExport()
+    assert.deepEqual(restored.scope,{include:[],exclude:[]})
+    assert.deepEqual(restored.excludedByScope,[])
+    assert.equal(restored.results.length,48)
+    assert.deepEqual(restored.rules,without.rules)
+    const retained=new Map(restored.results.map(r=>[r.code,r.status]))
+    for(const r of without.results)assert.equal(retained.get(r.code),r.status)
+    for(const r of without.excludedByScope)assert.equal(retained.get(r.code),'in')
+    report('排除行业后加回，保留其余 44 只的判断和原阈值')
     await context.close()
   } finally {
     await browser.close()

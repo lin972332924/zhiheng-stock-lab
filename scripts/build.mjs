@@ -11,7 +11,7 @@ const errors=validateSnapshot(snap)
 if(errors.length) throw new Error(errors.join('\n'))
 const dist=new URL('../dist/',import.meta.url)
 fs.mkdirSync(dist,{recursive:true})
-const order=['definitions','engine','merge','analysis','research','intent','compiler','refine','spoken','phrasing','localai','icons','explain','evidence','workflow','playback','app']
+const order=['definitions','engine','merge','analysis','research','intent','compiler','refine','spoken','phrasing','diction','dialogue','language','localai','icons','explain','evidence','workflow','playback','app']
 let js = `'use strict';\nconst modules = Object.create(null);\nconst EMBEDDED_SNAPSHOT=${JSON.stringify(snap).replaceAll('<','\\u003c')};\n`
 js+=`const EMBEDDED_EXTENSION=${JSON.stringify(extension).replaceAll('<','\\u003c')};\n`
 for(const name of order){

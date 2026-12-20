@@ -29,8 +29,8 @@ function fixture(aggregate = false) {
 const baseline = [rule('profit', '>=', 5), rule('pe', '<=', 25), rule('vol', '<=', 40)]
 const screen = (row, rules = baseline) => evaluate([enrich(row)], rules)[0]
 
-test('schema defines exactly seven measurable fields and denies inherited keys', () => {
-  assert.deepEqual(Object.keys(metrics).sort(), ['drawdown', 'pe', 'price', 'profit', 'revenue', 'roe', 'vol'])
+test('schema defines exactly thirteen measurable fields and denies inherited keys', () => {
+  assert.deepEqual(Object.keys(metrics).sort(), ['cash','cashDelta','drawdown','events','growth2','hist','pe','peer', 'price', 'profit', 'revenue', 'roe', 'vol'])
   for (const { label, unit, formula } of Object.values(metrics)) assert.ok(label && unit && formula)
   for (const bad of [null, [], [null], [rule('__proto__', '>', 1)], [rule('roe', 'toString', 1)],
     [rule('pe', '>=', '5')], [rule('pe', '<', NaN)], [rule('vol', '=', Infinity)],

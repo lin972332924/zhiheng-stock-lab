@@ -29,7 +29,7 @@
 | 编号 | 原始输入 | 原定预期 | 判定 | 问题或实际值 |
 | --- | --- | --- | --- | --- |
 | T27 | 相对同行估值折价至少15%。 | peer&lt;=-15 | 拒识 | “相对同行估值折价至少15%”只支持样本同行静态市盈率中位数，如“市盈率低于行业中位数” |
-| T47 | 不用推荐买卖，只列出加权ROE高于16%的公司。 | roe&gt;16 | 拒识 | 仅支持历史数据条件筛选，不提供涨跌预测、收益承诺或交易建议。请改写为可核验的指标。 |
+| T47 | 不用推荐买卖，只列出加权ROE高于16%的公司。 | roe&gt;16 | 拒识 | 不提供交易建议、涨跌预测或收益承诺，请改用可核验的历史条件。 |
 
 ## 复现条件
 
@@ -48,8 +48,8 @@
 | engine.mjs | 85ad5ba38300ee44bcfe5c0f668d8e14ec95e93b60c3b2beff77044fb5367baf |
 | definitions.mjs | e546fd957408ead59aebbe6eaa399db023be4bc499e5438c59cba1edc47997ff |
 | analysis.mjs | 5de1b9bcabb40fab35af5207537cdcfbe421c2d0c339a85d25de49027dde0026 |
-| workflow.mjs | 5b76854ae101e3c8e16c548ff44ec857da8a5ece5bc21fdca217e2c23fc59ce1 |
-| phrasing.mjs | c41235ef3253fedba11af65aa45a5115c77466c74e92a12c8798af27ddae89a9 |
+| workflow.mjs | 1ecf5bec39eccf9704c5e1915c36f82074949ca2b6e34244b822ac54ce341ea0 |
+| phrasing.mjs | 69a1cf46c06ff7817d506bacfb6222272507e389907d8709c08b6a2e6a126d57 |
 | spoken.mjs | 5aab4c5c57c54f64dc0b92d9230bf878c36b762b49f133275fe74ceea7305b9b |
 
 ## 逐题对照

@@ -10,6 +10,14 @@ node scripts/eval-intent.mjs --details
 node scripts/challenge.mjs --check
 node scripts/transfer.mjs --check
 node scripts/transfer.mjs --spoken --check
+node scripts/verify-first.mjs
+node scripts/verify-second.mjs
+node scripts/verify-acceptance.mjs
+node scripts/verify-second.mjs --current --check
+node scripts/gpu-check.mjs --check
+node scripts/gpu-check.mjs --dev --check
+node scripts/gpu-check.mjs --rerun --check
+node scripts/gpu-check.mjs --final --check
 node scripts/build.mjs
 ```
 
@@ -33,12 +41,24 @@ node scripts/browser-check.cjs
 | tests/refine.test.mjs、spoken.test.mjs | 不等式反转、区间开闭、上下文数量、口语单位、同行折价、行业限定 | 8 + 8 项通过 |
 | tests/merge.test.mjs | 两个窗口、代码、披露日期、字段、事件、链接和冲突 | 24 项通过 |
 | tests/research.test.mjs | 同行门槛、金额单位、两期切换、交易成本、终值污染对照 | 12 项通过 |
-| tests/universe.test.mjs、localai.test.mjs | 扶摇额度与批量契约、模型结构化回复、异常和拦截 | 6 + 4 项通过 |
+| tests/universe.test.mjs、localai.test.mjs | 扶摇额度与批量契约、模型结构化回复、异常和拦截 | 6 + 6 项通过 |
 | tests/workflow.test.mjs | 发布样本全名单、可比范围、归因、复合意图、字段定义域 | 5 项通过 |
-| scripts/browser-check.cjs | 真实 Chrome 临时配置，基础和扩展池、逐句澄清、保存、异常恢复、回放、CSV 和 JSON 导出、移动端 | 16 组通过 |
+| scripts/browser-check.cjs | 真实 Chrome 临时配置，基础和扩展池、逐句澄清、保存、异常恢复、回放、CSV 和 JSON 导出、移动端 | 23 组通过 |
 | scripts/eval-intent.mjs | 冻结版 70 条合成单因子输入 | 接受 30，正确 29，详见 [AI 使用记录](AI.md) |
 
-129 项自动化断言组通过与语言模型在留出集上存在错误可以同时成立。前者检查特定工程契约，后者检验不同表述。没有用模型自身评分代替实际执行。
+Node.js 共运行 **187 项，全部通过**。另用 Chrome 通过 23 组端到端场景。用例数与意图理解准确率分开记录。三轮合成新题各自封存源码、题目与数据的 SHA-256，首次结果按整句严格计分，未执行、拒识和上轮失败均保留在相应分母。
+
+## 第三版新增检查
+
+| 入口 | 校验要点 |
+| --- | --- |
+| guardrails、dialogue、diction、language | 长行业名、口语金额、百分比与百分点、区间取补、追问保留、语义冲突。以 20 个行业 × 4 种表述检查范围，以 5 项指标 × 4 种方向 × 2 个数值检查比较语义 |
+| dividends 与浏览器 CSV | 四笔登记日、除息日、发放日、开盘建仓价，逐只复算策略和等权基准。浏览器实际下载后重读 |
+| localai、gpu-safety 与 language | 模拟加载失败、跨主题误译、反向表达、注入、取消、部分失败、单次复核。拒绝数字后须由用户主动切换普通解析，不能自动采用 |
+| blind、verify-first、verify-second、verify-acceptance | 首测按 [34/72](BLIND.md)、[38/48](FINAL.md)、[31/36](ACCEPTANCE.md) 保留。修复后的同卷复测 [154/156](REGRESSION.md)，其中两项只有行业且无初始指标 |
+| gpu-check | 两次不同题本在真实 Chrome 上首测 [0/12](GPU.md) 和 [8/12](GPU_FINAL.md)。同卷开发记录见 [9/12](GPU_DEV.md)、[11/12](GPU_RETEST.md)。检查记录与重跑模型的区别见 [LOCALAI](LOCALAI.md) |
+
+验收时检查根网页能从源码生成、核心操作断网可用、数据故障不显示正常结论、导出结果与页面一致。新题首测使用独立会话的 AI 根据能力清单出题。题本与运行代码通过本地指纹封存，仓库集中发布，未采用外部时间戳或第三方监考。
 
 ## 发布版验收
 

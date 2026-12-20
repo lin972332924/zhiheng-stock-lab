@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "questions": "b44fe703750fae7adb23f8be31f2a1849cb32218c8a2f12f40a59b164369951a",
+  "files": {
+    "public/analysis.mjs": "5de1b9bcabb40fab35af5207537cdcfbe421c2d0c339a85d25de49027dde0026",
+    "public/app.mjs": "2bcc73bb39d1ba2668d2204132524228b9899699dbdcccd0cd3848383f300f7a",
+    "public/compiler.mjs": "99aa940d14ae8a195cbb31a4db5bbce6ecc77c2dba134cd2d0e059ee2c6d567f",
+    "public/definitions.mjs": "e546fd957408ead59aebbe6eaa399db023be4bc499e5438c59cba1edc47997ff",
+    "public/dialogue.mjs": "d65b655a27836db1d91b9ab94f9e32f3237652c3f2b3d40d7227ec646dcac495",
+    "public/diction.mjs": "1aa823821db5db2490fc4ce7c896b8e35ce9da5f37139dee9b8502ab38f78d30",
+    "public/engine.mjs": "85ad5ba38300ee44bcfe5c0f668d8e14ec95e93b60c3b2beff77044fb5367baf",
+    "public/evidence.mjs": "689d15b35a4d7e3ea19da92bd10cabccdee3ddaad2b1563d2f205d6c08ec280e",
+    "public/explain.mjs": "77b9ba5742514a77385b37338f35433f31b7d021d5af4278088d5a71375b5c46",
+    "public/extension.json": "397dd6b866d482becd575ec2e8671607ebaaf65568bba24a550b37af71a16c72",
+    "public/icons.mjs": "2f96bd9418e767bea2e314b2875485ed4332c03b542495168e4d0922e94ba35e",
+    "public/intent.mjs": "474e6e343c8ddf8f58678f01ff10cdb4c085c9618023cfa823115fbfc139918b",
+    "public/language.mjs": "34e00a9a0b1748832abfbfeab2cfd0280b59761b40e9721c5786f11ed3d9946c",
+    "public/localai.mjs": "afa09de899d78feac8f6a77d21f6dc11a3cc33a4cb802b6697c0216eca331021",
+    "public/merge.mjs": "8c36cfc95573a4a4e1e1a6a07b75bd7a230872b319df0d0e2956202ecc257131",
+    "public/phrasing.mjs": "69a1cf46c06ff7817d506bacfb6222272507e389907d8709c08b6a2e6a126d57",
+    "public/playback.mjs": "8bf01b71dbe4b4da3dc7d33af07a96497d3a491ea903298977d9b1b0d6f3bb36",
+    "public/refine.mjs": "958c51a73c03128afb0a062e1391435a82b2124feacc745ff59aa7ab70bb984d",
+    "public/research.mjs": "5213b5b018d3277c8f789ed3d8b914d63f2a997195b403bfafcaf8daf38ffaa3",
+    "public/snapshot.json": "94be592ab987af842f76b5a22ba4e7eb23d3daca9b184d718751db88200a10bb",
+    "public/spoken.mjs": "5aab4c5c57c54f64dc0b92d9230bf878c36b762b49f133275fe74ceea7305b9b",
+    "public/workflow.mjs": "1ecf5bec39eccf9704c5e1915c36f82074949ca2b6e34244b822ac54ce341ea0",
+    "scripts/blind.mjs": "2a4089941abbf51105e8ea961d65d946cd700ff702bc83dafc605acf0f0bc585",
+    "scripts/final-eval.mjs": "739a85d09201be9ffb2c83b6305c4221c3e72fbcfd1ab5604288a3634ec51cf5"
+  }
+}

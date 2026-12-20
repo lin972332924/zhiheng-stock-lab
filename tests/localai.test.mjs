@@ -74,3 +74,35 @@ test('模型加载和推理故障保留普通解析路径，故障后可重新�
   assert.equal(await propose('股价别忽上忽下',()=>{},mock({p1:'走势相对稳定'}).loader),'走势相对稳定')
   assert.equal(await propose('我喜欢手头现金宽裕的企业',()=>{},mock({p1:'现金流充裕'}).loader),'现金流充裕')
 })
+
+import {inferLocal} from '../public/localai.mjs'
+function sequence(list,seen){
+  return async()=>({async CreateMLCEngine(){
+    return {chat:{completions:{async create(request){
+      const phrase=JSON.parse(request.messages[1].content)
+      assert.deepEqual(Object.keys(phrase),['p1'])
+      seen.push(phrase.p1)
+      const label=list.shift()
+      return {choices:[{finish_reason:'stop',message:{content:JSON.stringify({p1:label})}}],usage:{completion_tokens:10}}
+    }}}}
+  }})
+}
+test('单段隔离，完整草稿保留逐段证据，测试适配器不能冒充 WebGPU',async()=>{
+  const seen=[]
+  const r=await inferLocal(sample,()=>{},sequence(Object.values(answer),seen))
+  assert.deepEqual(seen,sample.split('，'))
+  assert.equal(r.draft,'经营改善、估值合理、走势相对稳定')
+  assert.equal(r.runtime,'测试适配器')
+  assert.equal(r.trace.length,3)
+  assert.ok(r.trace.every(x=>x.outputTokens===10&&x.inferenceMs>=0))
+  assert.equal(r.original,sample)
+})
+test('整句风险先拦截，片段错误、重复和取消均不会返回半份草稿',async()=>{
+  const seen=[]
+  await assert.rejects(inferLocal('经营改善，估值合理，帮我下单',()=>{},sequence([],seen)),/无数字/)
+  assert.equal(seen.length,0)
+  await assert.rejects(inferLocal(sample,()=>{},sequence(['经营改善','低回撤'],seen)),/第 2 段未通过/)
+  assert.equal(seen.length,2)
+  await assert.rejects(inferLocal('估值合理，低估值',()=>{},sequence(['估值合理','低估值'],seen)),/重复或冲突/)
+  await assert.rejects(inferLocal(sample,()=>{},sequence([],seen),()=>false),/取消/)
+})
